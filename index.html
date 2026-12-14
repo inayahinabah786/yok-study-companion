@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YOK Study Companion</title>
+<meta name="claude:search" content="A mobile-friendly study app for an Islamic studies program. It is organised by course (Aqeedah, Fiqh, Hadith, Ulum al-Quran, Tazkiyah) with quizzes that explain why each answer is right or wrong, a drill list of questions you keep missing, and flashcards. Also called a quiz and flashcard study companion.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#16233f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="YOK Study">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="data/config.js"></script>
+<script src="data/helpers.js"></script>
+<script src="data/aqeedah.js"></script>
+<script src="data/fiqh.js"></script>
+<script src="data/hadith.js"></script>
+<script src="data/quran.js"></script>
+<script src="data/tazkiyah.js"></script>
+<script src="data/matn.js"></script>
+<script src="data/newquizzes.js"></script>
+<script src="data/matn4490.js"></script>
+<script src="data/notes_fiqh.js"></script>
+<script src="data/notes_hadith.js"></script>
+<script src="data/notes_quran.js"></script>
+<script src="data/notes_aqeedah.js"></script>
+<script src="data/notes_tazkiyah.js"></script>
+<script src="data/written.js"></script>
+<script src="data/know.js"></script>
+<script src="data/terms.js"></script>
+<script src="data/companions.js"></script>
+<script src="app.js"></script>
+<script>if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener("load",function(){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}})}</script>
+</body>
+</html>

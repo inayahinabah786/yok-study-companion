@@ -1,0 +1,285 @@
+(function(){
+const C = window.YOK_CONFIG, COURSES = window.YOK.courses;
+const $app = document.getElementById('app');
+const LS = 'yok.progress.v1', AUTH = 'yok.auth.v1';
+const matnBox = (h,l)=> h? `<div class="explain" style="background:var(--card);border:1px solid var(--line)"><b>📜 ${l}</b><br>${h}</div>`:'';
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L = 'abcdefghijklmnop';
+// ---------- storage (per device) ----------
+let store; try { store = JSON.parse(localStorage.getItem(LS)) || {}; } catch(e){ store = {}; }
+const mem = {}; // fallback if storage is blocked
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(store)); }catch(e){} }
+function st(id){ return store[id] || (store[id] = {w:0,r:0,s:0}); }
+function record(id, ok){ const o = st(id); if(ok){o.r++; o.s++;} else {o.w++; o.s=0;} o.t = Date.now(); save(); }
+const inDrill = id => { const o = store[id]; return o && o.w>0 && o.s < C.masteryStreak; };
+// ---------- where you left off (per device) ----------
+const POS='yok.pos.v1'; let pos; try{ pos=JSON.parse(localStorage.getItem(POS))||{}; }catch(e){ pos={}; }
+function savePos(){ try{ localStorage.setItem(POS, JSON.stringify(pos)); }catch(e){} }
+// ---------- content indexing ----------
+function allItems(course){
+  const out = [];
+  (course.quizzes||[]).forEach(z => z.qs.forEach((q,i) => out.push(Object.assign({id:`${course.id}.${z.id}.${i+1}`, quiz:z.title, quizNote:z.note, course:course.id}, q))));
+  (course.cards||[]).forEach((c,i) => out.push({id:`${course.id}.card.${c.id||i+1}`, t:'card', q:c.front, answer:c.back, why:c.why, src:c.src, tag:c.tag, ar:c.ar, quiz:'Flashcards', course:course.id}));
+  return out;
+}
+COURSES.forEach(c => c.items = allItems(c));
+const itemById = {}; COURSES.forEach(c => c.items.forEach(i => itemById[i.id]=i));
+// ---------- gate ----------
+async function sha(s){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+function authed(){ try{ return C.passwordHash && localStorage.getItem(AUTH) === C.passwordHash; }catch(e){ return false; } }
+function gate(msg){
+  $app.innerHTML = `<div style="padding-top:8vh;text-align:center"><svg class="logo" viewBox="0 0 120 100" role="img" aria-label="Balance scale"><g fill="none" stroke="#3A5A88" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M60 14v66M30 22l60-6"/><path d="M14 56l16-34 16 34M14 56a16 8 0 0 0 32 0z" fill="#BCD0E6"/><path d="M74 52l16-36 16 36M74 52a16 8 0 0 0 32 0z" fill="#BCD0E6"/><path d="M44 86h32M50 80h20"/></g><circle cx="30" cy="54" r="4" fill="#D98A86"/><circle cx="60" cy="14" r="3" fill="#3A5A88"/></svg><h1>${esc(C.appName)}</h1><p class="mut">Year of Knowledge · ${esc(C.termLabel)}<br>For YOK students only</p><hr class="rule">
+  <div class="card">${C.passwordHash? `<input id="pw" type="password" placeholder="Enter class password" autocomplete="current-password"><div style="height:10px"></div><button class="btn p" id="go">Open</button><p id="err" class="mut" style="color:var(--bad)">${esc(msg||'')}</p>` : `<p><b>Password not set yet.</b></p><p class="mut">The app owner needs to add a password hash in <code>data/config.js</code> (see README).</p>`}</div>
+  <p class="mut" style="font-size:.88rem">This is a private study aid made by a student for personal use. It is <b>not affiliated with, endorsed by, or an official resource of Jannah Institute</b>. It is shared only with students registered in the Year of Knowledge program. Please do not forward the link.</p><p class="mut" style="font-size:.78rem">The password is a light gate to keep casual visitors out, not strong security.</p></div>`;
+  const go = async()=>{ const h = await sha(C.salt+':'+document.getElementById('pw').value.trim().toLowerCase()); if(h===C.passwordHash){ try{localStorage.setItem(AUTH,h);}catch(e){} home(); } else gate('Wrong password. Try again.'); };
+  const b = document.getElementById('go'); if(b){ b.onclick=go; document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')go();}); }
+}
+// ---------- UI helpers ----------
+function shell(title, body, back, tab){
+  $app.innerHTML = `<div class="top">${back?`<button class="back" id="bk" aria-label="Back">‹</button>`:''}<div class="title">${esc(title)}</div></div>${body}`
+    + `<div class="mut" style="text-align:center;font-size:.82rem;margin-top:18px">Private student study aid · not affiliated with Jannah Institute<br>Found a mistake or something not working? Message Ināyah Inābah on Telegram.</div><div class="nav"><button data-n="home" class="${tab==='home'?'on':''}">🏠<br>Courses</button><button data-n="drillall" class="${tab==='drillall'?'on':''}">🎯<br>Drill (${totalDrill()})</button><button data-n="about" class="${tab==='about'?'on':''}">ℹ️<br>About</button></div>`;
+  if(back) document.getElementById('bk').onclick = back;
+  $app.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>({home,drillall:()=>drillList(null),about})[b.dataset.n]());
+  rtlPass();
+  window.scrollTo(0,0);
+}
+// Right-align Arabic text blocks (leaf elements that are mostly Arabic script).
+function rtlPass(){
+  const AR=/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/g, LT=/[A-Za-z]/g;
+  $app.querySelectorAll('div,p,li,span,b,i,td,summary').forEach(el=>{
+    if([...el.children].some(ch=>!/^(BR|B|I|EM|SPAN)$/.test(ch.tagName)&&el.children.length)) return;
+    const t=el.textContent||''; const a=(t.match(AR)||[]).length; if(!a) return;
+    const l=(t.match(LT)||[]).length; if(a<l) return;
+    el.setAttribute('dir','rtl'); el.style.textAlign='right'; el.classList.add('ar');
+  });
+}
+const baseShell = shell;
+const totalDrill = () => COURSES.reduce((n,c)=>n+c.items.filter(i=>inDrill(i.id)).length,0);
+const pct = (a,b)=> b? Math.round(100*a/b):0;
+function courseStats(c){ const done = c.items.filter(i=>store[i.id] && store[i.id].r+store[i.id].w>0).length; return {done, total:c.items.length, drill:c.items.filter(i=>inDrill(i.id)).length}; }
+const HERO='yok.hero.hidden';
+function heroHidden(){ try{return localStorage.getItem(HERO)==='1';}catch(e){return false;} }
+function hero(){
+  if(heroHidden()) return `<p class="mut"><a href="#" id="hs">Show the quick guide</a></p>`;
+  return `<div class="card" style="border-color:var(--acc);background:var(--acc2)"><h2 style="margin-top:0">Welcome, Dear Sister 🌿</h2>
+  <p>Your private space to quiz yourself on what we've covered this term, learn <i>why</i> each answer is right or wrong, and drill the ones you keep missing.</p>
+  <ol style="padding-left:1.2em;margin:.4em 0">
+  <li><b>Pick a course</b> below (Aqeedah, Fiqh, Hadith, Ulum al-Qur'an, Tazkiyah), or open <b>Companions</b> to meet the Companions who appear in our studies. The app remembers where you stopped in each quiz.</li>
+  <li><b>📖 Study</b>: choose a quiz, or mix everything. After each answer you see why the right option is right and why every wrong option is wrong. Each course also has a <b>Written answers</b> quiz with 2 to 5 mark questions: type or think your answer, reveal the model answer, then mark yourself.</li>
+  <li><b>⭐ Shaykah's Must Knows</b>: things your shaykahs or TAs said you must know or will be tested on.</li>
+  <li><b>🎯 Drill</b>: questions you miss are saved automatically. They stay in Drill until you get them right ${C.masteryStreak} times in a row.</li>
+  <li><b>Tazkiyah</b> has no quizzes, so it uses flashcards and self-tests for terms and concepts.</li></ol>
+  <p style="margin:.6em 0 .2em"><b>Where the content comes from</b></p>
+  <ul style="padding-left:1.2em;margin:.2em 0">
+  <li>Class lecture notes and slides</li><li>Assigned readings</li><li>Sunnah.com (hadith)</li><li>Quran.com (Qur'an)</li><li>Turath.io (classical Arabic books)</li><li>TA announcements</li></ul>
+  <p class="mut" style="font-size:.85rem;margin:.4em 0"><b>This app grows with our classes.</b> New quizzes, Must Knows and notes are added through the year, in step with what we cover.</p>
+  <p class="mut" style="font-size:.85rem;margin-bottom:8px">Your progress is saved on this device only. Not affiliated with Jannah Institute; see About.</p>
+  <button class="btn s" id="hh">Got it, hide this</button></div>`;
+}
+// ---------- screens ----------
+const EXAMS={quran:'Sun, Jan 31',hadith:'Tue, Feb 2',fiqh:'Thu, Feb 4',aqeedah:'Sat, Feb 6'};
+function isDef(i){ return (i.t==='card'&&i.tag==='Definition')||(i.t==='recall'&&(i.id.includes('.d.')||(!i.id.includes('.w.')&&/\bdefine\b|^definition/i.test(i.q||'')))); }
+function examGuide(){
+  return `<details class="card" style="border-color:var(--acc)"><summary><b>📝 How the final exam works</b> <span class="mut">(tap to open)</span></summary>
+  <p class="mut" style="font-size:.85rem">From Sr. Lamise's Student Hub talk (Dec 7) and the YOK Admin exam reminder.</p>
+  <ul style="padding-left:1.2em">
+  <li><b>Same format as your quizzes, just longer</b>: true/false, fill in the blank, multiple choice, matching, definitions, and a few short answers (not many).</li>
+  <li><b>Most questions are worth 2 to 3 marks</b>; a short answer can be worth up to 5. Each final is out of 100.</li>
+  <li><b>Many questions are recycled or reworded from the quizzes.</b> Re-read the answer key even when you got full marks, and memorize the definitions.</li>
+  <li><b>Definitions</b> (especially Fiqh and Qur'anic Sciences) are the ones your teacher pointed out. The number one Qur'anic Sciences question: define the Qur'an.</li>
+  <li><b>Slides first</b>: the slides show what the teacher wants you to know. Textbook second.</li>
+  <li><b>Bonus reflection question, last on every exam</b>: write it ahead of time and keep it in your own document. The prompt: "In 3-5 sentences, please explain how the subject this semester has inspired change in your life." Up to 5 bonus marks, never above 100%. Draft yours on each course page.</li>
+  <li><b>During the exam</b>: message your TA in the Zoom chat (do not unmute or raise your hand). She cannot answer exam questions but can clarify wording. If a marked answer looks right, ask your TA to re-check it.</li>
+  <li><b>When</b> (live, proctored, 9:00 to 11:00 AM CT): Qur'anic Sciences Sun Jan 31, Hadith Tue Feb 2, Fiqh Thu Feb 4, Aqeedah Sat Feb 6. Alternative time 6 PM CT the same day; request it through the form in the student portal. Tazkiyah was not in the admin schedule, so ask your TA.</li></ul></details>`;
+}
+function duaCard(){
+  return `<div class="card" style="text-align:center;border-color:var(--acc)"><div class="mut" style="font-size:.88rem;letter-spacing:.04em;text-transform:uppercase">A du'a for blessings in learning</div>
+  <div class="ar" dir="rtl" style="font-size:1.9em;line-height:1.9;text-align:right;margin:8px 0">وَقُل رَّبِّ زِدْنِى عِلْمًا</div>
+  <div style="font-size:1.02em"><i>"My Lord, increase me in knowledge."</i></div>
+  <div class="mut" style="font-size:.82rem;margin-top:6px">Qur'an 20:114 (Ta-Ha). Translation: Sahih International. Arabic and translation checked on Quran.com text.</div></div>`;
+}
+function home(){
+  shell(C.appName, duaCard()+hero()+examGuide()+`<div class="grid">`+
+    COURSES.map(c=>{ const s=courseStats(c); return `<button class="btn" data-c="${c.id}"><b>${c.icon||''} ${esc(c.name)}</b> <small>${esc(c.sub||'')}</small><div class="bar" style="margin:8px 0 4px"><i style="width:${pct(s.done,s.total)}%"></i></div><small>${s.done}/${s.total} attempted${s.drill?` · 🎯 ${s.drill} to drill`:''}</small></button>`; }).join('')+`</div>`, null, 'home');
+  $app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>course(b.dataset.c));
+  const hh=document.getElementById('hh'); if(hh) hh.onclick=()=>{ try{localStorage.setItem(HERO,'1');}catch(e){} home(); };
+  const hs=document.getElementById('hs'); if(hs) hs.onclick=e=>{ e.preventDefault(); try{localStorage.removeItem(HERO);}catch(x){} home(); };
+}
+(function(){ const bt=document.createElement('button'); bt.id='toTop'; bt.setAttribute('aria-label','Scroll to top'); bt.textContent='↑'; bt.style.display='none'; bt.onclick=()=>{ try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);} }; document.body.appendChild(bt); window.addEventListener('scroll',()=>{ bt.style.display=(window.scrollY>300)?'block':'none'; },{passive:true}); })();
+function course(id){
+  const c = COURSES.find(x=>x.id===id), s=courseStats(c);
+  const resumeTxt=z=>{ const p=pos[c.id+':'+z]; return p&&p.n>0&&p.n<p.ids.length? `<br><span class="badge">▶ resume at question ${p.n+1} of ${p.ids.length}</span>`:''; };
+  let b = `<p class="mut">${esc(c.blurb||'')}</p>`;
+  const lastKey=pos.last&&pos.last[c.id], lp=lastKey&&pos[lastKey];
+  if(lp&&lp.n>0&&lp.n<lp.ids.length){ const lz=lastKey.split(':')[1]; const zt=(c.quizzes||[]).find(q=>q.id===lz); b += `<button class="btn p" data-z="${lz}">▶ Continue where you left off<br><small>${esc(zt?zt.title:lz==='all'?'Mix everything':lz==='cards'?'Flashcards':lz==='know'?"Shaykah's Must Knows":lz==='defs'?'Definitions':lz)} · question ${lp.n+1} of ${lp.ids.length}</small></button>`; }
+  if(c.updated) b += `<p class="mut">Covers: ${esc(c.updated)}</p>`;
+  if(EXAMS[c.id]) b += `<p class="mut">📝 Final exam: <b>${EXAMS[c.id]}</b>, 9:00 to 11:00 AM CT (alternative 6 PM CT).</p>`;
+  const isPrac=z=>z.id==='w'||z.id==='d'||/p$/.test(z.id);
+  const qBtn=z=>`<button class="btn" data-z="${z.id}"><b>${esc(z.title)}</b> <small>${z.qs.length} questions</small><br><small>${esc(z.scope||'')}</small>${resumeTxt(z.id)}${z.note?`<br><span class="badge warn">${esc(z.note)}</span>`:''}</button>`;
+  const past=(c.quizzes||[]).filter(z=>!isPrac(z)), prac=(c.quizzes||[]).filter(isPrac);
+  if(past.length) b += `<h2>🗂 Past quizzes</h2><p class="mut" style="margin-top:0">The quizzes we have already taken, with why each answer is right or wrong.</p><div class="grid">${past.map(qBtn).join('')}</div>`;
+  const pnote='Whenever a quiz is announced along with what it will cover, a matching practice quiz is added here so you can prepare in time.';
+  b += `<h2>📝 Practice quizzes</h2><p class="mut" style="margin-top:0">Written answers, definitions and practice sets built from the class guides and finals handouts. ${pnote}</p>${prac.length?`<div class="grid">${prac.map(qBtn).join('')}</div>`:''}`;
+  const kn = (c.cards||[]).filter(x=>x.tag&&x.tag.startsWith('⭐')).length;
+  const fc = (c.cards||[]).length - kn;
+  const nd = c.items.filter(isDef).length;
+  let mat='';
+  if(c.id==='companions') mat += `<button class="btn" data-z="profiles" style="border-color:var(--acc)"><b>📚 Read the profiles</b> <small>${(c.cards||[]).length} Companions</small><br><small>Who they are, their roles, and where we meet them in our courses.</small></button>`;
+  if((c.notes||[]).length) mat += `<button class="btn" data-z="notes" style="border-color:var(--acc)"><b>📓 Class notes</b> <small>${c.notes.length} topics</small><br><small>What we learned, class by class: key terms, rulings and what to remember.</small></button>`;
+  if(kn) mat += `<button class="btn" data-z="know" style="border-color:var(--acc)"><b>⭐ Shaykah's Must Knows</b> <small>${kn} items</small><br><small>Things your shaykahs or TAs said you must know or will be tested on.</small>${resumeTxt('know')}</button>`;
+  if(fc>0) mat += `<button class="btn" data-z="cards"><b>🃏 Flashcards: terms, matns & concepts</b> <small>${fc} cards</small><br><small>Flip, then tell yourself honestly: knew it / missed it.</small>${resumeTxt('cards')}</button>`;
+  if(nd) mat += `<button class="btn" data-z="defs" style="border-color:var(--acc)"><b>📘 Definitions</b> <small>${nd} items</small><br><small>Exam definitions are usually the ones your teacher pointed out. Memorize these.</small>${resumeTxt('defs')}</button>`;
+  mat += `<button class="btn p" data-z="all">Mix everything (shuffled)<br><small>${c.items.length} items</small>${resumeTxt('all')}</button>`;
+  b += `<h2>📖 Course material (up to date)</h2><p class="mut" style="margin-top:0">What we have learned in class so far. It grows as the classes move on.</p><div class="grid">${mat}</div>`;
+  b += `<h2>🎯 Drill to improve</h2><button class="btn ${s.drill?'p':''}" id="dr">${s.drill?`Drill my ${s.drill} weak spots`:'Nothing to drill yet'}<br><small>${s.drill?'Questions you got wrong stay here until you get them right '+C.masteryStreak+' times in a row.':'Questions you miss in Study show up here automatically.'}</small></button>`;
+  const RK='yok.refl.'+c.id; let rv=''; try{rv=localStorage.getItem(RK)||'';}catch(e){}
+  b += `<h2>✍️ Bonus reflection draft</h2><div class="card"><p class="mut" style="font-size:.88rem;margin-top:0">The last question on every exam: "In 3-5 sentences, please explain how the subject this semester has inspired change in your life." Write it in your own words now, then copy and paste it into your own document ahead of time. Saved on this device only.</p><textarea id="rf" rows="5" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)">${esc(rv)}</textarea><div style="height:8px"></div><button class="btn s" id="rc">Copy</button> <span class="mut" id="rm"></span></div>`;
+  shell(c.name, b, home, 'home');
+  $app.querySelectorAll('[data-z]').forEach(x=>x.onclick=()=>{
+    const z=x.dataset.z; let items;
+    if(z==='profiles') return profiles(c);
+    if(z==='notes') return notesPage(c);
+    if(z==='all') items=c.items.slice(); else if(z==='cards') items=c.items.filter(i=>i.t==='card'&&!(i.tag||'').startsWith('⭐')); else if(z==='defs') items=c.items.filter(isDef); else if(z==='know') items=c.items.filter(i=>i.t==='card'&&(i.tag||'').startsWith('⭐')); else items=c.items.filter(i=>i.id.startsWith(`${c.id}.${z}.`));
+    session(c, items, z==='all'||z==='cards'||z==='defs', ()=>course(id), 'Study', c.id+':'+z);
+  });
+  document.getElementById('dr').onclick=()=>drillList(c.id);
+  const rf=document.getElementById('rf'); rf.oninput=()=>{ try{localStorage.setItem(RK,rf.value);}catch(e){} };
+  document.getElementById('rc').onclick=()=>{ const m=document.getElementById('rm'); rf.select(); try{ (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(rf.value):Promise.reject()).then(()=>m.textContent='Copied.',()=>{ try{document.execCommand('copy');m.textContent='Copied.';}catch(e){m.textContent='Select the text and copy it.';} }); }catch(e){ m.textContent='Select the text and copy it.'; } };
+}
+function notesPage(c){
+  const b=(c.notes||[]).map(n=>`<details class="card"><summary><b>${esc(n.title)}</b>${n.sub?`<br><span class="mut">${esc(n.sub)}</span>`:''}</summary><div style="white-space:pre-line;margin-top:8px">${esc(n.body)}</div>${n.src?`<p class="mut" style="font-size:.85rem">Source: ${esc(n.src)}</p>`:''}</details>`).join('');
+  shell(c.name+' · class notes', `<p class="mut">Tap a topic to open it. Notes come from your class study guides and finals handouts, and grow as the classes move on. Hadith numbers and grades are as printed there.</p>`+b, ()=>course(c.id), 'home');
+}
+function profiles(c){
+  const b=(c.cards||[]).map(p=>`<details class="card"><summary><b>${esc(p.front)}</b><br><span class="mut">${esc(String(p.back).split('\n')[0])}</span></summary><div style="white-space:pre-line;margin-top:8px">${esc(String(p.back).split('\n').slice(2).join('\n'))}</div><p class="mut" style="white-space:pre-line">${esc(p.why||'')}</p>${p.src?`<p class="mut" style="font-size:.85rem">Source: ${esc(p.src)}</p>`:''}</details>`).join('');
+  shell(c.name+' · profiles', `<p class="mut">Tap a name to open the profile. These profiles focus on the Companions mentioned in our studies so far; it is not a comprehensive list yet. Details come from your class study guides.</p>`+b, ()=>course(c.id), 'home');
+}
+function drillList(cid){
+  const cs = cid? COURSES.filter(c=>c.id===cid):COURSES;
+  const items = cs.flatMap(c=>c.items.filter(i=>inDrill(i.id))).sort((a,b)=>st(b.id).w-st(a.id).w);
+  let b = items.length? `<button class="btn p" id="st">Start drill (${items.length})<br><small>Most-missed first</small></button><h2>Your weak spots</h2>`+items.slice(0,40).map(i=>`<div class="card"><span class="badge">${esc(COURSES.find(c=>c.id===i.course).name)}</span><span class="badge warn">missed ${st(i.id).w}×</span><div>${esc(i.q)}</div></div>`).join('') : `<div class="card">Nothing to drill right now. 🎉<br><span class="mut">Miss a question in Study and it will appear here. Progress is saved on this device only.</span></div>`;
+  shell(cid? COURSES.find(c=>c.id===cid).name+' · Drill':'Drill: all courses', b, cid? ()=>course(cid):home, 'drillall');
+  if(items.length) document.getElementById('st').onclick=()=>session(null, items, false, ()=>drillList(cid), 'Drill');
+}
+function about(){
+  shell('About & sources', `<div class="card" style="border-color:var(--acc)"><b>Not an official resource</b><br><span class="mut">This is a private study aid made by a student for personal use. It is <b>not affiliated with, endorsed by, or an official resource of Jannah Institute</b>. It is shared only with students registered in the Year of Knowledge program. Please do not forward the link. Always check the official class materials and your teachers.</span></div><div class="card" style="border-color:var(--acc)"><b>💬 Found an issue?</b><br><span class="mut">If you spot a mistake, a wrong answer or something that is not working, please contact Ināyah Inābah on Telegram so it can be fixed for everyone.</span></div><div class="card"><b>${esc(C.appName)}</b><br><span class="mut">Content updated ${esc(C.contentUpdated)}. Built from the actual class quizzes, the verified finals handouts and class materials.</span></div>
+  <div class="card"><h3>How it works</h3><ul><li><b>Updated through the year</b>: new quizzes, Must Knows and notes are added in step with our classes.</li><li><b>Study</b>: every answer explains why the right option is right and why each wrong option is wrong.</li><li><b>Drill</b>: misses are saved on this device (not shared, not synced) and repeat until you get them right ${C.masteryStreak} times in a row.</li></ul></div>
+  <div class="card"><h3>Source checks</h3><ul><li>General sources: class lecture notes and slides, assigned readings, Sunnah.com, Quran.com, Turath.io and TA announcements.</li><li>Qur'an verses were checked against Quran.com text (Sahih International) via the Quran.ai connector.</li><li>Hadith numbers and grades come from the class finals handouts, which were checked against sunnah.com. Please confirm any hadith on sunnah.com before you quote it. Graders: al-Albani (Abu Dawud); Darussalam (Tirmidhi, Ibn Majah, Nasa'i).</li><li>Where a quiz answer key was not released, the answer is derived from the class handout and is badged as such.</li></ul></div>
+  <div class="card"><h3>My bonus reflections</h3><p class="mut" style="font-size:.88rem;margin-top:0">Copies all your saved reflection drafts, one per course, so you can paste them into your own document ahead of time.</p><button class="btn s" id="ra">Copy all my reflections</button> <span class="mut" id="rn"></span></div>
+  <div class="card"><button class="btn s" id="rs">Reset my progress on this device</button><div style="height:8px"></div><button class="btn s" id="lo">Lock the app</button></div>`, null, 'about');
+  let armed=false; const rs=document.getElementById('rs'); rs.onclick=()=>{ if(!armed){armed=true; rs.textContent='Tap again to erase ALL progress on this device'; return;} store={}; save(); home(); };
+  document.getElementById('ra').onclick=()=>{ const n=document.getElementById('rn'); let t=''; COURSES.forEach(c=>{ let v=''; try{v=localStorage.getItem('yok.refl.'+c.id)||'';}catch(e){} if(v.trim()) t+=c.name+'\n'+v.trim()+'\n\n'; }); if(!t){ n.textContent='No reflections saved yet.'; return; } try{ navigator.clipboard.writeText(t).then(()=>n.textContent='Copied.',()=>n.textContent='Could not copy. Copy from each course page instead.'); }catch(e){ n.textContent='Could not copy. Copy from each course page instead.'; } };
+  document.getElementById('lo').onclick=()=>{ try{localStorage.removeItem(AUTH);}catch(e){} gate(); };
+}
+// ---------- quiz / drill / flashcard session ----------
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function session(c, items, shuf, exit, mode, key){
+  const shell=(...a)=>{ baseShell(...a); wireNav(); };
+  let list, n=0; const results={};
+  function build(fresh){
+    const p = key&&!fresh? pos[key]:null;
+    if(p && p.ids && p.ids.length && p.ids.every(id=>items.some(i=>i.id===id)) && p.n<p.ids.length){
+      list = p.ids.map(id=>items.find(i=>i.id===id)); n=p.n; return; }
+    list = shuf||mode==='Drill' ? shuffle(items.slice()) : items.slice(); n=0;
+  }
+  build(false);
+  function persist(){ if(!key) return; pos[key]={ids:list.map(i=>i.id), n, t:Date.now()}; pos.last=pos.last||{}; if(c) pos.last[c.id]=key; savePos(); }
+  function clearPos(){ if(!key) return; delete pos[key]; if(pos.last&&c&&pos.last[c.id]===key) delete pos.last[c.id]; savePos(); }
+  const right=()=>Object.values(results).filter(v=>v).length;
+  const missedList=()=>list.filter((it,i)=>results[i]===false);
+  function navBar(){ return `<div class="row" style="margin:2px 0 8px"><button class="btn s" id="pv" ${n?'':'disabled'}>← Back</button><button class="btn s" id="sk2">Skip →</button><button class="btn s" id="so">↺ Start over</button></div>`; }
+  function wireNav(){
+    const pv=document.getElementById('pv'); if(!pv) return;
+    pv.onclick=()=>{ if(n>0){ n--; show(); } };
+    document.getElementById('sk2').onclick=()=>{ n++; show(); };
+    document.getElementById('so').onclick=()=>{ for(const k in results) delete results[k]; clearPos(); build(true); show(); };
+  }
+  function show(){
+    if(n>=list.length) return done();
+    persist();
+    const it=list[n], head = navBar()+`<div class="mut" style="margin-bottom:4px">${mode} · ${n+1}/${list.length}${c?'':` · ${esc(COURSES.find(x=>x.id===it.course).name)}`}<div class="bar" style="margin-top:4px"><i style="width:${pct(n,list.length)}%"></i></div></div>`;
+    const tag = `<span class="badge">${esc(it.quiz)}</span>${it.quizNote?`<span class="badge warn">${esc(it.quizNote)}</span>`:''}`;
+    if(it.t==='card') return card(it, head);
+    if(it.t==='fill') return fill(it, head, tag);
+    if(it.t==='recall') return recall(it, head, tag);
+    return choice(it, head, tag);
+  }
+  function fin(it, ok){ if(!(n in results)) record(it.id, ok); results[n]=ok; n++; show(); }
+  function foot(it){ return `${it.src?`<div class="mut" style="font-size:.82rem">Source: ${esc(it.src)}</div>`:''}${it.flag?`<div class="flag">⚠️ ${esc(it.flag)}</div>`:''}`; }
+  function choice(it, head, tag){
+    const multi = it.t==='multi', sel = new Set(); let locked=false;
+    const draw = ()=>{
+      let h = head+tag+matnBox(it.pre,'The matn (from the text)')+`<div class="q">${esc(it.q)}</div>${multi?'<div class="mut">Select all that apply.</div>':''}<div class="grid" id="ops">`;
+      it.opts.forEach((o,i)=>{ const isR=it.ans.includes(i); let cls='opt btn'; let why='';
+        if(locked){ if(isR) {cls+=' right'; } else if(sel.has(i)) cls+=' wrong'; if(isR&&!sel.has(i)) cls+=' miss'; if(!isR) why = it.wrong[i]||''; }
+        else if(sel.has(i)) cls+=' sel';
+        const mark = locked? (isR? (sel.has(i)?'✓ ':'✓ (you missed this) '): (sel.has(i)?'✗ ':'')) : '';
+        h += `<button class="${cls}" data-i="${i}"><span class="k">${L[i]})</span><span>${mark}${esc(o)}${why?`<span class="why">Why not: ${esc(why)}</span>`:''}</span></button>`; });
+      h += `</div>`;
+      if(!locked && multi) h += `<div style="height:10px"></div><button class="btn p" id="ck">Check answer</button>`;
+      if(locked){ const ok = [...sel].sort().join()===it.ans.slice().sort().join();
+        h += `<div class="explain"><b>${ok?'✓ Correct':'✗ Not quite'}</b><br>${esc(it.why)}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}<button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button>`; }
+      shell(c?c.name:'Drill', h, exit, null);
+      $app.querySelectorAll('#ops .btn').forEach(b=>b.onclick=()=>{ if(locked) return; const i=+b.dataset.i;
+        if(multi){ sel.has(i)?sel.delete(i):sel.add(i); draw(); } else { sel.add(i); lock(); } });
+      const ck=document.getElementById('ck'); if(ck) ck.onclick=()=>{ if(sel.size) lock(); };
+      const nx=document.getElementById('nx'); if(nx) nx.onclick=()=>fin(it, [...sel].sort().join()===it.ans.slice().sort().join());
+    };
+    const lock=()=>{ locked=true; draw(); };
+    draw();
+  }
+  function fill(it, head, tag){
+    let checked=false, ok=false, val='';
+    const norm=x=>String(x).toLowerCase().replace(/[^\p{L}\p{N} ]/gu,'').replace(/\s+/g,' ').trim();
+    const draw=()=>{
+      let h = head+tag+matnBox(it.pre,'The matn (from the text)')+`<div class="q">${esc(it.q)}</div>`;
+      if(!checked) h += `<input type="text" id="fi" placeholder="Type your answer" autocomplete="off" autocapitalize="none" value="${esc(val)}"><div style="height:10px"></div><button class="btn p" id="ck">Check</button><div style="height:8px"></div><button class="btn s" id="sk">I don't know: show me</button>`;
+      else {
+        h += `<div class="explain"><b>${ok?'✓ Correct':'✗ Not quite'}</b>${val?` &nbsp;You wrote: <i>${esc(val)}</i>`:''}<br><b>Answer:</b> ${esc(it.answer)}<br><br>${esc(it.why||'')}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}`;
+        h += ok? `<button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button>` : `<div class="row"><button class="btn s" id="ov">I was actually right</button><button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button></div>`;
+      }
+      shell(c?c.name:'Drill', h, exit, null);
+      const fi=document.getElementById('fi'); if(fi){ fi.focus(); fi.addEventListener('keydown',e=>{ if(e.key==='Enter') go(); }); }
+      const ck=document.getElementById('ck'); if(ck) ck.onclick=go;
+      const sk=document.getElementById('sk'); if(sk) sk.onclick=()=>{ val=''; checked=true; ok=false; draw(); };
+      const ov=document.getElementById('ov'); if(ov) ov.onclick=()=>{ ok=true; draw(); };
+      const nx=document.getElementById('nx'); if(nx) nx.onclick=()=>fin(it, ok);
+    };
+    const go=()=>{ val=document.getElementById('fi').value; checked=true; ok=it.accept.some(a=>norm(a)===norm(val)) && norm(val)!==''; draw(); };
+    draw();
+  }
+  function recall(it, head, tag){
+    let shown=false;
+    const draw=()=>{
+      let h = head+tag+matnBox(it.pre,'The matn (from the text)')+`<div class="q">${esc(it.q)}</div>`;
+      if(!shown) h += `<div class="mut">Say or write your answer first, then reveal.</div><div style="height:8px"></div><button class="btn p" id="rv">Show answer</button>`;
+      else h += `<div class="explain"><b>Answer:</b> ${esc(it.answer)}<br><br>${esc(it.why||'')}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}<p class="mut">Be honest: did you have it?</p><div class="row"><button class="btn s" id="no">✗ Missed it</button><button class="btn s" id="yes">✓ Got it</button></div>`;
+      shell(c?c.name:'Drill', h, exit, null);
+      const rv=document.getElementById('rv'); if(rv) rv.onclick=()=>{shown=true;draw();};
+      if(shown){ document.getElementById('yes').onclick=()=>fin(it,true); document.getElementById('no').onclick=()=>fin(it,false); }
+    }; draw();
+  }
+  function card(it, head){
+    let flip=false;
+    const draw=()=>{
+      let h = head+`<div class="card flash" id="fl">${flip? `<div>${it.ar?`<div class="ar" dir="rtl" style="font-size:1.5em">${esc(it.ar)}</div><b>${esc(it.q)}</b>`:''}<div style="text-align:left;white-space:pre-line">${esc(it.answer)}</div>${it.why?`<p class="mut" style="text-align:left">${esc(it.why)}</p>`:''}${it.src?`<p class="mut" style="font-size:.8rem;text-align:left">Source: ${esc(it.src)}</p>`:''}</div>` : `<div>${it.tag?`<span class="badge">${esc(it.tag)}</span><br>`:''}${it.ar?`<div class="ar" dir="rtl" style="font-size:1.8em">${esc(it.ar)}</div>`:''}<b>${esc(it.q)}</b><p class="mut">Tap to flip</p></div>`}</div>`;
+      if(flip) h += `<div class="row"><button class="btn s" id="no">✗ Again</button><button class="btn s" id="yes">✓ Knew it</button></div>`;
+      shell(c?c.name:'Drill', h, exit, null);
+      document.getElementById('fl').onclick=()=>{ if(!flip){flip=true;draw();} };
+      if(flip){ document.getElementById('yes').onclick=()=>fin(it,true); document.getElementById('no').onclick=()=>fin(it,false); }
+    }; draw();
+  }
+  function done(){
+    clearPos(); const missed=missedList(), right_=right();
+    shell('Session complete', `<div class="card"><h2>${right_}/${list.length} correct (${pct(right_,list.length)}%)</h2><p class="mut">${missed.length? 'The '+missed.length+' you missed are saved in Drill.':'Clean sweep. Alhamdulillah!'}</p></div>`+
+      (missed.length? `<h3>Review the misses</h3>`+missed.map(m=>`<div class="card"><div class="mut">${esc(m.quiz)}</div><b>${esc(m.q)}</b><div class="explain">${esc(m.t==='mcq'||m.t==='multi'? m.ans.map(i=>L[i]+') '+m.opts[i]).join(' · '): m.answer)}<br><br>${esc(m.why||'')}</div></div>`).join(''):'')+
+      `<div class="row"><button class="btn s" id="pv2">← Review last question</button><button class="btn s" id="so2">↺ Start over</button></div><div style="height:8px"></div><button class="btn p" id="ex">Back</button>`, null, null);
+    document.getElementById('pv2').onclick=()=>{ n=list.length-1; show(); };
+    document.getElementById('so2').onclick=()=>{ for(const k in results) delete results[k]; build(true); show(); };
+    document.getElementById('ex').onclick=exit;
+  }
+  show();
+}
+// ---------- start ----------
+if(authed()) home(); else gate();
+})();
