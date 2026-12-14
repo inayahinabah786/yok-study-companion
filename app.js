@@ -151,17 +151,17 @@ function course(id){
   document.getElementById('rc').onclick=()=>{ const m=document.getElementById('rm'); rf.select(); try{ (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(rf.value):Promise.reject()).then(()=>m.textContent='Copied.',()=>{ try{document.execCommand('copy');m.textContent='Copied.';}catch(e){m.textContent='Select the text and copy it.';} }); }catch(e){ m.textContent='Select the text and copy it.'; } };
 }
 function notesPage(c){
-  const b=(c.notes||[]).map(n=>`<details class="card"><summary><b>${esc(n.title)}</b>${n.sub?`<br><span class="mut">${esc(n.sub)}</span>`:''}</summary><div style="white-space:pre-line;margin-top:8px">${esc(n.body)}</div>${n.src?`<p class="mut" style="font-size:.85rem">Source: ${esc(n.src)}</p>`:''}</details>`).join('');
+  const b=(c.notes||[]).map(n=>`<details class="card"><summary><b>${escH(n.title)}</b>${n.sub?`<br><span class="mut">${escH(n.sub)}</span>`:''}</summary><div style="white-space:pre-line;margin-top:8px">${escH(n.body)}</div>${n.src?`<p class="mut" style="font-size:.85rem">Source: ${esc(n.src)}</p>`:''}</details>`).join('');
   shell(c.name+' · class notes', `<p class="mut">Tap a topic to open it. Notes come from your class study guides and finals handouts, and grow as the classes move on. Hadith numbers and grades are as printed there.</p>`+b, ()=>course(c.id), 'home');
 }
 function profiles(c){
-  const b=(c.cards||[]).map(p=>`<details class="card"><summary><b>${esc(p.front)}</b><br><span class="mut">${esc(String(p.back).split('\n')[0])}</span></summary><div style="white-space:pre-line;margin-top:8px">${esc(String(p.back).split('\n').slice(2).join('\n'))}</div><p class="mut" style="white-space:pre-line">${esc(p.why||'')}</p>${p.src?`<p class="mut" style="font-size:.85rem">Source: ${esc(p.src)}</p>`:''}</details>`).join('');
+  const b=(c.cards||[]).map(p=>`<details class="card"><summary><b>${escH(p.front)}</b><br><span class="mut">${escH(String(p.back).split('\n')[0])}</span></summary><div style="white-space:pre-line;margin-top:8px">${esc(String(p.back).split('\n').slice(2).join('\n'))}</div><p class="mut" style="white-space:pre-line">${escH(p.why||'')}</p>${p.src?`<p class="mut" style="font-size:.85rem">Source: ${esc(p.src)}</p>`:''}</details>`).join('');
   shell(c.name+' · profiles', `<p class="mut">Tap a name to open the profile. These profiles focus on the Companions mentioned in our studies so far; it is not a comprehensive list yet. Details come from your class study guides.</p>`+b, ()=>course(c.id), 'home');
 }
 function drillList(cid){
   const cs = cid? COURSES.filter(c=>c.id===cid):COURSES;
   const items = cs.flatMap(c=>c.items.filter(i=>inDrill(i.id))).sort((a,b)=>st(b.id).w-st(a.id).w);
-  let b = items.length? `<button class="btn p" id="st">Start drill (${items.length})<br><small>Most-missed first</small></button><h2>Your weak spots</h2>`+items.slice(0,40).map(i=>`<div class="card"><span class="badge">${esc(COURSES.find(c=>c.id===i.course).name)}</span><span class="badge warn">missed ${st(i.id).w}×</span><div>${esc(i.q)}</div></div>`).join('') : `<div class="card">Nothing to drill right now. 🎉<br><span class="mut">Miss a question in Study and it will appear here. Progress is saved on this device only.</span></div>`;
+  let b = items.length? `<button class="btn p" id="st">Start drill (${items.length})<br><small>Most-missed first</small></button><h2>Your weak spots</h2>`+items.slice(0,40).map(i=>`<div class="card"><span class="badge">${esc(COURSES.find(c=>c.id===i.course).name)}</span><span class="badge warn">missed ${st(i.id).w}×</span><div>${escH(i.q)}</div></div>`).join('') : `<div class="card">Nothing to drill right now. 🎉<br><span class="mut">Miss a question in Study and it will appear here. Progress is saved on this device only.</span></div>`;
   shell(cid? COURSES.find(c=>c.id===cid).name+' · Drill':'Drill: all courses', b, cid? ()=>course(cid):home, 'drillall');
   if(items.length) document.getElementById('st').onclick=()=>session(null, items, false, ()=>drillList(cid), 'Drill');
 }
@@ -188,6 +188,7 @@ const HON_RE=new RegExp('\\b('+HON_NAMES.map(n=>n[0]).join('|')+')(?:( ibn| b\\.
 const HON_FEM=new RegExp('^('+HON_NAMES.filter(n=>n[1]).map(n=>n[0]).join('|')+')');
 function hon(t){
   t=String(t==null?'':t);
+  if(t.indexOf('\n')>=0) return t.split('\n').map(hon).join('\n');
   if(!/[A-Za-z]/.test(t)) return t;
   t=t.replace(/\b(the Messenger of Allah|the Prophet Muhammad|the Prophet|Prophet Muhammad|the Messenger(?! of Allah)|Rasulullah|Rasul Allah)(?!\s*\(?ﷺ)((?:'|’)s)?(?!\s*\(?ﷺ)/g,(m,a,b)=>a+(b||'')+' ﷺ');
   const seen={}; let out='', last=0, m; const re=new RegExp(HON_RE.source+'(?: al-[A-Z][\\w\'’]+)?','g');
@@ -314,7 +315,7 @@ function session(c, items, shuf, exit, mode, key){
   function done(){
     clearPos(); const missed=missedList(), right_=right();
     shell('Session complete', `<div class="card"><h2>${right_}/${list.length} correct (${pct(right_,list.length)}%)</h2><p class="mut">${missed.length? 'The '+missed.length+' you missed are saved in Drill.':'Clean sweep. Alhamdulillah!'}</p></div>`+
-      (missed.length? `<h3>Review the misses</h3>`+missed.map(m=>`<div class="card"><div class="mut">${esc(m.quiz)}</div><b>${esc(m.q)}</b><div class="explain">${esc(m.t==='mcq'||m.t==='multi'? m.ans.map(i=>L[i]+') '+m.opts[i]).join(' · '): m.answer)}<br><br>${esc(m.why||'')}</div></div>`).join(''):'')+
+      (missed.length? `<h3>Review the misses</h3>`+missed.map(m=>`<div class="card"><div class="mut">${esc(m.quiz)}</div><b>${escH(m.q)}</b><div class="explain">${esc(m.t==='mcq'||m.t==='multi'? m.ans.map(i=>L[i]+') '+m.opts[i]).join(' · '): m.answer)}<br><br>${escH(m.why||'')}</div></div>`).join(''):'')+
       `<div class="row"><button class="btn s" id="pv2">← Review last question</button><button class="btn s" id="so2">↺ Start over</button></div><div style="height:8px"></div><button class="btn p" id="ex">Back</button>`, null, null);
     document.getElementById('pv2').onclick=()=>{ n=list.length-1; show(); };
     document.getElementById('so2').onclick=()=>{ for(const k in results) delete results[k]; build(true); show(); };
