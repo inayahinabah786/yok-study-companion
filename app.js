@@ -175,8 +175,45 @@ function about(){
   document.getElementById('ra').onclick=()=>{ const n=document.getElementById('rn'); let t=''; COURSES.forEach(c=>{ let v=''; try{v=localStorage.getItem('yok.refl.'+c.id)||'';}catch(e){} if(v.trim()) t+=c.name+'\n'+v.trim()+'\n\n'; }); if(!t){ n.textContent='No reflections saved yet.'; return; } try{ navigator.clipboard.writeText(t).then(()=>n.textContent='Copied.',()=>n.textContent='Could not copy. Copy from each course page instead.'); }catch(e){ n.textContent='Could not copy. Copy from each course page instead.'; } };
   document.getElementById('lo').onclick=()=>{ try{localStorage.removeItem(AUTH);}catch(e){} gate(); };
 }
+// Honorifics: shown after the first mention of a Companion or the Prophet in a displayed text (display only; stored answers are unchanged).
+const HON_M='رضي الله عنه', HON_F='رضي الله عنها';
+const HON_NAMES=[
+ ['Abu Bakr',0],['Umar(?! (?:ibn|b\\.) Abd)',0],['Uthman(?![a-z])',0],['Ali(?! Imran)(?![a-z])',0],
+ ['Zayd(?! ibn Amr)',0],['Abu Zayd',0],['Abu Hurayrah',0],['Anas',0],['Ibn \'Abbas',0],['Ibn Mas\'ud',0],
+ ['Ubayy(?! ibn Khalaf)',0],['Mu\'adh(?!ah)',0],['Abu Khuzaymah',0],['Khuzaymah ibn Thabit',0],['Abu ad-Darda\'?',0],
+ ['Talhah',0],['Sa\'d ibn Abi Waqqas',0],['Abdullah ibn Mas\'ud',0],['Hudhayfah',0],['Abdur?-?Rahman ibn Awf',0],
+ ['Hafsah',1],['Aisha',1],['A\'ishah',1],['Khadijah',1],['Fatimah',1],['Umm Salamah',1]
+];
+const HON_RE=new RegExp('\\b('+HON_NAMES.map(n=>n[0]).join('|')+')(?:( ibn| b\\.) ([A-Z][\\w\'’-]*)(?: (?:ibn|b\\.|al-|Al-) ?[A-Z][\\w\'’-]*)?)?(\\\'s)?(?!\\w)','');
+const HON_FEM=new RegExp('^('+HON_NAMES.filter(n=>n[1]).map(n=>n[0]).join('|')+')');
+function hon(t){
+  t=String(t==null?'':t);
+  if(!/[A-Za-z]/.test(t)) return t;
+  t=t.replace(/\b(the Messenger of Allah|the Prophet Muhammad|the Prophet|Prophet Muhammad|the Messenger(?! of Allah)|Rasulullah|Rasul Allah)(?!\s*\(?ﷺ)((?:'|’)s)?(?!\s*\(?ﷺ)/g,(m,a,b)=>a+(b||'')+' ﷺ');
+  const seen={}; let out='', last=0, m; const re=new RegExp(HON_RE.source+'(?: al-[A-Z][\\w\'’]+)?','g');
+  while((m=re.exec(t))){
+    const end=m.index+m[0].length, after=t.slice(end,end+10), key=m[1];
+    if(seen[key]) continue; seen[key]=1;
+    if(/^\s*\(?(RA|ra|ر|ؓ|may|radi)/i.test(after)) continue;
+    out+=t.slice(last,end)+' ('+(HON_FEM.test(key)?HON_F:HON_M)+')'; last=end;
+  }
+  return out+t.slice(last);
+}
+const escH = s => esc(hon(s));
+
 // ---------- quiz / drill / flashcard session ----------
 function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+// Shuffle the answer options of a question so the right answer is not always near the top.
+// Left in order when the wording depends on order (True/False, "all of the above", letter references).
+function shuffled(it){
+  const n=it.opts.length; if(n<3) return it;
+  const txt=it.opts.join(' | ')+' '+(it.why||'')+' '+Object.values(it.wrong||{}).join(' ');
+  if(/\b(all|none|both|neither|any) of the (above|these|options)|\b(both|all) [A-D]\b|\b(option|answer|choice)s? [A-E]\b|\b[A-E]\)|\b[A-E] (and|&) [A-E]\b/i.test(txt)) return it;
+  const perm=shuffle([...Array(n).keys()]);
+  const inv=[]; perm.forEach((o,i)=>inv[o]=i);
+  const wrong={}; for(const k in (it.wrong||{})) wrong[inv[+k]]=it.wrong[k];
+  return Object.assign({},it,{opts:perm.map(o=>it.opts[o]), ans:it.ans.map(a=>inv[a]), wrong});
+}
 function session(c, items, shuf, exit, mode, key){
   const shell=(...a)=>{ baseShell(...a); wireNav(); };
   let list, n=0; const results={};
@@ -211,18 +248,19 @@ function session(c, items, shuf, exit, mode, key){
   function fin(it, ok){ if(!(n in results)) record(it.id, ok); results[n]=ok; n++; show(); }
   function foot(it){ return `${it.src?`<div class="mut" style="font-size:.82rem">Source: ${esc(it.src)}</div>`:''}${it.flag?`<div class="flag">⚠️ ${esc(it.flag)}</div>`:''}`; }
   function choice(it, head, tag){
+    it = shuffled(it);
     const multi = it.t==='multi', sel = new Set(); let locked=false;
     const draw = ()=>{
-      let h = head+tag+matnBox(it.pre,'The matn (from the text)')+`<div class="q">${esc(it.q)}</div>${multi?'<div class="mut">Select all that apply.</div>':''}<div class="grid" id="ops">`;
+      let h = head+tag+matnBox(it.pre,'The matn (from the text)')+`<div class="q">${escH(it.q)}</div>${multi?'<div class="mut">Select all that apply.</div>':''}<div class="grid" id="ops">`;
       it.opts.forEach((o,i)=>{ const isR=it.ans.includes(i); let cls='opt btn'; let why='';
         if(locked){ if(isR) {cls+=' right'; } else if(sel.has(i)) cls+=' wrong'; if(isR&&!sel.has(i)) cls+=' miss'; if(!isR) why = it.wrong[i]||''; }
         else if(sel.has(i)) cls+=' sel';
         const mark = locked? (isR? (sel.has(i)?'✓ ':'✓ (you missed this) '): (sel.has(i)?'✗ ':'')) : '';
-        h += `<button class="${cls}" data-i="${i}"><span class="k">${L[i]})</span><span>${mark}${esc(o)}${why?`<span class="why">Why not: ${esc(why)}</span>`:''}</span></button>`; });
+        h += `<button class="${cls}" data-i="${i}"><span class="k">${L[i]})</span><span>${mark}${escH(o)}${why?`<span class="why">Why not: ${escH(why)}</span>`:''}</span></button>`; });
       h += `</div>`;
       if(!locked && multi) h += `<div style="height:10px"></div><button class="btn p" id="ck">Check answer</button>`;
       if(locked){ const ok = [...sel].sort().join()===it.ans.slice().sort().join();
-        h += `<div class="explain"><b>${ok?'✓ Correct':'✗ Not quite'}</b><br>${esc(it.why)}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}<button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button>`; }
+        h += `<div class="explain"><b>${ok?'✓ Correct':'✗ Not quite'}</b><br>${escH(it.why)}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}<button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button>`; }
       shell(c?c.name:'Drill', h, exit, null);
       $app.querySelectorAll('#ops .btn').forEach(b=>b.onclick=()=>{ if(locked) return; const i=+b.dataset.i;
         if(multi){ sel.has(i)?sel.delete(i):sel.add(i); draw(); } else { sel.add(i); lock(); } });
@@ -236,10 +274,10 @@ function session(c, items, shuf, exit, mode, key){
     let checked=false, ok=false, val='';
     const norm=x=>String(x).toLowerCase().replace(/[^\p{L}\p{N} ]/gu,'').replace(/\s+/g,' ').trim();
     const draw=()=>{
-      let h = head+tag+matnBox(it.pre,'The matn (from the text)')+`<div class="q">${esc(it.q)}</div>`;
+      let h = head+tag+matnBox(it.pre,'The matn (from the text)')+`<div class="q">${escH(it.q)}</div>`;
       if(!checked) h += `<input type="text" id="fi" placeholder="Type your answer" autocomplete="off" autocapitalize="none" value="${esc(val)}"><div style="height:10px"></div><button class="btn p" id="ck">Check</button><div style="height:8px"></div><button class="btn s" id="sk">I don't know: show me</button>`;
       else {
-        h += `<div class="explain"><b>${ok?'✓ Correct':'✗ Not quite'}</b>${val?` &nbsp;You wrote: <i>${esc(val)}</i>`:''}<br><b>Answer:</b> ${esc(it.answer)}<br><br>${esc(it.why||'')}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}`;
+        h += `<div class="explain"><b>${ok?'✓ Correct':'✗ Not quite'}</b>${val?` &nbsp;You wrote: <i>${esc(val)}</i>`:''}<br><b>Answer:</b> ${escH(it.answer)}<br><br>${esc(it.why||'')}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}`;
         h += ok? `<button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button>` : `<div class="row"><button class="btn s" id="ov">I was actually right</button><button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button></div>`;
       }
       shell(c?c.name:'Drill', h, exit, null);
@@ -255,9 +293,9 @@ function session(c, items, shuf, exit, mode, key){
   function recall(it, head, tag){
     let shown=false;
     const draw=()=>{
-      let h = head+tag+matnBox(it.pre,'The matn (from the text)')+`<div class="q">${esc(it.q)}</div>`;
+      let h = head+tag+matnBox(it.pre,'The matn (from the text)')+`<div class="q">${escH(it.q)}</div>`;
       if(!shown) h += `<div class="mut">Say or write your answer first, then reveal.</div><div style="height:8px"></div><button class="btn p" id="rv">Show answer</button>`;
-      else h += `<div class="explain"><b>Answer:</b> ${esc(it.answer)}<br><br>${esc(it.why||'')}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}<p class="mut">Be honest: did you have it?</p><div class="row"><button class="btn s" id="no">✗ Missed it</button><button class="btn s" id="yes">✓ Got it</button></div>`;
+      else h += `<div class="explain"><b>Answer:</b> ${escH(it.answer)}<br><br>${esc(it.why||'')}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}<p class="mut">Be honest: did you have it?</p><div class="row"><button class="btn s" id="no">✗ Missed it</button><button class="btn s" id="yes">✓ Got it</button></div>`;
       shell(c?c.name:'Drill', h, exit, null);
       const rv=document.getElementById('rv'); if(rv) rv.onclick=()=>{shown=true;draw();};
       if(shown){ document.getElementById('yes').onclick=()=>fin(it,true); document.getElementById('no').onclick=()=>fin(it,false); }
@@ -266,7 +304,7 @@ function session(c, items, shuf, exit, mode, key){
   function card(it, head){
     let flip=false;
     const draw=()=>{
-      let h = head+`<div class="card flash" id="fl">${flip? `<div>${it.ar?`<div class="ar" dir="rtl" style="font-size:1.5em">${esc(it.ar)}</div><b>${esc(it.q)}</b>`:''}<div style="text-align:left;white-space:pre-line">${esc(it.answer)}</div>${it.why?`<p class="mut" style="text-align:left">${esc(it.why)}</p>`:''}${it.src?`<p class="mut" style="font-size:.8rem;text-align:left">Source: ${esc(it.src)}</p>`:''}</div>` : `<div>${it.tag?`<span class="badge">${esc(it.tag)}</span><br>`:''}${it.ar?`<div class="ar" dir="rtl" style="font-size:1.8em">${esc(it.ar)}</div>`:''}<b>${esc(it.q)}</b><p class="mut">Tap to flip</p></div>`}</div>`;
+      let h = head+`<div class="card flash" id="fl">${flip? `<div>${it.ar?`<div class="ar" dir="rtl" style="font-size:1.5em">${esc(it.ar)}</div><b>${escH(it.q)}</b>`:''}<div style="text-align:left;white-space:pre-line">${escH(it.answer)}</div>${it.why?`<p class="mut" style="text-align:left">${escH(it.why)}</p>`:''}${it.src?`<p class="mut" style="font-size:.8rem;text-align:left">Source: ${esc(it.src)}</p>`:''}</div>` : `<div>${it.tag?`<span class="badge">${esc(it.tag)}</span><br>`:''}${it.ar?`<div class="ar" dir="rtl" style="font-size:1.8em">${esc(it.ar)}</div>`:''}<b>${escH(it.q)}</b><p class="mut">Tap to flip</p></div>`}</div>`;
       if(flip) h += `<div class="row"><button class="btn s" id="no">✗ Again</button><button class="btn s" id="yes">✓ Knew it</button></div>`;
       shell(c?c.name:'Drill', h, exit, null);
       document.getElementById('fl').onclick=()=>{ if(!flip){flip=true;draw();} };
