@@ -117,7 +117,7 @@ function course(id){
   if(c.updated) b += `<p class="mut">Covers: ${esc(c.updated)}</p>`;
   if(EXAMS[c.id]) b += `<p class="mut">📝 Final exam: <b>${EXAMS[c.id]}</b>, 9:00 to 11:00 AM CT (alternative 6 PM CT).</p>`;
   const isPrac=z=>z.id==='w'||z.id==='d'||/p$/.test(z.id);
-  const qBtn=z=>`<button class="btn" data-z="${z.id}"><b>${esc(z.title)}</b> <small>${z.qs.length} questions</small><br><small>${esc(z.scope||'')}</small>${resumeTxt(z.id)}${z.note?`<br><span class="badge warn">${esc(z.note)}</span>`:''}</button>`;
+  const qBtn=z=>`<button class="btn" data-z="${z.id}"><b>${escH(z.title)}</b> <small>${z.qs.length} questions</small><br><small>${escG(z.scope||'')}</small>${resumeTxt(z.id)}${z.note?`<br><span class="badge warn">${escG(z.note)}</span>`:''}</button>`;
   const past=(c.quizzes||[]).filter(z=>!isPrac(z)), prac=(c.quizzes||[]).filter(isPrac);
   if(past.length) b += `<h2>🗂 Past quizzes</h2><p class="mut" style="margin-top:0">The quizzes we have already taken, with why each answer is right or wrong.</p><div class="grid">${past.map(qBtn).join('')}</div>`;
   const pnote='Whenever a quiz is announced along with what it will cover, a matching practice quiz is added here so you can prepare in time.';
@@ -139,11 +139,21 @@ function course(id){
   const RK='yok.refl.'+c.id; let rv=''; try{rv=localStorage.getItem(RK)||'';}catch(e){}
   b += `<h2>✍️ ${c.id==='tazkiyah'?'Reflection draft':'Bonus reflection draft'}</h2><div class="card"><p class="mut" style="font-size:.88rem;margin-top:0">${c.id==='tazkiyah'?'Tazkiyah has no final. Use this space to gather your own reflections on how the course is changing you, for your assignments. Saved on this device only. For the exam subjects, the last question on every exam:':'The last question on every exam:'} "In 3-5 sentences, please explain how the subject this semester has inspired change in your life." Write it in your own words now, then copy and paste it into your own document ahead of time. Saved on this device only.</p><textarea id="rf" rows="5" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)">${esc(rv)}</textarea><div style="height:8px"></div><button class="btn s" id="rc">Copy</button> <span class="mut" id="rm"></span></div>`;
   shell(c.name, b, home, 'home');
+  $app.querySelectorAll('button.btn[data-z]').forEach(x=>{
+    const z=x.dataset.z; if(z==='profiles'||z==='notes'||/Continue where you left off/.test(x.textContent)) return;
+    const p=pos[c.id+':'+z], prog=p&&p.n>0&&p.n<p.ids.length;
+    const d=document.createElement('div'); d.className='card qcard'; if(x.getAttribute('style')) d.setAttribute('style',x.getAttribute('style'));
+    d.innerHTML=x.innerHTML.replace(/(<br>)?<span class="badge">▶[^<]*<\/span>/,'');
+    const row=document.createElement('div'); row.className='qact';
+    row.innerHTML=prog?`<button class="btn p" data-z="${z}">▶ Resume at question ${p.n+1} of ${p.ids.length}</button><button class="btn s" data-z="${z}" data-f="1">Bismillah, start over</button>`:`<button class="btn p" data-z="${z}" data-f="1">Bismillah, start</button>`;
+    d.appendChild(row); x.replaceWith(d);
+  });
   $app.querySelectorAll('[data-z]').forEach(x=>x.onclick=()=>{
     const z=x.dataset.z; let items;
     if(z==='profiles') return profiles(c);
     if(z==='notes') return notesPage(c);
     if(z==='all') items=c.items.slice(); else if(z==='cards') items=c.items.filter(i=>i.t==='card'&&!(i.tag||'').startsWith('⭐')&&i.tag!=='📖 Essential surahs'); else if(z==='surahs') items=c.items.filter(i=>i.t==='card'&&i.tag==='📖 Essential surahs'); else if(z==='defs') items=c.items.filter(isDef); else if(z==='know') items=c.items.filter(i=>i.t==='card'&&(i.tag||'').startsWith('⭐')); else items=c.items.filter(i=>i.id.startsWith(`${c.id}.${z}.`));
+    window.__fresh=!!x.dataset.f;
     session(c, items, z==='all'||z==='cards'||z==='defs', ()=>course(id), 'Study', c.id+':'+z);
   });
   document.getElementById('dr').onclick=()=>drillList(c.id);
@@ -167,7 +177,7 @@ function drillList(cid){
 }
 function about(){
   shell('About & sources', `<div class="card" style="border-color:var(--acc)"><b>Not an official resource</b><br><span class="mut">This is a private study aid made by a student for personal use. It is <b>not affiliated with, endorsed by, or an official resource of Jannah Institute</b>. It is shared only with students registered in the Year of Knowledge program. Please share it only with registered YOK sisters, for example in the YOK Telegram group. Always check the official class materials and your teachers.</span></div><div class="card" style="border-color:var(--acc)"><b>💬 Found an issue?</b><br><span class="mut">If you spot a mistake, a wrong answer or something that is not working, please contact Ināyah Inābah on Telegram (<a href="https://t.me/inayahinabah786" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@inayahinabah786</a>) so it can be fixed for everyone.</span></div><div class="card"><b>${esc(C.appName)}</b><br><span class="mut">Content updated ${esc(C.contentUpdated)}. Built from the actual class quizzes, the verified finals handouts and class materials.</span></div>
-  <div class="card"><h3>Who is who</h3><ul><li><b>Usmani</b>: Mufti Muhammad Taqi Usmani, <i>An Approach to the Qur'anic Sciences</i> (Ulum al-Quran course book).</li><li><b>Qadhi</b>: Sh. Yasir Qadhi, <i>An Introduction to the Sciences of the Qur'aan</i> (course book).</li><li><b>al-Suyuti</b>: Imam Jalal al-Din al-Suyuti, <i>al-Itqan fi ʿUlum al-Qurʾan</i> (classical reference used in class).</li><li><b>al-Zarqani</b>: author of <i>Manahil al-ʿIrfan fi ʿUlum al-Qurʾan</i>, recommended by the teacher for Arabic readers.</li><li><b>Titles</b>: Sayyiduna (our master) is used for male Companions and Sayyidatuna for female Companions, with raḍiyAllāhu ʿanhu / ʿanhā, and ﷺ after the Prophet.</li></ul></div><div class="card"><h3>How it works</h3><ul><li><b>Updated through the year</b>: new quizzes, Must Knows and notes are added in step with our classes.</li><li><b>Always current</b>: updates arrive on their own. If you have installed the app on your phone, close it completely (swipe it away) and open it again to receive the latest version.</li><li><b>Study</b>: every answer explains why the right option is right and why each wrong option is wrong.</li><li><b>Drill</b>: misses are saved on this device (not shared, not synced) and repeat until you get them right ${C.masteryStreak} times in a row.</li></ul></div>
+  <div class="card"><h3>Who is who</h3><ul><li><b>Usmani</b>: Mufti Muhammad Taqi Usmani, <i>An Approach to the Qur'anic Sciences</i> (Ulum al-Quran course book).</li><li><b>Qadhi</b>: Shaykh Yasir Qadhi, <i>An Introduction to the Sciences of the Qur'aan</i> (course book).</li><li><b>al-Suyuti</b>: Imam Jalal al-Din al-Suyuti, <i>al-Itqan fi ʿUlum al-Qurʾan</i> (classical reference used in class).</li><li><b>al-Zarqani</b>: author of <i>Manahil al-ʿIrfan fi ʿUlum al-Qurʾan</i>, recommended by the teacher for Arabic readers.</li><li><b>Titles</b>: Sayyiduna (our master) is used for male Companions and Sayyidatuna for female Companions, with raḍiyAllāhu ʿanhu / ʿanhā, and ﷺ after the Prophet.</li></ul></div><div class="card"><h3>How it works</h3><ul><li><b>Updated through the year</b>: new quizzes, Must Knows and notes are added in step with our classes.</li><li><b>Always current</b>: updates arrive on their own. If you have installed the app on your phone, close it completely (swipe it away) and open it again to receive the latest version.</li><li><b>Study</b>: every answer explains why the right option is right and why each wrong option is wrong.</li><li><b>Drill</b>: misses are saved on this device (not shared, not synced) and repeat until you get them right ${C.masteryStreak} times in a row.</li></ul></div>
   <div class="card"><h3>Source checks</h3><ul><li>General sources: class lecture notes and slides, assigned readings, Sunnah.com, Quran.com, Turath.io and TA announcements.</li><li>Qur'an verses were checked against Quran.com text (Sahih International) via the Quran.ai connector.</li><li>Hadith in Sahih al-Bukhari and Sahih Muslim are accepted as authentic by consensus. Grades for other collections are from sunnah.com, with the grader named: al-Albani (Abu Dawud); Darussalam (Tirmidhi, Ibn Majah, Nasa'i).</li><li>Where a quiz answer key was not released, the answer is derived from the class handout and is badged as such.</li></ul></div>
   <div class="card"><h3>My bonus reflections</h3><p class="mut" style="font-size:.88rem;margin-top:0">Copies all your saved reflection drafts, one per course, so you can paste them into your own document ahead of time.</p><button class="btn s" id="ra">Copy all my reflections</button> <span class="mut" id="rn"></span></div>
   <div class="card"><button class="btn s" id="rs">Reset my progress on this device</button><div style="height:8px"></div><button class="btn s" id="lo">Lock the app</button></div>`, null, 'about');
@@ -190,9 +200,14 @@ const HON_GLOSS={'Abu Bakr':[/Caliph/,'the first Caliph'],'Umar':[/Caliph/,'the 
  'Zayd':[/scribe/i,'the Prophet\'s ﷺ chief scribe of revelation'],'Hafsah':[/wife|daughter of/i,'daughter of Umar and wife of the Prophet ﷺ'],'Aisha':[/wife/i,'wife of the Prophet ﷺ'],
  'Khadijah':[/wife/i,'the Prophet\'s ﷺ first wife'],'Fatimah':[/daughter/i,'daughter of the Prophet ﷺ']};
 const SCH_GLOSS=[[/\b(?:al-)?Usmani\b/,/Taqi/,'Mufti Muhammad Taqi Usmani','author of An Approach to the Qur\'anic Sciences'],
- [/\bQadhi\b/,/Yasir/,'Sh. Yasir Qadhi','author of An Introduction to the Sciences of the Qur\'aan'],
+ [/\bQadhi\b/,/Yasir/,'Shaykh Yasir Qadhi','author of An Introduction to the Sciences of the Qur\'aan'],
  [/\b(?:al-)?Suyuti\b/,/Jalal|Imam/,'Imam Jalal al-Din al-Suyuti','author of al-Itqan fi ʿUlum al-Qurʾan'],
  [/\b(?:al-)?Zarqani\b/,/Abd|ʿAbd|Muhammad/,'Muhammad ʿAbd al-ʿAzim al-Zarqani','author of Manahil al-ʿIrfan fi ʿUlum al-Qurʾan']];
+const SCH=[
+ {re:/\bQadhi\b/g,pre:/(Yasir|Shaykh|Sheikh|Sh\.) $/,first:'Shaykh Yasir Qadhi',later:'Shaykh Yasir Qadhi',book:"An Introduction to the Sciences of the Qur'aan"},
+ {re:/\b(?:al-)?Usmani\b/g,pre:/(Taqi|Mufti) $/,first:'Mufti Muhammad Taqi Usmani',later:'Mufti Taqi Usmani',book:"An Approach to the Qur'anic Sciences"},
+ {re:/\b(?:al-)?Suyuti\b/g,pre:/(Imam|Din) $/,first:'Imam Jalal al-Din al-Suyuti',later:'Imam al-Suyuti',book:'al-Itqan fi ʿUlum al-Qurʾan'},
+ {re:/\b(?:al-)?Zarqani\b/g,pre:/(Azim|Muhammad) $/,first:'Muhammad ʿAbd al-ʿAzim al-Zarqani',later:'al-Zarqani',book:'Manahil al-ʿIrfan fi ʿUlum al-Qurʾan'}];
 const HON_FULL={'Abu Bakr':'Abu Bakr al-Siddiq','Umar':'Umar ibn al-Khattab','Uthman':'Uthman ibn Affan','Ali':'Ali ibn Abi Talib','Aisha':'Aisha bint Abu Bakr','Hafsah':'Hafsah bint Umar','Khadijah':'Khadijah bint Khuwaylid'};
 function hon(t,g,st){
   t=String(t==null?'':t); st=st||{gl:{}};
@@ -217,7 +232,11 @@ function hon(t,g,st){
     out+=t.slice(last,ms)+(titled?'':(fem?'Sayyidatuna ':'Sayyiduna '))+t.slice(ms,m.index)+nm+(done?'':' ('+(fem?HON_F:HON_M)+')')+gl; last=end;
   }
   out+=t.slice(last);
-  SCH_GLOSS.forEach(([re2,skip,full,txt],k)=>{ if(st.gl['s'+k]||skip.test(out)) return; const mm=re2.exec(out); if(!mm) return; st.gl['s'+k]=1; const e=mm.index+mm[0].length; out=out.slice(0,mm.index)+full+(g?' ('+txt+')':'')+out.slice(e); });
+  out=out.replace(/\b(?:Sh\.|Sheikh|Shaykh) Yasir Qadhi\b/g,'Qadhi');
+  SCH.forEach(S=>{ let first=true; out=out.replace(S.re,(m,off,str)=>{ const pre=str.slice(Math.max(0,off-14),off); if(S.pre.test(pre)) { first=false; return m; }
+    const after=str.slice(off+m.length); let r=first?S.first:S.later;
+    if(first){ first=false; if(str.indexOf(S.book.slice(0,18))<0){ r += /^,?\s*(ch\.|chapter|pp?\.|ch\b)/i.test(after)? ', '+S.book+(/^,/.test(after)?'':',') : ' ('+S.book+')'; } }
+    return r; }); });
   return out;
 }
 const HFOOT=`<div class="mut" style="font-size:.8rem;margin-top:6px">Hadith in Sahih al-Bukhari and Sahih Muslim are accepted as authentic by consensus. Grades for other collections are from sunnah.com, with the grader named.</div>`;
@@ -247,7 +266,7 @@ function session(c, items, shuf, exit, mode, key){
       list = p.ids.map(id=>items.find(i=>i.id===id)); n=p.n; return; }
     list = shuf||mode==='Drill' ? shuffle(items.slice()) : items.slice(); n=0;
   }
-  build(false);
+  build(!!window.__fresh); window.__fresh=false;
   function persist(){ if(!key) return; pos[key]={ids:list.map(i=>i.id), n, t:Date.now()}; pos.last=pos.last||{}; if(c) pos.last[c.id]=key; savePos(); }
   function clearPos(){ if(!key) return; delete pos[key]; if(pos.last&&c&&pos.last[c.id]===key) delete pos.last[c.id]; savePos(); }
   const right=()=>Object.values(results).filter(v=>v).length;
@@ -270,7 +289,7 @@ function session(c, items, shuf, exit, mode, key){
     return choice(it, head, tag);
   }
   function fin(it, ok){ if(!(n in results)) record(it.id, ok); results[n]=ok; n++; show(); }
-  function foot(it){ return `${hasH(it)?HFOOT:''}${it.src?`<div class="mut" style="font-size:.82rem">Source: ${esc(it.src)}</div>`:''}${it.flag?`<div class="flag">⚠️ ${esc(it.flag)}</div>`:''}`; }
+  function foot(it){ return `${hasH(it)?HFOOT:''}${it.src?`<div class="mut" style="font-size:.82rem">Source: ${escG(it.src)}</div>`:''}${it.flag?`<div class="flag">⚠️ ${esc(it.flag)}</div>`:''}`; }
   function choice(it, head, tag){
     it = shuffled(it);
     const multi = it.t==='multi', sel = new Set(); let locked=false;
@@ -328,7 +347,7 @@ function session(c, items, shuf, exit, mode, key){
   function card(it, head){
     let flip=false;
     const draw=()=>{
-      let h = head+`<div class="card flash" id="fl">${flip? `<div>${it.ar?`<div class="ar" dir="rtl" style="font-size:1.5em">${esc(it.ar)}</div><b>${escH(it.q)}</b>`:''}<div style="text-align:left;white-space:pre-line">${escG(it.answer)}</div>${it.why?`<p class="mut" style="text-align:left">${escG(it.why)}</p>`:''}${it.src?`<p class="mut" style="font-size:.8rem;text-align:left">Source: ${esc(it.src)}</p>`:''}</div>` : `<div>${it.tag?`<span class="badge">${esc(it.tag)}</span><br>`:''}${it.ar?`<div class="ar" dir="rtl" style="font-size:1.8em">${esc(it.ar)}</div>`:''}<b>${escH(it.q)}</b><p class="mut">Tap to flip</p></div>`}</div>`;
+      let h = head+`<div class="card flash" id="fl">${flip? `<div>${it.ar?`<div class="ar" dir="rtl" style="font-size:1.5em">${esc(it.ar)}</div><b>${escH(it.q)}</b>`:''}<div style="text-align:left;white-space:pre-line">${escG(it.answer)}</div>${it.why?`<p class="mut" style="text-align:left">${escG(it.why)}</p>`:''}${it.src?`<p class="mut" style="font-size:.8rem;text-align:left">Source: ${escG(it.src)}</p>`:''}</div>` : `<div>${it.tag?`<span class="badge">${esc(it.tag)}</span><br>`:''}${it.ar?`<div class="ar" dir="rtl" style="font-size:1.8em">${esc(it.ar)}</div>`:''}<b>${escH(it.q)}</b><p class="mut">Tap to flip</p></div>`}</div>`;
       if(flip) h += `<div class="row"><button class="btn s" id="no">✗ Again</button><button class="btn s" id="yes">✓ Knew it</button></div>`;
       shell(c?c.name:'Drill', h, exit, null);
       document.getElementById('fl').onclick=()=>{ if(!flip){flip=true;draw();} };

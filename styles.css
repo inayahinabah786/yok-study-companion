@@ -53,3 +53,5 @@ a{color:var(--acc)}
 .verse .en{color:var(--ink)}
 .verse a{color:var(--acc)}
 .vref{white-space:nowrap}
+
+.qcard .qact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.qcard .qact .btn{width:auto;flex:1 1 150px;text-align:center}
