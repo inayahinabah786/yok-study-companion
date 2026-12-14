@@ -2,7 +2,7 @@
 // Qur'an text checked on Quran.com (Sahih International) via Quran.ai connector, 2026-12-13.
 const QS = 'Quran Sciences finals handout';
 const NT = ['True','False'];
-YOK.add({id:'quran', name:"Ulum al-Qur'an", icon:'📖', sub:"Qur'anic Sciences", blurb:"Quizzes 1–4. TA reminder: memorize the definition of the Qur'an (note the word 'uncreated'); in definitions give BOTH the linguistic and technical meaning; some quiz questions repeat on the final.", updated:'Quizzes 1–4 (definition, wahy, history of descent, first and last revelations)',
+YOK.add({id:'quran', name:"Ulum al-Qur'an", icon:'📖', sub:"Qur'anic Sciences", blurb:"Quizzes 1–4.", notice:{h:"TA reminder", t:["Memorize the definition of the Qur'an (note the word 'uncreated').","In definitions give BOTH the linguistic and the technical meaning.","Some quiz questions repeat on the final."]}, updated:'Quizzes 1–4 (definition, wahy, history of descent, first and last revelations)',
 quizzes:[
 Q('q1','Quiz 1',"Virtues of studying the Qur'anic sciences; engagement with the Qur'an",[
 M("What are the Sciences of the Qur'an ('Ulum al-Qur'an)?",["Sciences related only to memorizing the Qur'an","Studies concerned with the Book of revelation sent down upon Prophet Muhammad ﷺ","The history of Islamic civilization","The study of Arabic poetry"],[1],"Slides (al-Sabuni): 'Studies concerned with the Book of revelation sent down upon the last Prophet Muhammad ﷺ.' Qadhi: sciences with a direct bearing on the recitation, history, understanding and implementation of the Qur'an.",{0:"Memorization is only one topic, not the whole field.",2:"Civilizational history is a different subject.",3:"Poetry is not the subject, though Arabic helps."},QS+" §2.1"),

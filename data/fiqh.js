@@ -1,7 +1,7 @@
 // Fiqh. Source: quiz-bank/Fiqh.md + finals-handouts/fiqh.md (class slides, Sheikha Zehra; textbook: Fiqh al-Sunnah, Sayyid Sabiq).
 const FQ = 'Fiqh finals handout';
 const TT = ["True","False"];
-YOK.add({id:'fiqh', name:'Fiqh', icon:'🕌', sub:'Purification & Salah (Fiqh al-Sunnah)', blurb:'Quizzes 1–3. On exams, answer according to the textbook (Fiqh al-Sunnah) where it differs from your own madhhab.', updated:'Quizzes 1–3 (intro, purification, menstruation, salah basics, pillars and sunan)',
+YOK.add({id:'fiqh', name:'Fiqh', icon:'🕌', sub:'Purification & Salah (Fiqh al-Sunnah)', blurb:'Quizzes 1–3.', notice:{h:'Exam reminder', t:['On exams, answer according to the textbook (Fiqh al-Sunnah) where it differs from your own madhhab.']}, updated:'Quizzes 1–3 (intro, purification, menstruation, salah basics, pillars and sunan)',
 quizzes:[
 Q('q1','Quiz 1','Intro to fiqh, madhhabs and the four imams; purification',[
 M("Which option is NOT one of the definitions of Fiqh, whether linguistic or technical?",

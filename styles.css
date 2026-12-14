@@ -55,3 +55,5 @@ a{color:var(--acc)}
 .vref{white-space:nowrap}
 
 .qcard .qact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.qcard .qact .btn{width:auto;flex:1 1 150px;text-align:center}
+
+.notice{border:2px solid var(--coral);background:var(--blush);border-radius:14px;padding:12px 14px;margin:12px 0;box-shadow:0 2px 0 rgba(58,90,136,.12)}.notice .nh{font-weight:700;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}.notice .ni{font-size:1.3rem;vertical-align:-2px}.notice ul{margin:4px 0 0 18px;padding:0}.notice li{margin:3px 0;color:var(--ink)}
