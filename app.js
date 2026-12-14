@@ -184,15 +184,16 @@ const HON_NAMES=[
  ['Talhah',0],['Sa\'d ibn Abi Waqqas',0],['Abdullah ibn Mas\'ud',0],['Hudhayfah',0],['Abdur?-?Rahman ibn Awf',0],
  ['Hafsah',1],['Aisha',1],['A\'ishah',1],['Khadijah',1],['Fatimah',1],['Umm Salamah',1]
 ];
-const HON_RE=new RegExp('\\b('+HON_NAMES.map(n=>n[0]).join('|')+')(?:( ibn| b\\.) ([A-Z][\\w\'’-]*)(?: (?:ibn|b\\.|al-|Al-) ?[A-Z][\\w\'’-]*)?)?(\\\'s)?(?!\\w)','');
+const HON_RE=new RegExp('\\b('+HON_NAMES.map(n=>n[0]).join('|')+')(?:( ibn| b\\.) ((?:al-)?[A-Z][\\w\'’-]*)(?: (?:ibn|b\\.|al-|Al-) ?[A-Z][\\w\'’-]*)?)?(\\\'s)?(?!\\w)','');
 const HON_FEM=new RegExp('^('+HON_NAMES.filter(n=>n[1]).map(n=>n[0]).join('|')+')');
 const HON_GLOSS={'Abu Bakr':[/Caliph/,'the first Caliph'],'Umar':[/Caliph/,'the second Caliph'],'Uthman':[/Caliph/,'the third Caliph'],'Ali':[/Caliph|cousin/,'the fourth Caliph and cousin of the Prophet ﷺ'],
- 'Zayd':[/scribe/i,'the Prophet\'s ﷺ chief scribe of revelation'],'Hafsah':[/wife|daughter of/i,'daughter of Umar and wife of the Prophet ﷺ'],'Aisha':[/wife/i,'wife of the Prophet ﷺ and daughter of Abu Bakr'],
+ 'Zayd':[/scribe/i,'the Prophet\'s ﷺ chief scribe of revelation'],'Hafsah':[/wife|daughter of/i,'daughter of Umar and wife of the Prophet ﷺ'],'Aisha':[/wife/i,'wife of the Prophet ﷺ'],
  'Khadijah':[/wife/i,'the Prophet\'s ﷺ first wife'],'Fatimah':[/daughter/i,'daughter of the Prophet ﷺ']};
-const SCH_GLOSS=[[/\b(?:al-)?Usmani\b/,/Taqi/,'Mufti Muhammad Taqi Usmani, author of An Approach to the Qur\'anic Sciences'],
- [/\bQadhi\b/,/Yasir/,'Sh. Yasir Qadhi, author of An Introduction to the Sciences of the Qur\'aan'],
- [/\b(?:al-)?Suyuti\b/,/Jalal|Imam/,'Imam Jalal al-Din al-Suyuti, author of al-Itqan fi ʿUlum al-Qurʾan'],
- [/\b(?:al-)?Zarqani\b/,/Manahil/,'author of Manahil al-ʿIrfan fi ʿUlum al-Qurʾan']];
+const SCH_GLOSS=[[/\b(?:al-)?Usmani\b/,/Taqi/,'Mufti Muhammad Taqi Usmani','author of An Approach to the Qur\'anic Sciences'],
+ [/\bQadhi\b/,/Yasir/,'Sh. Yasir Qadhi','author of An Introduction to the Sciences of the Qur\'aan'],
+ [/\b(?:al-)?Suyuti\b/,/Jalal|Imam/,'Imam Jalal al-Din al-Suyuti','author of al-Itqan fi ʿUlum al-Qurʾan'],
+ [/\b(?:al-)?Zarqani\b/,/Abd|ʿAbd|Muhammad/,'Muhammad ʿAbd al-ʿAzim al-Zarqani','author of Manahil al-ʿIrfan fi ʿUlum al-Qurʾan']];
+const HON_FULL={'Abu Bakr':'Abu Bakr al-Siddiq','Umar':'Umar ibn al-Khattab','Uthman':'Uthman ibn Affan','Ali':'Ali ibn Abi Talib','Aisha':'Aisha bint Abu Bakr','Hafsah':'Hafsah bint Umar','Khadijah':'Khadijah bint Khuwaylid'};
 function hon(t,g,st){
   t=String(t==null?'':t); st=st||{gl:{}};
   if(t.indexOf('\n')>=0) return t.split('\n').map(x=>hon(x,g,st)).join('\n');
@@ -201,6 +202,7 @@ function hon(t,g,st){
   const seen={}; let out='', last=0, m; const re=new RegExp(HON_RE.source+'(?: al-[A-Z][\\w\'’]+)?','g'); const whole=t;
   while((m=re.exec(t))){
     const end=m.index+m[0].length, after=t.slice(end,end+10), key=m[1];
+    if(key==='Ali'&&/^ Imran/.test(t.slice(end))) continue;
     if(seen[key]) continue; seen[key]=1;
     const before=t.slice(Math.max(0,m.index-14),m.index);
     const fem=HON_FEM.test(key);
@@ -208,10 +210,11 @@ function hon(t,g,st){
     const done=/^\s*\(?(RA|ra|ر|ؓ|may|radi)/i.test(after);
     let gl='';
     if(g&&HON_GLOSS[key]&&!st.gl[key]&&!HON_GLOSS[key][0].test(whole)&&!(key==='Zayd'&&/ ibn (Harithah|Amr)/.test(m[0]))){ gl=' ['+HON_GLOSS[key][1]+']'; st.gl[key]=1; }
-    out+=t.slice(last,m.index)+(titled?'':(fem?'Sayyidatuna ':'Sayyiduna '))+t.slice(m.index,end)+(done?'':' ('+(fem?HON_F:HON_M)+')')+gl; last=end;
+    let nm=t.slice(m.index,end); if(HON_FULL[key]&&nm===key&&!/^\s*(?:\(|ibn\b|bint\b|b\.|al-)/.test(after)) nm=HON_FULL[key];
+    out+=t.slice(last,m.index)+(titled?'':(fem?'Sayyidatuna ':'Sayyiduna '))+nm+(done?'':' ('+(fem?HON_F:HON_M)+')')+gl; last=end;
   }
   out+=t.slice(last);
-  if(g) SCH_GLOSS.forEach(([re2,skip,txt],k)=>{ if(st.gl['s'+k]||skip.test(out)) return; const mm=re2.exec(out); if(!mm) return; st.gl['s'+k]=1; const e=mm.index+mm[0].length; out=out.slice(0,e)+' ('+txt+')'+out.slice(e); });
+  SCH_GLOSS.forEach(([re2,skip,full,txt],k)=>{ if(st.gl['s'+k]||skip.test(out)) return; const mm=re2.exec(out); if(!mm) return; st.gl['s'+k]=1; const e=mm.index+mm[0].length; out=out.slice(0,mm.index)+full+(g?' ('+txt+')':'')+out.slice(e); });
   return out;
 }
 const escH = s => esc(hon(s));

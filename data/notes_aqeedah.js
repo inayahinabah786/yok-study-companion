@@ -21,7 +21,7 @@ N('a03','Qadar: extremes and the middle path','Class 6; Matn 85-110',
 • Qadar is hidden; hiding it is mercy. Do not delve (Matn 92-98): the Prophet ﷺ was angry finding Companions arguing. Allah is not questioned (21:23).
 • Two kinds of knowledge (Matn 101): unseen (Allah alone) and revealed. Denying the revealed or claiming the unseen is disbelief.
 • Tablet and Pen are real. "The pens have been lifted and the pages have dried"; still take the means. Charms and horoscopes have no power.
-• Does du'a change qadar? Dr. Aysha: yes. Tirmidhi 2139 is da'if per Darussalam; use another proof on an exam.`,
+• Does du'a change qadar? Class (Dec 9): turn to Allah in du'a; the teacher put it as connecting to Allah to change one's qadar. Tirmidhi 2139 is da'if per Darussalam; use another proof on an exam.`,
 'Finals sheet, sections 3 and 9'),
 N('a04','The Prophet ﷺ','Matn 40-43; classes 7 and 11',
 `• The two testimonies cannot be separated (7:158). Muhammad appears four times (3:144, 33:40, 47:2, 48:29); Ahmad once (61:6).

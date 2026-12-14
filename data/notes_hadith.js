@@ -92,7 +92,7 @@ N('h12','Hadith 14: Sanctity of a Muslim\'s life','Narrator: Abdullah ibn Mas\'u
 `• Three exceptions: the married adulterer, a life for a life, one who leaves the religion and the community.
 • Penalties belong only to the ruler and courts after due process (Abu Bakr: Abu Dawud 4363).
 • Zina needs four eyewitnesses or a confession (24:2, 24:4). For a life for a life the Qur'an encourages pardon or blood money.
-• Third exception: class view = apostasy meant joining the enemy and waging war; Ibn Rajab's reading = leaving Islam and separating from the community.
+• Third exception: the one who leaves the religion and separates from the community (Ibn Rajab's reading). The class warned against the misconception of "off with their head": the commentary stresses how high the bar is.
 • Ahl al-Sunnah reject takfir over sins; the Khawarij did the opposite.`,
 'Finals review sheet, section 13'),
 N('h13','Hadiths 15-16: Speech, neighbours, guests; anger','Narrator: Abu Hurayrah (Bukhari 6018; Muslim 47; Bukhari 6116)',
