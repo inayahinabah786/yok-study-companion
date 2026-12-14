@@ -205,14 +205,14 @@ function hon(t,g,st){
   while((m=re.exec(t))){
     const end=m.index+m[0].length, after=t.slice(end,end+10), key=m[1];
     if(key==='Ali'&&/^ Imran/.test(t.slice(end))) continue;
-    if(seen[key]) continue; seen[key]=1;
+    const firstMention=!seen[key]; seen[key]=1;
     const before=t.slice(Math.max(0,m.index-14),m.index);
     const fem=HON_FEM.test(key);
     const titled=/(Sayyid(?:una|atuna|ina)|Caliph|Imam|Sheikh|Sh\.|Umm|Mother of the Believers|Companion|Prophet) $/i.test(before);
     const done=/^\s*\(?(RA|ra|ر|ؓ|may|radi)/i.test(after);
     let gl='';
     if(g&&HON_GLOSS[key]&&!st.gl[key]&&!HON_GLOSS[key][0].test(whole)&&!(key==='Zayd'&&/ ibn (Harithah|Amr)/.test(m[0]))){ gl=' ['+HON_GLOSS[key][1]+']'; st.gl[key]=1; }
-    let nm=t.slice(m.index,end); if(HON_FULL[key]&&nm===key&&!/^\s*(?:\(|ibn\b|bint\b|b\.|al-)/.test(after)) nm=HON_FULL[key];
+    let nm=t.slice(m.index,end); if(firstMention&&HON_FULL[key]&&nm===key&&!/^\s*(?:\(|ibn\b|bint\b|b\.|al-)/.test(after)) nm=HON_FULL[key];
     let ms=m.index; if(!titled&&ms>last&&/['ʿ’‘]/.test(t[ms-1])) ms--;
     out+=t.slice(last,ms)+(titled?'':(fem?'Sayyidatuna ':'Sayyiduna '))+t.slice(ms,m.index)+nm+(done?'':' ('+(fem?HON_F:HON_M)+')')+gl; last=end;
   }
