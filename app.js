@@ -161,13 +161,54 @@ function course(id){
   const rf=document.getElementById('rf'); rf.oninput=()=>{ try{localStorage.setItem(RK,rf.value);}catch(e){} };
   document.getElementById('rc').onclick=()=>{ const m=document.getElementById('rm'); rf.select(); try{ (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(rf.value):Promise.reject()).then(()=>m.textContent='Copied.',()=>{ try{document.execCommand('copy');m.textContent='Copied.';}catch(e){m.textContent='Select the text and copy it.';} }); }catch(e){ m.textContent='Select the text and copy it.'; } };
 }
+// ---- Card view: one point per card, tap or swipe through ----
+function splitPoints(body){
+  const lines=String(body||'').split('\n'), pts=[]; let cur=null;
+  lines.forEach(l=>{ if(!l.trim()){ return; } if(/^\s*[•\-–]\s/.test(l)||/^\s*\d+[.)]\s/.test(l)||!cur){ cur=l.trim(); pts.push(cur); } else { pts[pts.length-1]+='\n'+l.trim(); } });
+  return pts;
+}
+function viewPref(){ try{return localStorage.getItem('yok.view')||'cards';}catch(e){return 'cards';} }
+function setViewPref(v){ try{localStorage.setItem('yok.view',v);}catch(e){} }
+function deckPage(c, kind, title, intro, units, rerender){
+  const view=viewPref();
+  const tog=`<div class="viewtog"><button class="btn ${view==='cards'?'p':'s'}" data-v="cards">Card view</button><button class="btn ${view==='full'?'p':'s'}" data-v="full">Full text</button></div>`;
+  let body;
+  if(view==='full'){ body=tog+`<p class="mut">${intro}</p>`+units.map(u=>`<details class="card"><summary><b>${escH(u.head)}</b>${u.sub?`<br><span class="mut">${escG(u.sub)}</span>`:''}</summary><div style="white-space:pre-line;margin-top:8px">${escG(u.full)}</div>${u.src?`<p class="mut" style="font-size:.85rem">Source: ${escG(u.src)}</p>`:''}</details>`).join(''); }
+  else{
+    const cards=[]; units.forEach((u,ui)=>{ u.pts.forEach((p,pi)=>cards.push({u,ui,p,pi,n:u.pts.length})); });
+    const KEY='yok.deck.'+c.id+'.'+kind; let i=0; try{ i=Math.min(cards.length-1,Math.max(0,+localStorage.getItem(KEY)||0)); }catch(e){}
+    body=tog+`<p class="mut">${intro}</p><div id="deck"></div>`;
+    setTimeout(()=>{
+      const el=document.getElementById('deck'); if(!el) return;
+      function show(){
+        const k=cards[i]; if(!k){ el.innerHTML='<div class="card">Nothing here yet.</div>'; return; }
+        try{localStorage.setItem(KEY,String(i));}catch(e){}
+        el.innerHTML=`<div class="mut" style="text-align:center">Card ${i+1} of ${cards.length}</div><div class="bar" style="margin:6px 0 10px"><i style="width:${Math.round((i+1)/cards.length*100)}%"></i></div>
+        <div class="card deckcard"><div class="mut" style="font-size:.85rem;text-transform:uppercase;letter-spacing:.04em">${escH(k.u.head)} · point ${k.pi+1} of ${k.n}</div>
+        <div style="white-space:pre-line;font-size:1.05rem;margin-top:8px">${escG(k.p)}</div>${k.u.src?`<p class="mut" style="font-size:.82rem;margin-top:10px">Source: ${escG(k.u.src)}</p>`:''}</div>
+        <div class="qact"><button class="btn s" id="dk-b" ${i===0?'disabled':''}>← Back</button><button class="btn p" id="dk-n" ${i===cards.length-1?'disabled':''}>Next →</button></div>
+        <div class="qact"><button class="btn s" id="dk-s">⇤ Previous topic</button><button class="btn s" id="dk-t">Next topic ⇥</button></div>`;
+        document.getElementById('dk-b').onclick=()=>{ if(i>0){i--;show();} };
+        document.getElementById('dk-n').onclick=()=>{ if(i<cards.length-1){i++;show();} };
+        document.getElementById('dk-t').onclick=()=>{ const u=cards[i].ui; const j=cards.findIndex(x=>x.ui>u); if(j>=0){i=j;show();} };
+        document.getElementById('dk-s').onclick=()=>{ const u=cards[i].ui; const first=cards.findIndex(x=>x.ui===u); i= (i>first)? first : Math.max(0,cards.findIndex(x=>x.ui===u-1)); show(); };
+      }
+      let x0=null; el.addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; },{passive:true});
+      el.addEventListener('touchend',e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>60){ if(dx<0&&i<cards.length-1){i++;show();} else if(dx>0&&i>0){i--;show();} } },{passive:true});
+      show();
+    },0);
+  }
+  shell(title, body, ()=>course(c.id), 'home');
+  $app.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{ setViewPref(x.dataset.v); rerender(); });
+}
 function notesPage(c){
-  const b=(c.notes||[]).map(n=>`<details class="card"><summary><b>${escH(n.title)}</b>${n.sub?`<br><span class="mut">${escG(n.sub)}</span>`:''}</summary><div style="white-space:pre-line;margin-top:8px">${escG(n.body)}</div>${n.src?`<p class="mut" style="font-size:.85rem">Source: ${esc(n.src)}</p>`:''}</details>`).join('');
-  shell(c.name+' · class notes', `<p class="mut">Tap a topic to open it. Notes come from your class study guides and finals handouts, and grow as the classes move on. Hadith numbers and grades are as printed there.</p>`+b, ()=>course(c.id), 'home');
+  const units=(c.notes||[]).map(n=>({head:n.title,sub:n.sub,full:n.body,pts:splitPoints(n.body),src:n.src}));
+  deckPage(c,'notes',c.name+' · class notes','Swipe or tap Next to go one point at a time, or switch to Full text. Notes come from your class study guides and finals handouts, and grow as the classes move on.',units,()=>notesPage(c));
 }
 function profiles(c){
-  const b=(c.cards||[]).map(p=>`<details class="card"><summary><b>${escH(p.front)}</b><br><span class="mut">${escG(String(p.back).split('\n')[0])}</span></summary><div style="white-space:pre-line;margin-top:8px">${escG(String(p.back).split('\n').slice(2).join('\n'))}</div><p class="mut" style="white-space:pre-line">${escG(p.why||'')}</p>${p.src?`<p class="mut" style="font-size:.85rem">Source: ${esc(p.src)}</p>`:''}</details>`).join('');
-  shell(c.name+' · profiles', `<p class="mut">Tap a name to open the profile. These profiles focus on the Companions mentioned in our studies so far; it is not a comprehensive list yet. Details come from your class study guides.</p>`+b, ()=>course(c.id), 'home');
+  const units=(c.cards||[]).map(p=>{ const lines=String(p.back).split('\n'); const rest=lines.slice(2).join('\n'); const first=lines[0];
+    return {head:p.front,sub:first,full:rest+(p.why?'\n\n'+p.why:''),pts:[first].concat(splitPoints(rest),splitPoints(p.why||'')),src:p.src}; });
+  deckPage(c,'profiles',c.name+' · profiles','Swipe or tap Next to go through each profile one point at a time, or switch to Full text. Profiles are not a complete list yet.',units,()=>profiles(c));
 }
 function drillList(cid){
   const cs = cid? COURSES.filter(c=>c.id===cid):COURSES;
