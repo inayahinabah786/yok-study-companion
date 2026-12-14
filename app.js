@@ -155,7 +155,7 @@ function notesPage(c){
   shell(c.name+' · class notes', `<p class="mut">Tap a topic to open it. Notes come from your class study guides and finals handouts, and grow as the classes move on. Hadith numbers and grades are as printed there.</p>`+b, ()=>course(c.id), 'home');
 }
 function profiles(c){
-  const b=(c.cards||[]).map(p=>`<details class="card"><summary><b>${escH(p.front)}</b><br><span class="mut">${escG(String(p.back).split('\n')[0])}</span></summary><div style="white-space:pre-line;margin-top:8px">${esc(String(p.back).split('\n').slice(2).join('\n'))}</div><p class="mut" style="white-space:pre-line">${escG(p.why||'')}</p>${p.src?`<p class="mut" style="font-size:.85rem">Source: ${esc(p.src)}</p>`:''}</details>`).join('');
+  const b=(c.cards||[]).map(p=>`<details class="card"><summary><b>${escH(p.front)}</b><br><span class="mut">${escG(String(p.back).split('\n')[0])}</span></summary><div style="white-space:pre-line;margin-top:8px">${escG(String(p.back).split('\n').slice(2).join('\n'))}</div><p class="mut" style="white-space:pre-line">${escG(p.why||'')}</p>${p.src?`<p class="mut" style="font-size:.85rem">Source: ${esc(p.src)}</p>`:''}</details>`).join('');
   shell(c.name+' · profiles', `<p class="mut">Tap a name to open the profile. These profiles focus on the Companions mentioned in our studies so far; it is not a comprehensive list yet. Details come from your class study guides.</p>`+b, ()=>course(c.id), 'home');
 }
 function drillList(cid){
@@ -178,13 +178,13 @@ function about(){
 // Honorifics: shown after the first mention of a Companion or the Prophet in a displayed text (display only; stored answers are unchanged).
 const HON_M='رضي الله عنه', HON_F='رضي الله عنها';
 const HON_NAMES=[
- ['Abu Bakr',0],['Umar(?! (?:ibn|b\\.) Abd)',0],['Uthman(?![a-z])',0],['Ali(?! Imran)(?![a-z])',0],
- ['Zayd(?! ibn Amr)',0],['Abu Zayd',0],['Abu Hurayrah',0],['Anas',0],['Ibn \'Abbas',0],['Ibn Mas\'ud',0],
+ ['Abdullah ibn Umar',0],['Abdullah ibn Abbas',0],['Ibn Umar',0],['Abu Bakr',0],['Umar(?! (?:ibn|b\\.) Abd)',0],['Uthman(?![a-z])',0],['Ali(?! Imran)(?![a-z])',0],
+ ['Zayd(?! ibn Amr)',0],['Abu Zayd',0],['Abu Hurayrah',0],['Anas',0],['Ibn Abbas',0],['Ibn Mas\'ud',0],
  ['Ubayy(?! ibn Khalaf)',0],['Mu\'adh(?!ah)',0],['Abu Khuzaymah',0],['Khuzaymah ibn Thabit',0],['Abu ad-Darda\'?',0],
  ['Talhah',0],['Sa\'d ibn Abi Waqqas',0],['Abdullah ibn Mas\'ud',0],['Hudhayfah',0],['Abdur?-?Rahman ibn Awf',0],
  ['Hafsah',1],['Aisha',1],['A\'ishah',1],['Khadijah',1],['Fatimah',1],['Umm Salamah',1]
 ];
-const HON_RE=new RegExp('\\b('+HON_NAMES.map(n=>n[0]).join('|')+')(?:( ibn| b\\.) ((?:al-)?[A-Z][\\w\'’-]*)(?: (?:ibn|b\\.|al-|Al-) ?[A-Z][\\w\'’-]*)?)?(\\\'s)?(?!\\w)','');
+const HON_RE=new RegExp('\\b('+HON_NAMES.map(n=>n[0]).join('|')+')(?:( ibn| bint| b\\.) ((?:al-)?[A-Z][\\w\'’-]*(?: Bakr)?)(?: (?:ibn|b\\.|al-|Al-) ?[A-Z][\\w\'’-]*)?)?(\\\'s)?(?!\\w)','');
 const HON_FEM=new RegExp('^('+HON_NAMES.filter(n=>n[1]).map(n=>n[0]).join('|')+')');
 const HON_GLOSS={'Abu Bakr':[/Caliph/,'the first Caliph'],'Umar':[/Caliph/,'the second Caliph'],'Uthman':[/Caliph/,'the third Caliph'],'Ali':[/Caliph|cousin/,'the fourth Caliph and cousin of the Prophet ﷺ'],
  'Zayd':[/scribe/i,'the Prophet\'s ﷺ chief scribe of revelation'],'Hafsah':[/wife|daughter of/i,'daughter of Umar and wife of the Prophet ﷺ'],'Aisha':[/wife/i,'wife of the Prophet ﷺ'],
@@ -198,6 +198,8 @@ function hon(t,g,st){
   t=String(t==null?'':t); st=st||{gl:{}};
   if(t.indexOf('\n')>=0) return t.split('\n').map(x=>hon(x,g,st)).join('\n');
   if(!/[A-Za-z]/.test(t)) return t;
+  t=t.replace(/(^|[\s(\["])['ʿ‘’](?=(?:A'ishah|Umar|Uthman|Ali\b|Abdullah|Abd\b|Abbas|Amr\b|Awf))/g,'$1');
+  t=t.replace(/\s*\((?:RA|R\.A\.|ra|RAA)\)/g,'');
   t=t.replace(/\b(the Messenger of Allah|the Prophet Muhammad|the Prophet|Prophet Muhammad|the Messenger(?! of Allah)|Rasulullah|Rasul Allah)(?!\s*\(?ﷺ)((?:'|’)s)?(?!\s*\(?ﷺ)/g,(m,a,b)=>a+(b||'')+' ﷺ');
   const seen={}; let out='', last=0, m; const re=new RegExp(HON_RE.source+'(?: al-[A-Z][\\w\'’]+)?','g'); const whole=t;
   while((m=re.exec(t))){
@@ -211,7 +213,8 @@ function hon(t,g,st){
     let gl='';
     if(g&&HON_GLOSS[key]&&!st.gl[key]&&!HON_GLOSS[key][0].test(whole)&&!(key==='Zayd'&&/ ibn (Harithah|Amr)/.test(m[0]))){ gl=' ['+HON_GLOSS[key][1]+']'; st.gl[key]=1; }
     let nm=t.slice(m.index,end); if(HON_FULL[key]&&nm===key&&!/^\s*(?:\(|ibn\b|bint\b|b\.|al-)/.test(after)) nm=HON_FULL[key];
-    out+=t.slice(last,m.index)+(titled?'':(fem?'Sayyidatuna ':'Sayyiduna '))+nm+(done?'':' ('+(fem?HON_F:HON_M)+')')+gl; last=end;
+    let ms=m.index; if(!titled&&ms>last&&/['ʿ’‘]/.test(t[ms-1])) ms--;
+    out+=t.slice(last,ms)+(titled?'':(fem?'Sayyidatuna ':'Sayyiduna '))+t.slice(ms,m.index)+nm+(done?'':' ('+(fem?HON_F:HON_M)+')')+gl; last=end;
   }
   out+=t.slice(last);
   SCH_GLOSS.forEach(([re2,skip,full,txt],k)=>{ if(st.gl['s'+k]||skip.test(out)) return; const mm=re2.exec(out); if(!mm) return; st.gl['s'+k]=1; const e=mm.index+mm[0].length; out=out.slice(0,mm.index)+full+(g?' ('+txt+')':'')+out.slice(e); });
