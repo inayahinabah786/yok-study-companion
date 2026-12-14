@@ -121,11 +121,13 @@ function course(id){
   const pnote='Whenever a quiz is announced along with what it will cover, a matching practice quiz is added here so you can prepare in time.';
   b += `<h2>📝 Practice quizzes</h2><p class="mut" style="margin-top:0">Written answers, definitions and practice sets built from the class guides and finals handouts. ${pnote}</p>${prac.length?`<div class="grid">${prac.map(qBtn).join('')}</div>`:''}`;
   const kn = (c.cards||[]).filter(x=>x.tag&&x.tag.startsWith('⭐')).length;
-  const fc = (c.cards||[]).length - kn;
+  const ns = (c.cards||[]).filter(x=>x.tag==='📖 Essential surahs').length;
+  const fc = (c.cards||[]).length - kn - ns;
   const nd = c.items.filter(isDef).length;
   let mat='';
   if(c.id==='companions') mat += `<button class="btn" data-z="profiles" style="border-color:var(--acc)"><b>📚 Read the profiles</b> <small>${(c.cards||[]).length} Companions</small><br><small>Who they are, their roles, and where we meet them in our courses.</small></button>`;
   if((c.notes||[]).length) mat += `<button class="btn" data-z="notes" style="border-color:var(--acc)"><b>📓 Class notes</b> <small>${c.notes.length} topics</small><br><small>What we learned, class by class: key terms, rulings and what to remember.</small></button>`;
+  if(ns) mat += `<button class="btn" data-z="surahs" style="border-color:var(--acc)"><b>📖 Essential surahs</b> <small>${ns} surahs and verses</small><br><small>The surahs your class mentioned or quizzed on, the key verses quoted, and why each one matters.</small>${resumeTxt('surahs')}</button>`;
   if(kn) mat += `<button class="btn" data-z="know" style="border-color:var(--acc)"><b>⭐ Shaykah's Must Knows</b> <small>${kn} items</small><br><small>Things your shaykahs or TAs said you must know or will be tested on.</small>${resumeTxt('know')}</button>`;
   if(fc>0) mat += `<button class="btn" data-z="cards"><b>🃏 Flashcards: terms, matns & concepts</b> <small>${fc} cards</small><br><small>Flip, then tell yourself honestly: knew it / missed it.</small>${resumeTxt('cards')}</button>`;
   if(nd) mat += `<button class="btn" data-z="defs" style="border-color:var(--acc)"><b>📘 Definitions</b> <small>${nd} items</small><br><small>Exam definitions are usually the ones your teacher pointed out. Memorize these.</small>${resumeTxt('defs')}</button>`;
@@ -139,7 +141,7 @@ function course(id){
     const z=x.dataset.z; let items;
     if(z==='profiles') return profiles(c);
     if(z==='notes') return notesPage(c);
-    if(z==='all') items=c.items.slice(); else if(z==='cards') items=c.items.filter(i=>i.t==='card'&&!(i.tag||'').startsWith('⭐')); else if(z==='defs') items=c.items.filter(isDef); else if(z==='know') items=c.items.filter(i=>i.t==='card'&&(i.tag||'').startsWith('⭐')); else items=c.items.filter(i=>i.id.startsWith(`${c.id}.${z}.`));
+    if(z==='all') items=c.items.slice(); else if(z==='cards') items=c.items.filter(i=>i.t==='card'&&!(i.tag||'').startsWith('⭐')&&i.tag!=='📖 Essential surahs'); else if(z==='surahs') items=c.items.filter(i=>i.t==='card'&&i.tag==='📖 Essential surahs'); else if(z==='defs') items=c.items.filter(isDef); else if(z==='know') items=c.items.filter(i=>i.t==='card'&&(i.tag||'').startsWith('⭐')); else items=c.items.filter(i=>i.id.startsWith(`${c.id}.${z}.`));
     session(c, items, z==='all'||z==='cards'||z==='defs', ()=>course(id), 'Study', c.id+':'+z);
   });
   document.getElementById('dr').onclick=()=>drillList(c.id);
