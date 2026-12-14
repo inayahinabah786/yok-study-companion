@@ -96,7 +96,10 @@ function duaCard(){
   return `<div class="card" style="text-align:center;border-color:var(--acc)"><div class="mut" style="font-size:.88rem;letter-spacing:.04em;text-transform:uppercase">A du'a for blessings in learning</div>
   <div class="ar" dir="rtl" style="font-size:1.9em;line-height:1.9;text-align:right;margin:8px 0">وَقُل رَّبِّ زِدْنِى عِلْمًا</div>
   <div style="font-size:1.02em"><i>"My Lord, increase me in knowledge."</i></div>
-  <div class="mut" style="font-size:.82rem;margin-top:6px">Qur'an 20:114. Translation: Sahih International. Arabic and translation checked on Quran.com text.</div></div>`;
+  <div class="verse" dir="ltr" style="text-align:left;margin-top:10px"><div class="vh">📖 Surah Ta-Ha 20:114 (the full verse)</div>
+  <div class="ar" lang="ar">فَتَعَـٰلَى ٱللَّهُ ٱلْمَلِكُ ٱلْحَقُّ ۗ وَلَا تَعْجَلْ بِٱلْقُرْءَانِ مِن قَبْلِ أَن يُقْضَىٰٓ إِلَيْكَ وَحْيُهُۥ ۖ وَقُل رَّبِّ زِدْنِى عِلْمًا</div>
+  <div class="en">So high [above all] is Allāh, the Sovereign, the Truth. And, [O Muḥammad], do not hasten with [recitation of] the Qur’ān before its revelation is completed to you, and say, "My Lord, increase me in knowledge."</div>
+  <div class="mut" style="font-size:.78rem;margin-top:4px">Sahih International · text checked on Quran.com</div></div></div>`;
 }
 function home(){
   shell(C.appName, duaCard()+hero()+examGuide()+`<div class="grid">`+
