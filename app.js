@@ -280,6 +280,75 @@ function session(c, items, shuf, exit, mode, key){
   }
   show();
 }
+
+// ---------- verse citations: add the surah name and quote the verse(s) ----------
+const VKEY='yok.verse.v1', VMAX=6, VWEEK=7*864e5;
+let vcache; try{ vcache=JSON.parse(localStorage.getItem(VKEY))||{}; }catch(e){ vcache={}; }
+function vsave(){ try{ localStorage.setItem(VKEY,JSON.stringify(vcache)); }catch(e){} }
+async function getAyah(s,a){
+  const k=s+':'+a, c=vcache[k];
+  if(c && Date.now()-c.t<VWEEK) return c;
+  try{
+    const r=await fetch('https://api.quran.com/api/v4/verses/by_key/'+k+'?fields=text_uthmani&translations=20');
+    if(!r.ok) throw 0;
+    const j=(await r.json()).verse, tr=(j.translations||[])[0];
+    const o={t:Date.now(), ar:j.text_uthmani, en:tr?String(tr.text).replace(/<sup[^>]*>.*?<\/sup>/g,'').replace(/<[^>]+>/g,'').trim():''};
+    vcache[k]=o; vsave(); return o;
+  }catch(e){ return c||null; }
+}
+function vname(s){ return window.YOK.surahName(s); }
+function vlabel(s,a,b){ return 'Surah '+vname(s)+' '+s+':'+a+(b&&b!==a?'-'+b:''); }
+const VRE=/(?<![\d:\/.\w])(\d{1,3}):(\d{1,3})(?:\s?[-–]\s?(\d{1,3}))?(?![\d:])(?!\s?(?:[AaPp]\.?[Mm]\b|pm|am))/g;
+function validRef(s,a,b){ s=+s;a=+a;b=b?+b:a; return s>=1&&s<=114&&a>=1&&b>=a&&b<=window.YOK.surahCount(s)&&a<=window.YOK.surahCount(s); }
+let vbusy=false;
+function enhance(){
+  if(vbusy||!window.YOK.surahName) return; vbusy=true;
+  try{
+    const walker=document.createTreeWalker($app,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+      const p=n.parentElement; if(!p||p.closest('.verse,script,style,textarea,input,.vref')) return NodeFilter.FILTER_REJECT;
+      return /\d:\d/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+    const nodes=[]; let n; while(n=walker.nextNode()) nodes.push(n);
+    const perBlock=new Map();
+    for(const node of nodes){
+      const txt=node.nodeValue; VRE.lastIndex=0; let m, last=0, out=null;
+      while((m=VRE.exec(txt))){
+        if(!validRef(m[1],m[2],m[3])) continue;
+        const before=txt.slice(0,m.index);
+        const named=/Sur(?:ah|at|a)\s+[^\d]{1,40}$/i.test(before);
+        out=out||document.createDocumentFragment();
+        out.appendChild(document.createTextNode(txt.slice(last,m.index)));
+        const sp=document.createElement('span'); sp.className='vref';
+        sp.textContent=(named?'':'Surah '+vname(+m[1])+' ')+m[0]; out.appendChild(sp);
+        last=m.index+m[0].length;
+        let blk=node.parentElement.closest('button,li,p,.card,.explain,.q,div')||node.parentElement;
+        const btn=node.parentElement.closest('button'); if(btn) blk=btn;
+        const list=perBlock.get(blk)||[]; const key=m[1]+':'+m[2]+'-'+(m[3]||m[2]);
+        if(!list.some(x=>x.key===key)) list.push({key,s:+m[1],a:+m[2],b:m[3]?+m[3]:+m[2]}); perBlock.set(blk,list);
+      }
+      if(out){ out.appendChild(document.createTextNode(txt.slice(last))); node.parentNode.replaceChild(out,node); }
+    }
+    for(const [blk,list] of perBlock){
+      let anchor=blk;
+      for(const r of list){
+        const fold=list.length>3, box=document.createElement(fold?'details':'div'); box.className='verse'; box.setAttribute('dir','ltr');
+        const end=Math.min(r.b,r.a+VMAX-1);
+        box.innerHTML=(fold?'<summary class="vh" style="cursor:pointer">📖 '+esc(vlabel(r.s,r.a,r.b))+' (tap to read)</summary>':'<div class="vh">📖 '+esc(vlabel(r.s,r.a,r.b))+'</div>')+'<div class="body mut">Loading the verse…</div>';
+        anchor.insertAdjacentElement('afterend',box); anchor=box;
+        (async()=>{
+          const parts=[]; for(let i=r.a;i<=end;i++) parts.push(await getAyah(r.s,i));
+          const body=box.querySelector('.body');
+          const link='https://quran.com/'+r.s+'/'+r.a+(r.b>r.a?'-'+r.b:'');
+          if(parts.some(p=>!p)){ body.className='body'; body.innerHTML='<a href="'+link+'" target="_blank" rel="noopener">Open '+esc(vlabel(r.s,r.a,r.b))+' on Quran.com</a> (the text will show here when you are online).'; return; }
+          body.className='body';
+          body.innerHTML=parts.map((p,i)=>'<div class="ar" lang="ar">'+esc(p.ar)+' ﴿'+(r.a+i).toLocaleString('ar-EG')+'﴾</div><div class="en">'+(parts.length>1||r.b>r.a?'<b>'+(r.a+i)+'.</b> ':'')+esc(p.en)+'</div>').join('')
+            +(r.b>end?'<div class="mut" style="margin-top:4px">Continues to '+r.s+':'+r.b+'. <a href="'+link+'" target="_blank" rel="noopener">Read all on Quran.com</a></div>':'')
+            +'<div class="mut" style="font-size:.78rem;margin-top:4px">Sahih International · Quran.com</div>';
+        })();
+      }
+    }
+  }finally{ setTimeout(()=>{vbusy=false;},0); }
+}
+let vtimer; new MutationObserver(()=>{ if(vbusy) return; clearTimeout(vtimer); vtimer=setTimeout(enhance,30); }).observe($app,{childList:true,subtree:true});
 // ---------- start ----------
 if(authed()) home(); else gate();
 })();
