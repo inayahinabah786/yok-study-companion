@@ -1,5 +1,5 @@
 // Hadith: Forty Hadith of an-Nawawi (+ Ibn Rajab). Source: quiz-bank/Hadith.md + finals-handouts/hadith.md.
-// Hadith numbers/grades below come from the finals handout (checked on sunnah.com 2026-12-11); NOT re-fetched on build day.
+// Hadith numbers/grades below come from the finals handout.
 const HD = 'Hadith finals handout';
 const HT = ["Hadith","Matn","Isnad"], TY = ["Sahih","Hasan","Da'if","Mutawatir"], IB = ["Bid'ah","Sunnah","Neither bid'ah nor sunnah"], HH = ["Halal","Haram","Ambivalent (doubtful)"], II = ["Islam","Iman"];
 YOK.add({id:'hadith', name:'Hadith', icon:'📜', sub:"Forty Hadith (Nawawi) & hadith sciences", blurb:'Quizzes 1–3 (Hadith sciences intro, Hadiths 1–6).', updated:'Quizzes 1–3: Hadiths 1–6 and terminology',
