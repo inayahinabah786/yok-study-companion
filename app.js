@@ -68,7 +68,7 @@ function hero(){
   <li><b>📖 Study</b>: choose a quiz, or mix everything. After each answer you see why the right option is right and why every wrong option is wrong. Each course also has a <b>Written answers</b> quiz with 2 to 5 mark questions: type or think your answer, reveal the model answer, then mark yourself.</li>
   <li><b>⭐ Shaykah's Must Knows</b>: things your shaykahs or TAs said you must know or will be tested on.</li>
   <li><b>🎯 Drill</b>: questions you miss are saved automatically. They stay in Drill until you get them right ${C.masteryStreak} times in a row.</li>
-  <li><b>Tazkiyah</b> has no quizzes, so it uses flashcards and self-tests for terms and concepts.</li></ol>
+  <li><b>Tazkiyah</b> has no quizzes or final, so it uses class notes, flashcards and reflection prompts to deepen your understanding for assignments.</li></ol>
   <p style="margin:.6em 0 .2em"><b>Where the content comes from</b></p>
   <ul style="padding-left:1.2em;margin:.2em 0">
   <li>Class lecture notes and slides</li><li>Assigned readings</li><li>Sunnah.com (hadith)</li><li>Quran.com (Qur'an)</li><li>Turath.io (classical Arabic books)</li><li>TA announcements</li></ul>
@@ -90,7 +90,7 @@ function examGuide(){
   <li><b>Slides first</b>: the slides show what the teacher wants you to know. Textbook second.</li>
   <li><b>Bonus reflection question, last on every exam</b>: write it ahead of time and keep it in your own document. The prompt: "In 3-5 sentences, please explain how the subject this semester has inspired change in your life." Up to 5 bonus marks, never above 100%. Draft yours on each course page.</li>
   <li><b>During the exam</b>: message your TA in the Zoom chat (do not unmute or raise your hand). She cannot answer exam questions but can clarify wording. If a marked answer looks right, ask your TA to re-check it.</li>
-  <li><b>When</b> (live, proctored, 9:00 to 11:00 AM CT): Qur'anic Sciences Sun Jan 31, Hadith Tue Feb 2, Fiqh Thu Feb 4, Aqeedah Sat Feb 6. Alternative time 6 PM CT the same day; request it through the form in the student portal. Tazkiyah was not in the admin schedule, so ask your TA.</li></ul></details>`;
+  <li><b>When</b> (live, proctored, 9:00 to 11:00 AM CT): Qur'anic Sciences Sun Jan 31, Hadith Tue Feb 2, Fiqh Thu Feb 4, Aqeedah Sat Feb 6. Alternative time 6 PM CT the same day; request it through the form in the student portal. Tazkiyah has no final exam: it is assessed through assignments that ask for reflection and understanding of the readings and class.</li></ul></details>`;
 }
 function duaCard(){
   return `<div class="card" style="text-align:center;border-color:var(--acc)"><div class="mut" style="font-size:.88rem;letter-spacing:.04em;text-transform:uppercase">A du'a for blessings in learning</div>
@@ -133,7 +133,7 @@ function course(id){
   b += `<h2>📖 Course material (up to date)</h2><p class="mut" style="margin-top:0">What we have learned in class so far. It grows as the classes move on.</p><div class="grid">${mat}</div>`;
   b += `<h2>🎯 Drill to improve</h2><button class="btn ${s.drill?'p':''}" id="dr">${s.drill?`Drill my ${s.drill} weak spots`:'Nothing to drill yet'}<br><small>${s.drill?'Questions you got wrong stay here until you get them right '+C.masteryStreak+' times in a row.':'Questions you miss in Study show up here automatically.'}</small></button>`;
   const RK='yok.refl.'+c.id; let rv=''; try{rv=localStorage.getItem(RK)||'';}catch(e){}
-  b += `<h2>✍️ Bonus reflection draft</h2><div class="card"><p class="mut" style="font-size:.88rem;margin-top:0">The last question on every exam: "In 3-5 sentences, please explain how the subject this semester has inspired change in your life." Write it in your own words now, then copy and paste it into your own document ahead of time. Saved on this device only.</p><textarea id="rf" rows="5" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)">${esc(rv)}</textarea><div style="height:8px"></div><button class="btn s" id="rc">Copy</button> <span class="mut" id="rm"></span></div>`;
+  b += `<h2>✍️ ${c.id==='tazkiyah'?'Reflection draft':'Bonus reflection draft'}</h2><div class="card"><p class="mut" style="font-size:.88rem;margin-top:0">${c.id==='tazkiyah'?'Tazkiyah has no final. Use this space to gather your own reflections on how the course is changing you, for your assignments. Saved on this device only. For the exam subjects, the last question on every exam:':'The last question on every exam:'} "In 3-5 sentences, please explain how the subject this semester has inspired change in your life." Write it in your own words now, then copy and paste it into your own document ahead of time. Saved on this device only.</p><textarea id="rf" rows="5" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)">${esc(rv)}</textarea><div style="height:8px"></div><button class="btn s" id="rc">Copy</button> <span class="mut" id="rm"></span></div>`;
   shell(c.name, b, home, 'home');
   $app.querySelectorAll('[data-z]').forEach(x=>x.onclick=()=>{
     const z=x.dataset.z; let items;

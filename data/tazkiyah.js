@@ -1,9 +1,9 @@
-// Tazkiyah: no quizzes this term, so this course is recall-based. Source: finals-handouts/tazkiyah.md
+// Tazkiyah: no quizzes and no final; built for understanding and reflection. Source: finals-handouts/tazkiyah.md
 // (class with Dr. Sh. Haifaa Younis; course book Ibn al-Qayyim, Madarij al-Salikin, tr. Ovamir Anjum, "Ranks of the Divine Seekers").
 // Qur'an text checked on Quran.com (Sahih International) via Quran.ai connector, 2026-12-13.
-const TZ = 'Tazkiyah finals handout';
+const TZ = 'Tazkiyah review handout';
 let _c = 0; const C = (tag, front, back, why, src) => ({id:'t'+(++_c), tag, front, back, why, src: src || TZ});
-YOK.add({id:'tazkiyah', name:'Tazkiyah', icon:'🌿', sub:'Purification of the soul (Madarij al-Salikin)', blurb:'No quizzes this term, so this is built for recall: terms, lists and counts, and what the teacher said to know. Class view first; where the textbook differs it is noted.', updated:'Guides 01–11 (knowledge and intention through the first three traps)',
+YOK.add({id:'tazkiyah', name:'Tazkiyah', icon:'🌿', sub:'Purification of the soul (Madarij al-Salikin)', blurb:'No quizzes and no final. This is built for understanding and reflection on the assignments: class notes, terms, lists and what the teacher stressed. Class view first; where the textbook differs it is noted.', updated:'Guides 01–11 (knowledge and intention through the first three traps)',
 cards:[
 C('Definition','Tazkiyah (tazkiyat al-nafs)','Purification and development of the soul.'),
 C('Definition',"'Ilm nafi' (beneficial knowledge)",'Knowledge that lives in the heart and changes conduct: humility, khashyah, acting on what you learn.','Verses on knowledge in Guide 01: 39:9, 58:11, 35:28, 20:114 (all verified: e.g. 39:9 "Are those who know equal to those who do not know?").','Tazkiyah handout §3; Qur\'an 39:9, 58:11, 35:28, 20:114 (verified)'),
@@ -45,7 +45,7 @@ C('Fact','Course and books','Teacher: Dr. Sh. Haifaa Younis. Course book: Ibn al
 C('Fact','Good action plan (class)','Specific, realistic, gradual, includes what you will give up, starts with du\'a. Steps for the diseases of the heart: awareness, identify the biggest (arrogance), keep going.')
 ],
 quizzes:[
-Q('p1','Practice: handout questions','Self-test from the finals handout (not an actual quiz)',[
+Q('p1','Practice: understanding check','Self-test on class and reading content (not a quiz or exam)',[
 TF("Madarij al-Salikin is a commentary on Manazil al-Sa'irin by al-Harawi.",true,"Ibn al-Qayyim's Madarij (d. 751 AH) comments on al-Harawi's Manazil al-Sa'irin (d. 481 AH).","False would deny the relationship between the two books.",TZ+" §3 (Course and books)"),
 TF("Insight into other people's hidden intentions is one of the three levels of insight.",false,"The three levels are Allah's names and attributes; His commands and prohibitions; His promise and warning.","True adds a level that is not in the list.",TZ+" §3 (Guide 02-03)"),
 TF("Seekers leave each station behind completely once they move to the next.",false,"You keep what you had gained earlier; stations are a path of coming closer, not a one-day jump.","True would make earlier stations disposable; repentance, for example, is needed at the beginning, middle and end.",TZ+" §5 (Part F, Q1)"),
