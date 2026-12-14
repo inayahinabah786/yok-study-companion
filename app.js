@@ -111,7 +111,7 @@ function home(){
 function course(id){
   const c = COURSES.find(x=>x.id===id), s=courseStats(c);
   const resumeTxt=z=>{ const p=pos[c.id+':'+z]; return p&&p.n>0&&p.n<p.ids.length? `<br><span class="badge">▶ resume at question ${p.n+1} of ${p.ids.length}</span>`:''; };
-  let b = `<p class="mut">${esc(c.blurb||'')}</p>`;
+  let b = c.blurb?`<p class="mut">${esc(c.blurb)}</p>`:'';
   if(c.notice) b += `<div class="notice" role="note"><div class="nh"><span class="ni">🎯</span> ${esc(c.notice.h)}</div><ul>${c.notice.t.map(x=>`<li>${escH(x)}</li>`).join('')}</ul></div>`;
   const lastKey=pos.last&&pos.last[c.id], lp=lastKey&&pos[lastKey];
   if(lp&&lp.n>0&&lp.n<lp.ids.length){ const lz=lastKey.split(':')[1]; const zt=(c.quizzes||[]).find(q=>q.id===lz); b += `<button class="btn p" data-z="${lz}">▶ Continue where you left off<br><small>${esc(zt?zt.title:lz==='all'?'Mix everything':lz==='cards'?'Flashcards':lz==='know'?"Shaykah's Must Knows":lz==='defs'?'Definitions':lz)} · question ${lp.n+1} of ${lp.ids.length}</small></button>`; }
