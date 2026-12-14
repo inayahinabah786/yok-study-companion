@@ -151,11 +151,11 @@ function course(id){
   document.getElementById('rc').onclick=()=>{ const m=document.getElementById('rm'); rf.select(); try{ (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(rf.value):Promise.reject()).then(()=>m.textContent='Copied.',()=>{ try{document.execCommand('copy');m.textContent='Copied.';}catch(e){m.textContent='Select the text and copy it.';} }); }catch(e){ m.textContent='Select the text and copy it.'; } };
 }
 function notesPage(c){
-  const b=(c.notes||[]).map(n=>`<details class="card"><summary><b>${escH(n.title)}</b>${n.sub?`<br><span class="mut">${escH(n.sub)}</span>`:''}</summary><div style="white-space:pre-line;margin-top:8px">${escH(n.body)}</div>${n.src?`<p class="mut" style="font-size:.85rem">Source: ${esc(n.src)}</p>`:''}</details>`).join('');
+  const b=(c.notes||[]).map(n=>`<details class="card"><summary><b>${escH(n.title)}</b>${n.sub?`<br><span class="mut">${escG(n.sub)}</span>`:''}</summary><div style="white-space:pre-line;margin-top:8px">${escG(n.body)}</div>${n.src?`<p class="mut" style="font-size:.85rem">Source: ${esc(n.src)}</p>`:''}</details>`).join('');
   shell(c.name+' · class notes', `<p class="mut">Tap a topic to open it. Notes come from your class study guides and finals handouts, and grow as the classes move on. Hadith numbers and grades are as printed there.</p>`+b, ()=>course(c.id), 'home');
 }
 function profiles(c){
-  const b=(c.cards||[]).map(p=>`<details class="card"><summary><b>${escH(p.front)}</b><br><span class="mut">${escH(String(p.back).split('\n')[0])}</span></summary><div style="white-space:pre-line;margin-top:8px">${esc(String(p.back).split('\n').slice(2).join('\n'))}</div><p class="mut" style="white-space:pre-line">${escH(p.why||'')}</p>${p.src?`<p class="mut" style="font-size:.85rem">Source: ${esc(p.src)}</p>`:''}</details>`).join('');
+  const b=(c.cards||[]).map(p=>`<details class="card"><summary><b>${escH(p.front)}</b><br><span class="mut">${escG(String(p.back).split('\n')[0])}</span></summary><div style="white-space:pre-line;margin-top:8px">${esc(String(p.back).split('\n').slice(2).join('\n'))}</div><p class="mut" style="white-space:pre-line">${escG(p.why||'')}</p>${p.src?`<p class="mut" style="font-size:.85rem">Source: ${esc(p.src)}</p>`:''}</details>`).join('');
   shell(c.name+' · profiles', `<p class="mut">Tap a name to open the profile. These profiles focus on the Companions mentioned in our studies so far; it is not a comprehensive list yet. Details come from your class study guides.</p>`+b, ()=>course(c.id), 'home');
 }
 function drillList(cid){
@@ -167,7 +167,7 @@ function drillList(cid){
 }
 function about(){
   shell('About & sources', `<div class="card" style="border-color:var(--acc)"><b>Not an official resource</b><br><span class="mut">This is a private study aid made by a student for personal use. It is <b>not affiliated with, endorsed by, or an official resource of Jannah Institute</b>. It is shared only with students registered in the Year of Knowledge program. Please share it only with registered YOK sisters, for example in the YOK Telegram group. Always check the official class materials and your teachers.</span></div><div class="card" style="border-color:var(--acc)"><b>💬 Found an issue?</b><br><span class="mut">If you spot a mistake, a wrong answer or something that is not working, please contact Ināyah Inābah on Telegram (<a href="https://t.me/inayahinabah786" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@inayahinabah786</a>) so it can be fixed for everyone.</span></div><div class="card"><b>${esc(C.appName)}</b><br><span class="mut">Content updated ${esc(C.contentUpdated)}. Built from the actual class quizzes, the verified finals handouts and class materials.</span></div>
-  <div class="card"><h3>How it works</h3><ul><li><b>Updated through the year</b>: new quizzes, Must Knows and notes are added in step with our classes.</li><li><b>Always current</b>: updates arrive on their own. If you have installed the app on your phone, close it completely (swipe it away) and open it again to receive the latest version.</li><li><b>Study</b>: every answer explains why the right option is right and why each wrong option is wrong.</li><li><b>Drill</b>: misses are saved on this device (not shared, not synced) and repeat until you get them right ${C.masteryStreak} times in a row.</li></ul></div>
+  <div class="card"><h3>Who is who</h3><ul><li><b>Usmani</b>: Mufti Muhammad Taqi Usmani, <i>An Approach to the Qur'anic Sciences</i> (Ulum al-Quran course book).</li><li><b>Qadhi</b>: Sh. Yasir Qadhi, <i>An Introduction to the Sciences of the Qur'aan</i> (course book).</li><li><b>al-Suyuti</b>: Imam Jalal al-Din al-Suyuti, <i>al-Itqan fi ʿUlum al-Qurʾan</i> (classical reference used in class).</li><li><b>al-Zarqani</b>: author of <i>Manahil al-ʿIrfan fi ʿUlum al-Qurʾan</i>, recommended by the teacher for Arabic readers.</li><li><b>Titles</b>: Sayyiduna (our master) is used for male Companions and Sayyidatuna for female Companions, with raḍiyAllāhu ʿanhu / ʿanhā, and ﷺ after the Prophet.</li></ul></div><div class="card"><h3>How it works</h3><ul><li><b>Updated through the year</b>: new quizzes, Must Knows and notes are added in step with our classes.</li><li><b>Always current</b>: updates arrive on their own. If you have installed the app on your phone, close it completely (swipe it away) and open it again to receive the latest version.</li><li><b>Study</b>: every answer explains why the right option is right and why each wrong option is wrong.</li><li><b>Drill</b>: misses are saved on this device (not shared, not synced) and repeat until you get them right ${C.masteryStreak} times in a row.</li></ul></div>
   <div class="card"><h3>Source checks</h3><ul><li>General sources: class lecture notes and slides, assigned readings, Sunnah.com, Quran.com, Turath.io and TA announcements.</li><li>Qur'an verses were checked against Quran.com text (Sahih International) via the Quran.ai connector.</li><li>Hadith numbers and grades come from the class finals handouts, which were checked against sunnah.com. Please confirm any hadith on sunnah.com before you quote it. Graders: al-Albani (Abu Dawud); Darussalam (Tirmidhi, Ibn Majah, Nasa'i).</li><li>Where a quiz answer key was not released, the answer is derived from the class handout and is badged as such.</li></ul></div>
   <div class="card"><h3>My bonus reflections</h3><p class="mut" style="font-size:.88rem;margin-top:0">Copies all your saved reflection drafts, one per course, so you can paste them into your own document ahead of time.</p><button class="btn s" id="ra">Copy all my reflections</button> <span class="mut" id="rn"></span></div>
   <div class="card"><button class="btn s" id="rs">Reset my progress on this device</button><div style="height:8px"></div><button class="btn s" id="lo">Lock the app</button></div>`, null, 'about');
@@ -186,21 +186,36 @@ const HON_NAMES=[
 ];
 const HON_RE=new RegExp('\\b('+HON_NAMES.map(n=>n[0]).join('|')+')(?:( ibn| b\\.) ([A-Z][\\w\'’-]*)(?: (?:ibn|b\\.|al-|Al-) ?[A-Z][\\w\'’-]*)?)?(\\\'s)?(?!\\w)','');
 const HON_FEM=new RegExp('^('+HON_NAMES.filter(n=>n[1]).map(n=>n[0]).join('|')+')');
-function hon(t){
-  t=String(t==null?'':t);
-  if(t.indexOf('\n')>=0) return t.split('\n').map(hon).join('\n');
+const HON_GLOSS={'Abu Bakr':[/Caliph/,'the first Caliph'],'Umar':[/Caliph/,'the second Caliph'],'Uthman':[/Caliph/,'the third Caliph'],'Ali':[/Caliph|cousin/,'the fourth Caliph and cousin of the Prophet ﷺ'],
+ 'Zayd':[/scribe/i,'the Prophet\'s ﷺ chief scribe of revelation'],'Hafsah':[/wife|daughter of/i,'daughter of Umar and wife of the Prophet ﷺ'],'Aisha':[/wife/i,'wife of the Prophet ﷺ and daughter of Abu Bakr'],
+ 'Khadijah':[/wife/i,'the Prophet\'s ﷺ first wife'],'Fatimah':[/daughter/i,'daughter of the Prophet ﷺ']};
+const SCH_GLOSS=[[/\b(?:al-)?Usmani\b/,/Taqi/,'Mufti Muhammad Taqi Usmani, author of An Approach to the Qur\'anic Sciences'],
+ [/\bQadhi\b/,/Yasir/,'Sh. Yasir Qadhi, author of An Introduction to the Sciences of the Qur\'aan'],
+ [/\b(?:al-)?Suyuti\b/,/Jalal|Imam/,'Imam Jalal al-Din al-Suyuti, author of al-Itqan fi ʿUlum al-Qurʾan'],
+ [/\b(?:al-)?Zarqani\b/,/Manahil/,'author of Manahil al-ʿIrfan fi ʿUlum al-Qurʾan']];
+function hon(t,g,st){
+  t=String(t==null?'':t); st=st||{gl:{}};
+  if(t.indexOf('\n')>=0) return t.split('\n').map(x=>hon(x,g,st)).join('\n');
   if(!/[A-Za-z]/.test(t)) return t;
   t=t.replace(/\b(the Messenger of Allah|the Prophet Muhammad|the Prophet|Prophet Muhammad|the Messenger(?! of Allah)|Rasulullah|Rasul Allah)(?!\s*\(?ﷺ)((?:'|’)s)?(?!\s*\(?ﷺ)/g,(m,a,b)=>a+(b||'')+' ﷺ');
-  const seen={}; let out='', last=0, m; const re=new RegExp(HON_RE.source+'(?: al-[A-Z][\\w\'’]+)?','g');
+  const seen={}; let out='', last=0, m; const re=new RegExp(HON_RE.source+'(?: al-[A-Z][\\w\'’]+)?','g'); const whole=t;
   while((m=re.exec(t))){
     const end=m.index+m[0].length, after=t.slice(end,end+10), key=m[1];
     if(seen[key]) continue; seen[key]=1;
-    if(/^\s*\(?(RA|ra|ر|ؓ|may|radi)/i.test(after)) continue;
-    out+=t.slice(last,end)+' ('+(HON_FEM.test(key)?HON_F:HON_M)+')'; last=end;
+    const before=t.slice(Math.max(0,m.index-14),m.index);
+    const fem=HON_FEM.test(key);
+    const titled=/(Sayyid(?:una|atuna|ina)|Caliph|Imam|Sheikh|Sh\.|Umm|Mother of the Believers|Companion|Prophet) $/i.test(before);
+    const done=/^\s*\(?(RA|ra|ر|ؓ|may|radi)/i.test(after);
+    let gl='';
+    if(g&&HON_GLOSS[key]&&!st.gl[key]&&!HON_GLOSS[key][0].test(whole)&&!(key==='Zayd'&&/ ibn (Harithah|Amr)/.test(m[0]))){ gl=' ['+HON_GLOSS[key][1]+']'; st.gl[key]=1; }
+    out+=t.slice(last,m.index)+(titled?'':(fem?'Sayyidatuna ':'Sayyiduna '))+t.slice(m.index,end)+(done?'':' ('+(fem?HON_F:HON_M)+')')+gl; last=end;
   }
-  return out+t.slice(last);
+  out+=t.slice(last);
+  if(g) SCH_GLOSS.forEach(([re2,skip,txt],k)=>{ if(st.gl['s'+k]||skip.test(out)) return; const mm=re2.exec(out); if(!mm) return; st.gl['s'+k]=1; const e=mm.index+mm[0].length; out=out.slice(0,e)+' ('+txt+')'+out.slice(e); });
+  return out;
 }
 const escH = s => esc(hon(s));
+const escG = s => esc(hon(s,true));
 
 // ---------- quiz / drill / flashcard session ----------
 function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
@@ -261,7 +276,7 @@ function session(c, items, shuf, exit, mode, key){
       h += `</div>`;
       if(!locked && multi) h += `<div style="height:10px"></div><button class="btn p" id="ck">Check answer</button>`;
       if(locked){ const ok = [...sel].sort().join()===it.ans.slice().sort().join();
-        h += `<div class="explain"><b>${ok?'✓ Correct':'✗ Not quite'}</b><br>${escH(it.why)}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}<button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button>`; }
+        h += `<div class="explain"><b>${ok?'✓ Correct':'✗ Not quite'}</b><br>${escG(it.why)}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}<button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button>`; }
       shell(c?c.name:'Drill', h, exit, null);
       $app.querySelectorAll('#ops .btn').forEach(b=>b.onclick=()=>{ if(locked) return; const i=+b.dataset.i;
         if(multi){ sel.has(i)?sel.delete(i):sel.add(i); draw(); } else { sel.add(i); lock(); } });
@@ -278,7 +293,7 @@ function session(c, items, shuf, exit, mode, key){
       let h = head+tag+matnBox(it.pre,'The matn (from the text)')+`<div class="q">${escH(it.q)}</div>`;
       if(!checked) h += `<input type="text" id="fi" placeholder="Type your answer" autocomplete="off" autocapitalize="none" value="${esc(val)}"><div style="height:10px"></div><button class="btn p" id="ck">Check</button><div style="height:8px"></div><button class="btn s" id="sk">I don't know: show me</button>`;
       else {
-        h += `<div class="explain"><b>${ok?'✓ Correct':'✗ Not quite'}</b>${val?` &nbsp;You wrote: <i>${esc(val)}</i>`:''}<br><b>Answer:</b> ${escH(it.answer)}<br><br>${esc(it.why||'')}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}`;
+        h += `<div class="explain"><b>${ok?'✓ Correct':'✗ Not quite'}</b>${val?` &nbsp;You wrote: <i>${esc(val)}</i>`:''}<br><b>Answer:</b> ${escG(it.answer)}<br><br>${esc(it.why||'')}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}`;
         h += ok? `<button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button>` : `<div class="row"><button class="btn s" id="ov">I was actually right</button><button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button></div>`;
       }
       shell(c?c.name:'Drill', h, exit, null);
@@ -296,7 +311,7 @@ function session(c, items, shuf, exit, mode, key){
     const draw=()=>{
       let h = head+tag+matnBox(it.pre,'The matn (from the text)')+`<div class="q">${escH(it.q)}</div>`;
       if(!shown) h += `<div class="mut">Say or write your answer first, then reveal.</div><div style="height:8px"></div><button class="btn p" id="rv">Show answer</button>`;
-      else h += `<div class="explain"><b>Answer:</b> ${escH(it.answer)}<br><br>${esc(it.why||'')}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}<p class="mut">Be honest: did you have it?</p><div class="row"><button class="btn s" id="no">✗ Missed it</button><button class="btn s" id="yes">✓ Got it</button></div>`;
+      else h += `<div class="explain"><b>Answer:</b> ${escG(it.answer)}<br><br>${esc(it.why||'')}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}<p class="mut">Be honest: did you have it?</p><div class="row"><button class="btn s" id="no">✗ Missed it</button><button class="btn s" id="yes">✓ Got it</button></div>`;
       shell(c?c.name:'Drill', h, exit, null);
       const rv=document.getElementById('rv'); if(rv) rv.onclick=()=>{shown=true;draw();};
       if(shown){ document.getElementById('yes').onclick=()=>fin(it,true); document.getElementById('no').onclick=()=>fin(it,false); }
@@ -305,7 +320,7 @@ function session(c, items, shuf, exit, mode, key){
   function card(it, head){
     let flip=false;
     const draw=()=>{
-      let h = head+`<div class="card flash" id="fl">${flip? `<div>${it.ar?`<div class="ar" dir="rtl" style="font-size:1.5em">${esc(it.ar)}</div><b>${escH(it.q)}</b>`:''}<div style="text-align:left;white-space:pre-line">${escH(it.answer)}</div>${it.why?`<p class="mut" style="text-align:left">${escH(it.why)}</p>`:''}${it.src?`<p class="mut" style="font-size:.8rem;text-align:left">Source: ${esc(it.src)}</p>`:''}</div>` : `<div>${it.tag?`<span class="badge">${esc(it.tag)}</span><br>`:''}${it.ar?`<div class="ar" dir="rtl" style="font-size:1.8em">${esc(it.ar)}</div>`:''}<b>${escH(it.q)}</b><p class="mut">Tap to flip</p></div>`}</div>`;
+      let h = head+`<div class="card flash" id="fl">${flip? `<div>${it.ar?`<div class="ar" dir="rtl" style="font-size:1.5em">${esc(it.ar)}</div><b>${escH(it.q)}</b>`:''}<div style="text-align:left;white-space:pre-line">${escG(it.answer)}</div>${it.why?`<p class="mut" style="text-align:left">${escG(it.why)}</p>`:''}${it.src?`<p class="mut" style="font-size:.8rem;text-align:left">Source: ${esc(it.src)}</p>`:''}</div>` : `<div>${it.tag?`<span class="badge">${esc(it.tag)}</span><br>`:''}${it.ar?`<div class="ar" dir="rtl" style="font-size:1.8em">${esc(it.ar)}</div>`:''}<b>${escH(it.q)}</b><p class="mut">Tap to flip</p></div>`}</div>`;
       if(flip) h += `<div class="row"><button class="btn s" id="no">✗ Again</button><button class="btn s" id="yes">✓ Knew it</button></div>`;
       shell(c?c.name:'Drill', h, exit, null);
       document.getElementById('fl').onclick=()=>{ if(!flip){flip=true;draw();} };
@@ -315,7 +330,7 @@ function session(c, items, shuf, exit, mode, key){
   function done(){
     clearPos(); const missed=missedList(), right_=right();
     shell('Session complete', `<div class="card"><h2>${right_}/${list.length} correct (${pct(right_,list.length)}%)</h2><p class="mut">${missed.length? 'The '+missed.length+' you missed are saved in Drill.':'Clean sweep. Alhamdulillah!'}</p></div>`+
-      (missed.length? `<h3>Review the misses</h3>`+missed.map(m=>`<div class="card"><div class="mut">${esc(m.quiz)}</div><b>${escH(m.q)}</b><div class="explain">${esc(m.t==='mcq'||m.t==='multi'? m.ans.map(i=>L[i]+') '+m.opts[i]).join(' · '): m.answer)}<br><br>${escH(m.why||'')}</div></div>`).join(''):'')+
+      (missed.length? `<h3>Review the misses</h3>`+missed.map(m=>`<div class="card"><div class="mut">${esc(m.quiz)}</div><b>${escH(m.q)}</b><div class="explain">${esc(m.t==='mcq'||m.t==='multi'? m.ans.map(i=>L[i]+') '+m.opts[i]).join(' · '): m.answer)}<br><br>${escG(m.why||'')}</div></div>`).join(''):'')+
       `<div class="row"><button class="btn s" id="pv2">← Review last question</button><button class="btn s" id="so2">↺ Start over</button></div><div style="height:8px"></div><button class="btn p" id="ex">Back</button>`, null, null);
     document.getElementById('pv2').onclick=()=>{ n=list.length-1; show(); };
     document.getElementById('so2').onclick=()=>{ for(const k in results) delete results[k]; build(true); show(); };
