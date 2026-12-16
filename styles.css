@@ -137,3 +137,7 @@ textarea.ans{width:100%;box-sizing:border-box;font:inherit;padding:10px;border-r
 .btn.qrow{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%}
 .btn.qrow .go{white-space:nowrap;font-weight:600;color:var(--navy,#3b5b8a)}
 button.lnk{background:none;border:0;color:inherit;text-decoration:underline;padding:4px 2px;font:inherit;font-size:.85rem;cursor:pointer}
+
+button.hlink{background:none;border:0;border-bottom:1.5px dotted currentColor;color:var(--navy,#3b5b8a);font:inherit;padding:0;cursor:pointer;font-weight:600}
+button.hlink:focus-visible{outline:3px solid var(--focus,#c9a23b);outline-offset:2px}
+.hadithbox{background:#fff;border:1px solid #e6dccb;border-radius:12px;padding:12px 14px;margin:8px 0;font-size:1.02rem;line-height:1.6}

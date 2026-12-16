@@ -536,7 +536,23 @@ function salWrap(root){
     n.parentNode.replaceChild(f,n); });
 }
 window.__salWrap=salWrap;
-let fnBusy=false; const fnObs=new MutationObserver(()=>{ if(fnBusy) return; fnBusy=true; Promise.resolve().then(()=>{ try{ fullNames(document.body); salWrap(document.body); }catch(e){} fnBusy=false; }); });
+
+// ---- Tappable hadith references: "Bukhari 79" opens the full hadith (text from sunnah.com, stored in data/hadith_text.js)
+const HCOL={'Bukhari':['bukhari','Sahih al-Bukhari'],'Muslim':['muslim','Sahih Muslim'],'Tirmidhi':['tirmidhi','Jami at-Tirmidhi'],'Abu Dawud':['abudawud','Sunan Abi Dawud'],'Ibn Majah':['ibnmajah','Sunan Ibn Majah'],"Nasa'i":['nasai',"Sunan an-Nasa'i"],'Ahmad':['ahmad','Musnad Ahmad']};
+function hadithOpen(key){ const h=(YOK.hadithText||{})[key]; if(!h) return; const m=Object.keys(HCOL).find(k=>HCOL[k][0]===key.split(':')[0]);
+  openSheet('The hadith: '+(m||'')+' '+key.split(':')[1], `<div class="hadithbox"><p class="mut" style="margin-top:0"><b>${esc(h.ref||'')}</b>${h.narrator?` · ${escG(h.narrator)}`:''}</p><div style="white-space:pre-line">${escG(h.text)}</div>${h.grade?`<p class="badge">${esc(h.grade)}</p>`:''}</div><p class="mut"><small>Wording from sunnah.com (English translation). Read it together with the class explanation.</small></p>`, 'the lesson'); }
+function hadithLink(root){
+  const T=YOK.hadithText; if(!T||!Object.keys(T).length) return;
+  const re=/\b(Bukhari|Muslim|Tirmidhi|Abu Dawud|Ibn Majah|Nasa['’]i|Ahmad)\s+(\d{1,5}[a-z]?)\b/g;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const p=n.parentElement; if(!p||p.closest('script,style,textarea,input,button,summary,.hlink,.hadithbox,h1,h2,h3')) return NodeFilter.FILTER_REJECT; re.lastIndex=0; return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+  const ns=[]; while(w.nextNode()) ns.push(w.currentNode);
+  ns.forEach(n=>{ const t=n.nodeValue; let last=0, f=document.createDocumentFragment(), any=false; re.lastIndex=0; let m;
+    while((m=re.exec(t))){ const col=HCOL[m[1].replace('’',"'")]; const key=col[0]+':'+m[2]; if(!T[key]) continue; any=true; if(m.index>last) f.appendChild(document.createTextNode(t.slice(last,m.index)));
+      const b=document.createElement('button'); b.type='button'; b.className='hlink'; b.dataset.h=key; b.textContent=m[0]; b.title='Read the full hadith'; f.appendChild(b); last=m.index+m[0].length; }
+    if(!any) return; if(last<t.length) f.appendChild(document.createTextNode(t.slice(last))); n.parentNode.replaceChild(f,n); });
+}
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.hlink'); if(b){ e.preventDefault(); hadithOpen(b.dataset.h); } });
+let fnBusy=false; const fnObs=new MutationObserver(()=>{ if(fnBusy) return; fnBusy=true; Promise.resolve().then(()=>{ try{ fullNames(document.body); salWrap(document.body); hadithLink(document.body); }catch(e){} fnBusy=false; }); });
 fnObs.observe(document.body,{childList:true,subtree:true});
 const HON_FULL={'Abu Bakr':'Abu Bakr al-Siddiq','Umar':'Umar ibn al-Khattab','Uthman':'Uthman ibn Affan','Ali':'Ali ibn Abi Talib','Aisha':'Aisha bint Abu Bakr','Hafsah':'Hafsah bint Umar','Khadijah':'Khadijah bint Khuwaylid'};
 function hon(t,g,st){

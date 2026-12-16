@@ -1,11 +1,19 @@
 // Tazkiyah class notes. Source: the "Finals Review: Tazkiyah" handout and (Ibn al-Qayyim, Madarij al-Salikin; al-Harawi, Manazil al-Sa'irin; Ibn Qudamah). Class view first.
 YOK.notes('tazkiyah',[
 N('t01','Knowledge and intention','Ibn Qudamah, Book of Knowledge',
-`• Course book: Madarij al-Salikin (Ibn al-Qayyim, d. 751 AH; tr. Ovamir Anjum, Ranks of the Divine Seekers); a commentary on Manazil al-Sa'irin (al-Harawi, d. 481 AH); built on 1:5.
-• Verses: 39:9, 58:11, 35:28, 20:114. "If Allah wants good for a person, He gives him understanding of the religion" (Muʿawiyah, Bukhari 71).
-• Rain parable (Bukhari 79): fertile land (understands, benefits, teaches); hard land (holds water for others but does not change); barren (rejects).
-• 'Ilm nafi': knowledge that lives in the heart and changes conduct. Fard ʿayn: needed now for your situation (what to believe, do, avoid). Fard kifayah: needed by the community (medicine); some doing it excuses the rest.
-• Steps for diseases of the heart: awareness, identify the biggest (arrogance), keep going. Muslim 91: no atom's weight of arrogance enters Paradise.`,
+`• What this course studies: tazkiyah (tazkiyat al-nafs) means purifying and developing the soul. Week one uses Ibn Qudamah's book of knowledge; the rest of the year uses Madarij al-Salikin ("Ranks of the Divine Seekers") by Imam Ibn al-Qayyim (d. 751 AH), translated by Ovamir Anjum.
+• Madarij al-Salikin is a commentary on Manazil al-Sa'irin ("Stations of the Travellers") by Imam al-Harawi (d. 481 AH). The whole book is built on the verse "You alone we worship, and You alone we ask for help" (1:5).
+• Four verses on the virtue of knowledge: 39:9 ("Are those who know equal to those who do not know?" The answer is so obvious that none is given); 58:11 (Allah raises the believers and those given knowledge by degrees); 35:28 (only those with knowledge truly fear Allah); 20:114 ("My Lord, increase me in knowledge").
+• Hadith: "If Allah wants good for a person, He gives him understanding (fiqh) of the religion." Narrated by Sayyiduna Muʿawiyah (raḍiyAllāhu ʿanhu), Sahih al-Bukhari 71. Tap the reference to read it. The word "good" (khayr) is indefinite in Arabic, so it means unlimited good.
+• The parable of the rain (Sahih al-Bukhari 79, narrated by Abu Musa; tap the reference to read it): the Prophet ﷺ compared the guidance and knowledge he was sent with to heavy rain falling on three kinds of land.
+• Rain parable, fertile land: it soaks up the rain and grows plenty. This is the person who understands the religion, benefits from it, and teaches others.
+• Rain parable, hard land: it holds the water, so people drink from it, water their animals and farm with it, but it grows nothing itself. In class this was explained as the person who holds knowledge that benefits others, but the knowledge does not change them.
+• Rain parable, barren land: it neither holds water nor grows anything. This is the person who pays no attention to the guidance and does not accept it. Class question: which land am I?
+• 'Ilm nafi' (beneficial knowledge, meaning knowledge that benefits you) lives in the heart and changes how you act: it brings humility, khashyah (reverent fear of Allah) and acting on what you learn. Knowledge that does not benefit stays on the tongue and is used to win arguments or show off.
+• Which knowledge is obligatory? Ibn Qudamah says what a responsible Muslim must know falls into three groups: what to believe, what to do (each duty as it becomes due: the shahadah at puberty, prayer when its time comes, fasting when Ramadan comes), and what to avoid in your own situation.
+• Fard 'ayn means knowledge each person must have now for their own situation. Fard kifayah means knowledge the community cannot do without, such as medicine or mathematics; if some people do it, the rest are excused.
+• Steps for working on the diseases of the heart (class): first awareness without justifying yourself; then identify the biggest disease and work on it, which is arrogance (kibr); then keep going, because you notice and correct it sooner each time.
+• Arrogance hadith: "No one who has an atom's weight of arrogance in his heart will enter Paradise." Narrated by Sayyiduna ʿAbdullah ibn Masʿud (raḍiyAllāhu ʿanhu), Sahih Muslim 91 (tap to read it).`,
 'Finals review, '),
 N('t02','The journey: awakening to resolve','',
 `• Manazil (stations): stages of the heart's journey; you keep what you gained and move on.
