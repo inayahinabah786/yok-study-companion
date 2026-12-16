@@ -132,3 +132,8 @@ textarea.ans{width:100%;box-sizing:border-box;font:inherit;padding:10px;border-r
 .bl{margin:6px 0;padding-left:1.15em;text-align:left}.bl li{margin:5px 0;line-height:1.5}
 .explain .bl{margin:4px 0}
 .qcard details.morewrap{padding:2px 0;margin-top:4px;font-size:.85rem}
+
+.qrowc{margin-bottom:10px}
+.btn.qrow{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%}
+.btn.qrow .go{white-space:nowrap;font-weight:600;color:var(--navy,#3b5b8a)}
+button.lnk{background:none;border:0;color:inherit;text-decoration:underline;padding:4px 2px;font:inherit;font-size:.85rem;cursor:pointer}

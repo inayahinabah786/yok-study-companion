@@ -276,6 +276,13 @@ function course(id){
     if(t.length>120){ t=t.slice(0,120).replace(/[,;:\s][^,;:\s]*$/,'')+'…'; } return t; };
   const qFull=z=>{ if(z.id==='w'||z.id==='d') return ''; const t=String(z.scope||'').replace(/\s*NOT (?:a|the) real[^.]*\.?/i,'').trim(); const nz=x=>x.toLowerCase().replace(/[^a-z0-9]/g,''); return t&&nz(t)!==nz(qLine(z))?`<details class="morewrap"><summary>What it covers</summary><p style="margin:6px 0">${escH(t)}</p></details>`:''; };
   const zRow=(z)=>`<div class="card qcard"><b>${escH(z.title)}</b> <small>${z.qs.length} questions</small><br><small>${escH(qLine(z))}</small>${qFull(z)}${(!isPrac(z)&&z.note)?`<br><span class="badge warn">${escG(z.note)}</span>`:''}${startBtns(z.id)}</div>`;
+  const zTopic=z=>{ if(!DR) return null; const n={}; z.qs.forEach((q,k)=>{ const it=c.items.find(i=>i.id===`${c.id}.${z.id}.${k}`)||c.items.find(i=>i.id.startsWith(`${c.id}.${z.id}.`)&&i.q===q.q); const t=it&&topicOf(it); if(t) n[t]=(n[t]||0)+1; }); let b=null,bn=0; for(const k in n) if(n[k]>bn){b=k;bn=n[k];} return b; };
+  const zRowC=z=>{ const p=pos[c.id+':'+z.id], prog=p&&p.n>0&&p.n<p.ids.length; return `<div class="qrowc"><button type="button" class="btn qrow" data-sz="${z.id}" ${prog?'':'data-f="1"'}><span><b>${escH(z.title)}</b><small> ${z.qs.length} questions</small><br><small class="mut">${escH(qLine(z))}</small></span><span class="go">${prog?'▶ Resume '+(p.n+1)+'/'+p.ids.length:'Start ›'}</span></button>${prog?`<button type="button" class="lnk" data-sz="${z.id}" data-f="1">Start over</button>`:''}</div>`; };
+  const quizDoors=(title,intro,list,extra)=>{ extra=extra||''; const groups={}; list.forEach(z=>{ const t=zTopic(z)||'_'; (groups[t]=groups[t]||[]).push(z); });
+    const keys=Object.keys(groups); if(list.length<=4||keys.length<2){ openSheet(title,`<p class="mut" style="margin-top:0">${intro}</p>${list.map(zRowC).join('')||'<p class="mut">None yet.</p>'}${extra}`,c.name); return bindSz(); }
+    const rows=keys.map(k=>{ const d=k==='_'?null:DR.find(r=>r.d.id===k); return `<button type="button" class="btn" data-qd="${k}" style="margin-bottom:10px">${d?d.d.ico:'📓'} <b>${d?escH(d.d.t):'More quizzes'}</b> <small>${groups[k].length} ${groups[k].length===1?'quiz':'quizzes'}</small></button>`; }).join('');
+    openSheet(title,`<p class="mut" style="margin-top:0">${intro} Choose a topic.</p>${rows}${extra}`,c.name); bindSz();
+    document.querySelectorAll('#sheet [data-qd]').forEach(b=>b.onclick=()=>{ const k=b.dataset.qd, d=k==='_'?null:DR.find(r=>r.d.id===k); openSheet((d?d.d.t:'More quizzes'),`${groups[k].map(zRowC).join('')}`,title); bindSz(); }); };
   const topicGroups=items=>{ if(!DR) return null; const n={}; items.forEach(i=>{ const t=topicOf(i); n[t]=(n[t]||0)+1; }); const g=DR.filter(r=>n[r.d.id]).map(r=>({d:r.d,n:n[r.d.id]})); return g.length>1?g:null; };
   const topicSheet=(k,title,desc)=>{ const items=baseItems(k), g=topicGroups(items), r0=RD.find(x=>x[0]===k);
     if(!g||items.length<=15) return openStudy(k,title,desc,r0?r0[3]:'');
@@ -299,11 +306,11 @@ function course(id){
     const r=RD.find(x=>x[0]===k); const cnt=r?r[3]:''; if(k==='cards'||k==='know'||k==='defs'||k==='terms') return topicSheet(k,r?r[2]:'Study',RDESC[k]||''); openStudy(k,r?r[2]:'Study',RDESC[k]||'',cnt); };
   const testDoor=k=>{
     if(k==='drill'){ if(s.drill) return drillList(c.id); return openSheet('Worth another look','<p class="mut" style="margin-top:0">When a question trips you up in a quiz, it waits here for a gentle second look. Nothing to review yet.</p>',c.name); }
-    if(k==='prac'){ openSheet('Practice quizzes',`<p class="mut" style="margin-top:0">Practice sets are built from class material. They are not the real quizzes, which can differ, and some real quizzes are open book. ${pnote}</p>${pracOnly.length?pracOnly.map(zRow).join(''):'<p class="mut">None yet.</p>'}`,c.name); return bindSz(); }
+    if(k==='prac') return quizDoors('Practice quizzes',`Practice sets are built from class material. They are not the real quizzes, which can differ, and some real quizzes are open book. ${pnote}`,pracOnly);
     if(k==='w'){ openSheet(writ.title,`<p class="mut" style="margin-top:0">${escG(writ.scope||'')}</p>${startBtns('w')}`,c.name); return bindSz(); }
-    if(k==='past'){ openSheet('Past quizzes',`<p class="mut" style="margin-top:0">The quizzes we have already taken, with why each answer is right or wrong.</p>${past.map(zRow).join('')}`,c.name); return bindSz(); }
+    if(k==='past') return quizDoors('Past quizzes','The quizzes we have already taken, with why each answer is right or wrong.',past);
     if(k==='final'){ const mix=`<div class="card qcard"><b>Mix everything (shuffled)</b> <small>${c.items.length} items</small>${startBtns('all')}</div>`;
-      openSheet(tz?'Assignment practice':'Final exam practice',`<p class="mut" style="margin-top:0">${tz?'Tazkiyah has no final. Mix everything to check your understanding before an assignment.':'Definitions and a shuffled mix of everything, to prepare for the final.'}</p>${defq.map(zRow).join('')}${mix}`,c.name); return bindSz(); } };
+      return quizDoors(tz?'Assignment practice':'Final exam practice',tz?'Tazkiyah has no final. Mix everything to check your understanding before an assignment.':'Definitions and a shuffled mix of everything, to prepare for the final.',defq,mix); } };
   const CT=window.__ct=window.__ct||{}; const cur=CT[c.id]||'learn';
   const tab=(k,t)=>`<button type="button" role="tab" class="tabb ${cur===k?'on':''}" id="tab-${k}" aria-selected="${cur===k}" aria-controls="panel-${k}" data-tab="${k}">${t}</button>`;
   b += `<div class="tabs" role="tablist" aria-label="${esc(c.name)} sections">${tab('learn','Learn')}${tab('res','Resources')}${tab('test','Test yourself')}</div>`
@@ -369,11 +376,11 @@ function deckPage(c, kind, title, intro, units, rerender){
         <div class="card deckcard"><div class="mut" style="font-size:.85rem;text-transform:uppercase;letter-spacing:.04em">${escH(k.u.head)} · point ${k.pi+1} of ${k.n}</div>
         <div style="font-size:1.05rem;margin-top:8px">${bl(k.p)}</div>${srcBox(k.u.src)}</div>
         <div class="qact"><button class="btn s" id="dk-b" ${i===0?'disabled':''}>← Back</button><button class="btn p" id="dk-n" ${i===cards.length-1?'disabled':''}>Next →</button></div>
-        <div class="qact"><button class="btn s" id="dk-s">⇤ Previous topic</button><button class="btn s" id="dk-t">Next topic ⇥</button></div>${i===cards.length-1?celebrate('Alhamdulillah, you reached the end')+`<button type="button" class="next" id="dk-end"><span style="opacity:.9;font-size:.85rem">Your next step</span><br><b>Back to ${escH(c.name)}</b></button>`:''}`;
+        <div class="qact"><button class="btn s" id="dk-s" ${k.ui===0&&i===0?'disabled':''}>⇤ Previous topic</button><button class="btn s" id="dk-t">${cards.some(x=>x.ui>k.ui)?'Next topic ⇥':'Done: back to '+escH(c.name)}</button></div>${i===cards.length-1?celebrate('Alhamdulillah, you reached the end')+`<button type="button" class="next" id="dk-end"><span style="opacity:.9;font-size:.85rem">Your next step</span><br><b>Back to ${escH(c.name)}</b></button>`:''}`;
         const de=document.getElementById('dk-end'); if(de) de.onclick=()=>course(c.id);
         document.getElementById('dk-b').onclick=()=>{ if(i>0){i--;show();} };
         document.getElementById('dk-n').onclick=()=>{ if(i<cards.length-1){i++;show();} };
-        document.getElementById('dk-t').onclick=()=>{ const u=cards[i].ui; const j=cards.findIndex(x=>x.ui>u); if(j>=0){i=j;show();} };
+        document.getElementById('dk-t').onclick=()=>{ const u=cards[i].ui; const j=cards.findIndex(x=>x.ui>u); if(j>=0){i=j;show();window.scrollTo(0,0);} else course(c.id); };
         document.getElementById('dk-s').onclick=()=>{ const u=cards[i].ui; const first=cards.findIndex(x=>x.ui===u); i= (i>first)? first : Math.max(0,cards.findIndex(x=>x.ui===u-1)); show(); };
       }
       let x0=null; el.addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; },{passive:true});
