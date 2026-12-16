@@ -80,15 +80,18 @@ function examGuide(){
 const DUA_WORDS=[{ar:'وَقُل',tr:'waqul',en:'and say',f:'016'},{ar:'رَّبِّ',tr:'rabbi',en:'My Lord',f:'017'},{ar:'زِدْنِى',tr:"zid'nī",en:'increase me',f:'018'},{ar:'عِلْمًا',tr:"ʿil'man",en:'in knowledge',f:'019'}];
 let duaAudio=null, duaSlow=false, duaRun=0;
 function duaStop(){ duaRun++; if(duaAudio){ try{duaAudio.pause();}catch(e){} duaAudio=null; } document.querySelectorAll('.dw.on').forEach(x=>x.classList.remove('on')); document.querySelectorAll('[data-ll="listen"]').forEach(x=>x.textContent='▶ Listen'); }
-function duaPlay(idx){ // idx: single word index, or -1 for all
-  duaStop(); const run=++duaRun, list=idx<0?DUA_WORDS.map((w,i)=>i):[idx];
+function duaPlay(idx){ // idx: single word index, or -1 for the whole du'a
+  duaStop(); const run=++duaRun, Q=[];
+  const ar=i=>({u:'https://audio.qurancdn.com/wbw/020_114_'+DUA_WORDS[i].f+'.mp3',w:i}), en=i=>({u:'audio/w'+i+'.mp3',w:i});
+  if(idx<0){ Q.push({u:'audio/intro.mp3',w:-1}); DUA_WORDS.forEach((x,i)=>{ Q.push(ar(i)); Q.push(en(i)); }); Q.push({u:'audio/full.mp3',w:-1}); }
+  else { Q.push(ar(idx)); Q.push(en(idx)); }
   document.querySelectorAll('[data-ll="listen"]').forEach(x=>x.textContent=idx<0?'⏹ Stop':'▶ Listen');
   (function next(k){
-    if(run!==duaRun) return; if(k>=list.length){ duaStop(); return; }
-    const w=DUA_WORDS[list[k]]; document.querySelectorAll('.dw').forEach(x=>x.classList.toggle('on',+x.dataset.i===list[k]));
-    const au=new Audio('https://audio.qurancdn.com/wbw/020_114_'+w.f+'.mp3'); duaAudio=au; au.playbackRate=duaSlow?0.7:1;
-    au.onended=()=>setTimeout(()=>next(k+1),duaSlow?500:250);
-    au.onerror=()=>{ duaStop(); document.querySelectorAll('.dmsg').forEach(x=>x.textContent='The audio could not load. Check your connection and try again.'); };
+    if(run!==duaRun) return; if(k>=Q.length){ duaStop(); return; }
+    const q=Q[k]; document.querySelectorAll('.dw').forEach(x=>x.classList.toggle('on',+x.dataset.i===q.w));
+    const au=new Audio(q.u); duaAudio=au; au.playbackRate=duaSlow?0.75:1;
+    au.onended=()=>setTimeout(()=>next(k+1),duaSlow?450:200);
+    au.onerror=()=>{ duaStop(); document.querySelectorAll('.dmsg').forEach(x=>x.textContent='The audio could not load. The words above are still here to read.'); };
     au.play().catch(()=>{ duaStop(); document.querySelectorAll('.dmsg').forEach(x=>x.textContent='Tap Listen again to start the audio.'); });
   })(0);
 }
@@ -106,7 +109,7 @@ function duaCard(){
   <div style="text-align:center;font-size:1.02em"><i>"My Lord, increase me in knowledge."</i></div>
   <div class="qact" style="justify-content:center"><button type="button" class="btn p" data-ll="listen">▶ Listen</button><button type="button" class="btn s pillslow" data-ll="slow" aria-pressed="false">🐢 Slower</button><button type="button" class="btn s pillslow" data-ll="verse">🎧 Whole verse</button></div>
   <div class="mut dmsg" role="status" style="text-align:center;font-size:.85rem"></div>
-  <div class="mut" style="font-size:.8rem;margin-top:4px;text-align:center">Tap a word to hear it. <span class="vref">Surah Ta-Ha 20:114</span> (Sahih International). Words and meanings from Quran.com; the whole verse is recited by Mishary Rashid al-Afasy.</div></div>`;
+  <div class="mut" style="font-size:.8rem;margin-top:4px;text-align:center">Tap a word to hear it. <span class="vref">Surah Ta-Ha 20:114</span> (Sahih International). Arabic words and meanings from Quran.com; English lines are a recorded voice; the whole verse is recited by Mishary Rashid al-Afasy.</div></div>`;
 }
 // ---- Lamp of light: fills as you learn. The light only grows; it never dims. ----
 function lightPct(items){ const n=items.length||1; return Math.round(100*items.filter(i=>store[i.id]&&store[i.id].r>0).length/n); }
