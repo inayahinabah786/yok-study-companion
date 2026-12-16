@@ -78,20 +78,16 @@ function examGuide(){
 }
 // ---- Du'a card with Listen and learn (word audio from Quran.com, Alafasy; texts checked on Quran.com) ----
 const DUA_WORDS=[{ar:'وَقُل',tr:'waqul',en:'and say',f:'016'},{ar:'رَّبِّ',tr:'rabbi',en:'My Lord',f:'017'},{ar:'زِدْنِى',tr:"zid'nī",en:'increase me',f:'018'},{ar:'عِلْمًا',tr:"ʿil'man",en:'in knowledge',f:'019'}];
-let duaAudio=null, duaSlow=false, duaRun=0, duaMode='ar';
-const DUA_LBL={ar:'🔊 Hear it in Arabic',en:'🔊 Hear it in English'};
-function duaStop(){ duaRun++; if(duaAudio){ try{duaAudio.pause();}catch(e){} duaAudio=null; } document.querySelectorAll('.dw.on').forEach(x=>x.classList.remove('on')); document.querySelectorAll('[data-ll="listen-ar"]').forEach(x=>x.textContent=DUA_LBL.ar); document.querySelectorAll('[data-ll="listen-en"]').forEach(x=>x.textContent=DUA_LBL.en); document.querySelectorAll('[data-ll="verse"]').forEach(x=>x.textContent='🎧 Whole verse, al-Afasy'); }
-function duaPlay(idx,lang){ // idx: one word, or -1 for the whole du'a; lang: 'ar' or 'en'
-  duaStop(); const run=++duaRun, Q=[];
-  const ar=i=>({u:'https://audio.qurancdn.com/wbw/020_114_'+DUA_WORDS[i].f+'.mp3',w:i}), en=i=>({u:'audio/w'+i+'.mp3',w:i});
-  if(lang==='ar'){ if(idx<0) DUA_WORDS.forEach((x,i)=>Q.push(ar(i))); else Q.push(ar(idx)); }
-  else { if(idx<0){ Q.push({u:'audio/intro.mp3',w:-1}); DUA_WORDS.forEach((x,i)=>Q.push(en(i))); Q.push({u:'audio/full.mp3',w:-1}); } else Q.push(en(idx)); }
-  if(idx<0) document.querySelectorAll('[data-ll="listen-'+lang+'"]').forEach(x=>x.textContent='⏹ Stop');
+let duaAudio=null, duaRun=0;
+function duaStop(){ duaRun++; if(duaAudio){ try{duaAudio.pause();}catch(e){} duaAudio=null; } document.querySelectorAll('.dw.on').forEach(x=>x.classList.remove('on')); document.querySelectorAll('[data-ll="listen-ar"]').forEach(x=>x.textContent='🔊 Hear it word by word'); document.querySelectorAll('[data-ll="verse"]').forEach(x=>x.textContent='🎧 Hear the whole verse'); }
+function duaPlay(idx){ // idx: one word, or -1 for all four words in turn
+  duaStop(); const run=++duaRun, Q=[]; const ar=i=>({u:'https://audio.qurancdn.com/wbw/020_114_'+DUA_WORDS[i].f+'.mp3',w:i});
+  if(idx<0){ DUA_WORDS.forEach((x,i)=>Q.push(ar(i))); document.querySelectorAll('[data-ll="listen-ar"]').forEach(x=>x.textContent='⏹ Stop'); } else Q.push(ar(idx));
   (function next(k){
     if(run!==duaRun) return; if(k>=Q.length){ duaStop(); return; }
     const q=Q[k]; document.querySelectorAll('.dw').forEach(x=>x.classList.toggle('on',+x.dataset.i===q.w));
-    const au=new Audio(q.u); duaAudio=au; au.playbackRate=duaSlow?0.75:1;
-    au.onended=()=>setTimeout(()=>next(k+1),duaSlow?450:200);
+    const au=new Audio(q.u); duaAudio=au;
+    au.onended=()=>setTimeout(()=>next(k+1),250);
     au.onerror=()=>{ duaStop(); document.querySelectorAll('.dmsg').forEach(x=>x.textContent='The audio could not load. The words above are still here to read.'); };
     au.play().catch(()=>{ duaStop(); document.querySelectorAll('.dmsg').forEach(x=>x.textContent='Tap again to start the audio.'); });
   })(0);
@@ -99,21 +95,17 @@ function duaPlay(idx,lang){ // idx: one word, or -1 for the whole du'a; lang: 'a
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-ll]'); if(!b) return; const k=b.dataset.ll;
   document.querySelectorAll('.dmsg').forEach(x=>x.textContent='');
-  if(k==='listen-ar'||k==='listen-en'){ const lang=k.slice(7); if(duaAudio&&b.textContent.indexOf('Stop')>=0) duaStop(); else duaPlay(-1,lang); }
-  else if(k==='slow'){ duaSlow=!duaSlow; document.querySelectorAll('[data-ll="slow"]').forEach(x=>{x.setAttribute('aria-pressed',duaSlow); x.classList.toggle('p',duaSlow);}); if(duaAudio) duaAudio.playbackRate=duaSlow?0.75:1; }
-  else if(k==='mode'){ duaMode=b.dataset.m; document.querySelectorAll('[data-ll="mode"]').forEach(x=>{ const on=x.dataset.m===duaMode; x.classList.toggle('p',on); x.setAttribute('aria-pressed',on); }); }
-  else if(k==='word'){ duaPlay(+b.dataset.i,duaMode); }
-  else if(k==='verse'){ if(duaAudio&&b.textContent.indexOf('Stop')>=0){ duaStop(); return; } duaStop(); b.textContent='⏹ Stop'; const au=new Audio('https://verses.quran.com/Alafasy/mp3/020114.mp3'); duaAudio=au; au.playbackRate=duaSlow?0.8:1; au.onended=()=>duaStop(); au.onerror=()=>{ duaStop(); document.querySelectorAll('.dmsg').forEach(x=>x.textContent='The audio could not load. The words above are still here to read.'); }; au.play().catch(()=>{ duaStop(); }); }
+  if(k==='listen-ar'){ if(duaAudio&&b.textContent.indexOf('Stop')>=0) duaStop(); else duaPlay(-1); }
+  else if(k==='word'){ duaPlay(+b.dataset.i); }
+  else if(k==='verse'){ if(duaAudio&&b.textContent.indexOf('Stop')>=0){ duaStop(); return; } duaStop(); b.textContent='⏹ Stop'; const au=new Audio('https://verses.quran.com/Alafasy/mp3/020114.mp3'); duaAudio=au; au.onended=()=>duaStop(); au.onerror=()=>{ duaStop(); document.querySelectorAll('.dmsg').forEach(x=>x.textContent='The audio could not load. The words above are still here to read.'); }; au.play().catch(()=>{ duaStop(); }); }
 });
 function duaCard(){
   return `<div class="card duacard"><div class="mut" style="font-size:.88rem;letter-spacing:.04em;text-transform:uppercase;text-align:center">Before you study: a du'a</div>
   <div class="dwords" dir="rtl">${DUA_WORDS.map((w,i)=>`<button type="button" class="dw" data-ll="word" data-i="${i}" aria-label="Hear ${w.tr}, ${w.en}"><span class="ar" lang="ar">${w.ar}</span><span class="dtr">${w.tr}</span><span class="den">${w.en}</span></button>`).join('')}</div>
   <div style="text-align:center;font-size:1.02em"><i>"My Lord, increase me in knowledge."</i></div>
-  <div class="dgroup"><div class="mut dgl">Arabic <span>(recitation)</span></div><div class="qact"><button type="button" class="btn p" data-ll="listen-ar">${DUA_LBL.ar}</button><button type="button" class="btn s" data-ll="verse">🎧 Whole verse, al-Afasy</button></div></div>
-  <div class="dgroup"><div class="mut dgl">English <span>(meaning)</span></div><div class="qact"><button type="button" class="btn p" data-ll="listen-en">${DUA_LBL.en}</button></div></div>
-  <div class="dgroup"><div class="mut dgl">When you tap a word</div><div class="qact"><button type="button" class="btn p pillslow" data-ll="mode" data-m="ar" aria-pressed="true">Arabic</button><button type="button" class="btn s pillslow" data-ll="mode" data-m="en" aria-pressed="false">English</button><button type="button" class="btn s pillslow" data-ll="slow" aria-pressed="false">🐢 Slower</button></div></div>
+  <div class="qact"><button type="button" class="btn p" data-ll="listen-ar">🔊 Hear it word by word</button><button type="button" class="btn s" data-ll="verse">🎧 Hear the whole verse</button></div>
   <div class="mut dmsg" role="status" style="text-align:center;font-size:.85rem"></div>
-  <div class="mut" style="font-size:.8rem;margin-top:4px;text-align:center"><span class="vref">Surah Ta-Ha 20:114</span> (Sahih International). Arabic words and meanings from Quran.com; the whole verse is recited by Mishary Rashid al-Afasy; the English lines are a recorded voice.</div></div>`;
+  <div class="mut" style="font-size:.8rem;margin-top:4px;text-align:center"><span class="vref">Surah Ta-Ha 20:114</span> (Sahih International). Words and meanings from Quran.com; whole verse recited by Mishary Rashid al-Afasy.</div></div>`;
 }
 // ---- Lamp of light: fills as you learn. The light only grows; it never dims. ----
 function lightPct(items){ const n=items.length||1; return Math.round(100*items.filter(i=>store[i.id]&&store[i.id].r>0).length/n); }
