@@ -85,3 +85,5 @@ body.sheet-open{overflow:hidden}
 @media(prefers-color-scheme:dark){.dw.on{color:#22344F}}
 .pillslow{width:auto;flex:0 1 auto;border-radius:20px}.pillslow.p{background:var(--acc);color:#fff}
 .dwords{flex-wrap:nowrap}.dw{min-width:0;flex:1;padding:8px 4px}.dw .ar{font-size:1.35rem}.dw .dtr{font-size:.78rem}.dw .den{font-size:.72rem;text-align:center}
+
+.dgroup{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.dgroup .dgl{font-weight:700;font-size:.88rem;text-align:center}.dgroup .dgl span{font-weight:400}.dgroup .qact{justify-content:center}
