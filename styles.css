@@ -144,3 +144,11 @@ button.hlink:focus-visible{outline:3px solid var(--focus,#c9a23b);outline-offset
 
 /* Make the hidden attribute win over .btn/.card display rules (fixes Companion filter pills and search) */
 [hidden]{display:none !important}
+
+/* Practice quiz cards: short title, bullets, one source line */
+.qct{display:block;text-align:left}
+.qct .qn{display:block;margin:2px 0 6px;padding:0;text-indent:0}
+.qcov{display:block;margin:0 0 6px}
+.qb{display:block;position:relative;padding-left:16px;margin:2px 0;font-size:.92em;line-height:1.4;font-weight:400}
+.qb::before{content:"\2022";position:absolute;left:3px}
+.qsrc{display:block;font-size:.8em}
