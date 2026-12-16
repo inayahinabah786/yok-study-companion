@@ -19,7 +19,7 @@ function savePos(){ try{ localStorage.setItem(POS, JSON.stringify(pos)); }catch(
 function allItems(course){
   const out = [];
   (course.quizzes||[]).forEach(z => z.qs.forEach((q,i) => out.push(Object.assign({id:`${course.id}.${z.id}.${i+1}`, quiz:z.title, quizNote:z.note, course:course.id}, q))));
-  (course.cards||[]).forEach((c,i) => out.push({id:`${course.id}.card.${c.id||i+1}`, t:'card', q:c.front, answer:c.back, why:c.why, src:c.src, tag:c.tag, ar:c.ar, quiz:'Flashcards', course:course.id}));
+  (course.cards||[]).forEach((c,i) => out.push({id:`${course.id}.card.${c.id||i+1}`, t:'card', q:c.front, answer:c.back, why:c.why, src:c.src, tag:c.tag, ar:c.ar, exam:c.exam, quiz:'Flashcards', course:course.id}));
   return out;
 }
 COURSES.forEach(c => c.items = allItems(c));
@@ -728,7 +728,7 @@ function session(c, items, shuf, exit, mode, key){
     let flip=false, pg=0;
     const stress=(it.tag||'').startsWith('⭐');
     const facts=splitFacts(it.answer); const pages=facts.slice(); if(it.why&&facts.length>1) pages.push(it.why);
-    const pager=pages.length>1;
+    const pager=pages.length>1&&!it.exam;
     const draw=()=>{
       let back;
       if(pager){ const isNote=it.why&&pg===pages.length-1; back=`<div><div class="mut" style="font-size:.85rem">${isNote?'Grade and note':`Fact ${pg+1} of ${facts.length}`}</div>${it.ar&&pg===0?`<div class="ar" dir="rtl" style="font-size:1.5em">${esc(it.ar)}</div>`:''}<div class="${stress&&!isNote?'stressed':''}" style="text-align:left;margin:8px 0">${isNote?bl(pages[pg]):escG(pages[pg])}</div><div class="qact"><button type="button" class="btn s" id="pg-b" ${pg?'':'disabled'}>‹ Back</button><button type="button" class="btn s" id="pg-n" ${pg<pages.length-1?'':'disabled'}>Next fact ›</button></div></div>`; }
