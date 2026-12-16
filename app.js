@@ -76,11 +76,36 @@ function examGuide(){
   <li><b>During the exam</b>: message your TA in the Zoom chat (do not unmute or raise your hand). She cannot answer exam questions but can clarify wording. If a marked answer looks right, ask your TA to re-check it.</li>
   <li><b>When</b> (live, proctored, 9:00 to 11:00 AM CT): Qur'anic Sciences Sun Jan 31, Hadith Tue Feb 2, Fiqh Thu Feb 4, Aqeedah Sat Feb 6. Alternative time 6 PM CT the same day; request it through the form in the student portal. Tazkiyah has no final exam: it is assessed through assignments that ask for reflection and understanding of the readings and class.</li></ul></details>`;
 }
+// ---- Du'a card with Listen and learn (word audio from Quran.com, Alafasy; texts checked on Quran.com) ----
+const DUA_WORDS=[{ar:'وَقُل',tr:'waqul',en:'and say',f:'016'},{ar:'رَّبِّ',tr:'rabbi',en:'My Lord',f:'017'},{ar:'زِدْنِى',tr:"zid'nī",en:'increase me',f:'018'},{ar:'عِلْمًا',tr:"ʿil'man",en:'in knowledge',f:'019'}];
+let duaAudio=null, duaSlow=false, duaRun=0;
+function duaStop(){ duaRun++; if(duaAudio){ try{duaAudio.pause();}catch(e){} duaAudio=null; } document.querySelectorAll('.dw.on').forEach(x=>x.classList.remove('on')); document.querySelectorAll('[data-ll="listen"]').forEach(x=>x.textContent='▶ Listen'); }
+function duaPlay(idx){ // idx: single word index, or -1 for all
+  duaStop(); const run=++duaRun, list=idx<0?DUA_WORDS.map((w,i)=>i):[idx];
+  document.querySelectorAll('[data-ll="listen"]').forEach(x=>x.textContent=idx<0?'⏹ Stop':'▶ Listen');
+  (function next(k){
+    if(run!==duaRun) return; if(k>=list.length){ duaStop(); return; }
+    const w=DUA_WORDS[list[k]]; document.querySelectorAll('.dw').forEach(x=>x.classList.toggle('on',+x.dataset.i===list[k]));
+    const au=new Audio('https://audio.qurancdn.com/wbw/020_114_'+w.f+'.mp3'); duaAudio=au; au.playbackRate=duaSlow?0.7:1;
+    au.onended=()=>setTimeout(()=>next(k+1),duaSlow?500:250);
+    au.onerror=()=>{ duaStop(); document.querySelectorAll('.dmsg').forEach(x=>x.textContent='The audio could not load. Check your connection and try again.'); };
+    au.play().catch(()=>{ duaStop(); document.querySelectorAll('.dmsg').forEach(x=>x.textContent='Tap Listen again to start the audio.'); });
+  })(0);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-ll]'); if(!b) return; const k=b.dataset.ll;
+  document.querySelectorAll('.dmsg').forEach(x=>x.textContent='');
+  if(k==='listen'){ if(duaAudio) duaStop(); else duaPlay(-1); }
+  else if(k==='slow'){ duaSlow=!duaSlow; document.querySelectorAll('[data-ll="slow"]').forEach(x=>{x.setAttribute('aria-pressed',duaSlow); x.classList.toggle('p',duaSlow);}); if(duaAudio) duaAudio.playbackRate=duaSlow?0.7:1; }
+  else if(k==='word'){ duaPlay(+b.dataset.i); }
+});
 function duaCard(){
-  return `<div class="card" style="text-align:center;border-color:var(--acc)"><div class="mut" style="font-size:.88rem;letter-spacing:.04em;text-transform:uppercase">A du'a for blessings in learning</div>
-  <div class="ar" dir="rtl" style="font-size:1.9em;line-height:1.9;text-align:right;margin:8px 0">وَقُل رَّبِّ زِدْنِى عِلْمًا</div>
-  <div style="font-size:1.02em"><i>"My Lord, increase me in knowledge."</i></div>
-  <div class="mut" style="font-size:.82rem;margin-top:6px"><span class="vref">Surah Ta-Ha 20:114</span>. Translation: Sahih International. Arabic and translation checked on Quran.com text.</div></div>`;
+  return `<div class="card duacard"><div class="mut" style="font-size:.88rem;letter-spacing:.04em;text-transform:uppercase;text-align:center">Before you study: a du'a</div>
+  <div class="dwords" dir="rtl">${DUA_WORDS.map((w,i)=>`<button type="button" class="dw" data-ll="word" data-i="${i}" aria-label="Hear ${w.tr}, ${w.en}"><span class="ar" lang="ar">${w.ar}</span><span class="dtr">${w.tr}</span><span class="den">${w.en}</span></button>`).join('')}</div>
+  <div style="text-align:center;font-size:1.02em"><i>"My Lord, increase me in knowledge."</i></div>
+  <div class="qact" style="justify-content:center"><button type="button" class="btn p" data-ll="listen">▶ Listen</button><button type="button" class="btn s pillslow" data-ll="slow" aria-pressed="false">🐢 Slower</button></div>
+  <div class="mut dmsg" role="status" style="text-align:center;font-size:.85rem"></div>
+  <div class="mut" style="font-size:.8rem;margin-top:4px;text-align:center">Tap a word to hear it. <span class="vref">Surah Ta-Ha 20:114</span> (Sahih International). Recitation and word meanings from Quran.com.</div></div>`;
 }
 // ---- Lamp of light: fills as you learn. The light only grows; it never dims. ----
 function lightPct(items){ const n=items.length||1; return Math.round(100*items.filter(i=>store[i.id]&&store[i.id].r>0).length/n); }
@@ -120,11 +145,12 @@ function home(){
   shell('', `<a class="skip" href="#main">Skip to courses</a>
   <div class="hero2"><div class="lampwrap">${lampSVG(lit,92,'h')}</div><h1>${esc(C.appName)}</h1><p class="mut" style="margin:0">Your calm space to learn, review and grow in light.</p><div class="mut" style="font-size:.85rem;margin-top:4px">Your lamp is ${lit}% lit. It only ever grows.</div></div>
   <button class="next" id="nx"><small>Your next step</small><b>${esc(ns.label)}</b><span>${esc(ns.title)}</span></button>
+  ${duaCard()}
   ${intro}${heroHidden()?`<p class="mut"><a href="#" id="hs">Show the welcome note</a></p>`:''}
   ${dr_html}
   <h2 id="main">Your courses</h2><div class="grid">`+
     COURSES.map(c=>{ const s=courseStats(c); const lp=lightPct(c.items); return `<button class="btn courseb" data-c="${c.id}"><span class="cl">${lampSVG(lp,34,'c'+c.id)}</span><span><b>${c.icon||''} ${esc(c.name)}</b> <small>${esc(c.sub||'')}</small><span class="bar" style="display:block;margin:8px 0 4px"><i style="width:${lp}%"></i></span><small>${lp}% lit · ${s.done} of ${s.total} tried</small></span></button>`; }).join('')+`</div>`
-  +`<div style="margin-top:14px">${duaCard()}</div>${examGuide()}`, null, 'home');
+  +`${examGuide()}`, null, 'home');
   $app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>course(b.dataset.c));
   $app.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>drillList(b.dataset.dr));
   document.getElementById('nx').onclick=ns.go;
@@ -139,6 +165,7 @@ function course(id){
   let b = c.blurb?`<p class="mut">${esc(c.blurb)}</p>`:'';
   const lastKey=pos.last&&pos.last[c.id], lp=lastKey&&pos[lastKey];
   if(lp&&lp.n>0&&lp.n<lp.ids.length){ const lz=lastKey.split(':')[1]; const zt=(c.quizzes||[]).find(q=>q.id===lz); b += `<button class="btn p" data-z="${lz}">▶ Continue where you left off<br><small>${esc(zt?zt.title:lz==='all'?'Mix everything':lz==='cards'?'Flashcards':lz==='know'?"Shaykah's Must Knows":lz==='defs'?'Definitions':lz)} · question ${lp.n+1} of ${lp.ids.length}</small></button>`; }
+  b += duaCard();
   if(c.id!=='companions'){
     const today=new Date().toISOString().slice(0,10), up=((YOK.upcoming||{})[c.id]||[]).filter(u=>!u.date||u.date>=today);
     const fin=EXAMS[c.id]?`<li>📝 <b>Final exam</b>: ${EXAMS[c.id]}, 9:00 to 11:00 AM CT (alternative time 6 PM CT)</li>`:(c.id==='tazkiyah'?`<li>📝 <b>No final exam</b>: assessed through assignments</li>`:'');
