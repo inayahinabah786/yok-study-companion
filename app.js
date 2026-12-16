@@ -234,6 +234,7 @@ function course(id){
   if(c.id==='companions') lg += nb('profiles','📚 Read the profiles',`${(c.cards||[]).length} Companions`,'<br><small>Who they are, their roles, and where we meet them in our courses.</small>');
   if(nt) lg += nb('terms','🔤 Arabic terms',`${nt} terms`,'<br><small>Each term with its transliteration and meaning. Flip, then tell yourself honestly: knew it / missed it.</small>'+resumeTxt('terms'));
   if(lg) learn += `<h2>${c.id==='companions'?'📚 Meet them':'🔤 Key terms'}</h2><div class="grid">${lg}</div>`;
+  if(c.id==='companions') learn=companionsLearn(c);
   if(!learn) learn='<p class="mut">Nothing here yet. It grows as the classes move on.</p>';
   // ----- Resources tab -----
   let res='';
@@ -282,6 +283,17 @@ function course(id){
   const drb=document.getElementById('dr'); if(drb) drb.onclick=()=>drillList(c.id);
   $app.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>{ const k=x.dataset.tab; window.__ct[c.id]=k; $app.querySelectorAll('[data-tab]').forEach(y=>{ const on=y.dataset.tab===k; y.classList.toggle('on',on); y.setAttribute('aria-selected',on); }); ['learn','res','test'].forEach(p=>{ document.getElementById('panel-'+p).hidden=p!==k; }); });
   const sb=document.getElementById('srcb'); if(sb) sb.onclick=about;
+  if(c.id==='companions'){
+    const order=companionPath(c);
+    document.getElementById('cpath').onclick=()=>profiles(c,order,'path','The Companions: guided path');
+    $app.querySelectorAll('[data-comp]').forEach(x=>x.onclick=()=>{ const i=+x.dataset.comp; compOpened(i); profiles(c,[i],'one-'+i,c.cards[i].front); });
+    let filt='all'; const cf=document.getElementById('cfind');
+    const apply=()=>{ const q=cnorm(cf.value); let any=false; const active=q||filt!=='all';
+      $app.querySelectorAll('#clist [data-comp]').forEach(x=>{ let ok=!q||x.dataset.q.indexOf(q)>=0; if(ok&&filt!=='all') ok=filt==='w'?x.dataset.w==='1':('g'+x.dataset.g)===filt; x.hidden=!ok; if(ok) any=true; });
+      const rc=document.getElementById('crecent'); if(rc) rc.hidden=!!active; document.getElementById('cnone').hidden=any; };
+    cf.oninput=apply;
+    $app.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>{ filt=x.dataset.f; $app.querySelectorAll('[data-f]').forEach(y=>{ const on=y===x; y.classList.toggle('on',on); y.setAttribute('aria-pressed',on); }); apply(); });
+  }
   const rf=document.getElementById('rf'); rf.oninput=()=>{ try{localStorage.setItem(RK,rf.value);}catch(e){} };
   document.getElementById('rc').onclick=()=>{ const m=document.getElementById('rm'); rf.select(); try{ (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(rf.value):Promise.reject()).then(()=>m.textContent='Copied.',()=>{ try{document.execCommand('copy');m.textContent='Copied.';}catch(e){m.textContent='Select the text and copy it.';} }); }catch(e){ m.textContent='Select the text and copy it.'; } };
 }
@@ -329,10 +341,56 @@ function notesPage(c){
   const units=(c.notes||[]).map(n=>({head:n.title,sub:n.sub,full:n.body,pts:splitPoints(n.body),src:n.src}));
   deckPage(c,'notes',c.name+' · class notes','Swipe or tap Next to go one point at a time, or switch to Full text. Notes come from your class study guides and finals handouts, and grow as the classes move on.',units,()=>notesPage(c));
 }
-function profiles(c){
-  const units=(c.cards||[]).map(p=>{ const lines=String(p.back).split('\n'); const rest=lines.slice(2).join('\n'); const first=lines[0];
-    return {head:p.front,sub:first,full:rest+(p.why?'\n\n'+p.why:''),pts:[first].concat(splitPoints(rest),splitPoints(p.why||'')),src:p.src}; });
-  deckPage(c,'profiles',c.name+' · profiles','Swipe or tap Next to go through each profile one point at a time, or switch to Full text.',units,()=>profiles(c));
+function shortPts(pts){
+  const out=[];
+  pts.forEach(p=>{
+    if(p.length<=210){ out.push(p); return; }
+    const m=p.match(/^([A-Z][^:\n]{2,45}):\s*/), label=m?m[1]:'', body=m?p.slice(m[0].length):p;
+    const parts=body.replace(/([.;])\s+(?=[A-Z'"“(]|al-|an-)/g,'$1\u0001').split('\u0001');
+    const chunks=[]; let cur='';
+    parts.forEach(x=>{ if(cur&&(cur+' '+x).length>200){ chunks.push(cur); cur=x; } else cur=cur?cur+' '+x:x; });
+    if(cur) chunks.push(cur);
+    chunks.forEach((ch,i)=>{ ch=ch.replace(/;\s*$/,'.'); out.push(label?(i?label+' (continued): ':label+': ')+ch:ch); });
+  });
+  return out;
+}
+function compLabel(p){ const f=String(p.front); if(/^Ahl /.test(f)) return f; const fem=/\bbint\b|^Umm /.test(f), pre=fem?'Sayyidatuna ':'Sayyiduna ', hn=fem?HON_F:HON_M;
+  return f.split(' and ').map(n=>{ n=n.trim(); return /^Sayyid/.test(n)?n:pre+n+' ('+hn+')'; }).join(' and '); }
+function profileUnit(p){ const lines=String(p.back).split('\n'); const rest=lines.slice(2).join('\n'); const first=lines[0];
+  return {head:compLabel(p),sub:first,full:rest+(p.why?'\n\n'+p.why:''),pts:shortPts([first].concat(splitPoints(rest),splitPoints(p.why||''))),src:p.src}; }
+function profiles(c,idxs,kind,title){
+  const list=idxs?idxs.map(i=>c.cards[i]).filter(Boolean):(c.cards||[]);
+  const units=list.map(profileUnit);
+  const k=kind||'profiles', t=title||(c.name+' · profiles');
+  const again=()=>profiles(c,idxs,kind,title);
+  deckPage(c,k,t,'Swipe or tap Next to go through each profile one point at a time, or switch to Full text.',units,again);
+}
+function companionPath(c){ const base=(YOK.compGroups||[]).flatMap(g=>g.ids.map(n=>n-1)); const rest=[]; (c.cards||[]).forEach((p,i)=>{ if(base.indexOf(i)<0) rest.push(i); }); return base.concat(rest); }
+function compSeen(){ try{return JSON.parse(localStorage.getItem('yok.comp.seen')||'[]');}catch(e){return [];} }
+function compMark(i){ const s=compSeen(); if(s.indexOf(i)<0){ s.push(i); try{localStorage.setItem('yok.comp.seen',JSON.stringify(s));}catch(e){} } }
+function compNext(c){ // where the guided path is up to
+  const order=companionPath(c), units=order.map(i=>profileUnit(c.cards[i])); let idx=0; try{ idx=+localStorage.getItem('yok.deck.companions.path')||0; }catch(e){}
+  let acc=0; for(let k=0;k<units.length;k++){ if(idx<acc+units[k].pts.length) return {k,idx:order[k],name:c.cards[order[k]].front,total:order.length,started:idx>0}; acc+=units[k].pts.length; }
+  return {k:0,idx:order[0],name:c.cards[order[0]].front,total:order.length,started:false};
+}
+const cnorm=t=>dnorm(t).replace(/ay/g,'ai').replace(/aw/g,'au').replace(/\bbin\b/g,'ibn').replace(/h\b/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const CSHORT=['Caliphs','Mothers of the Believers','Qur\'an','Great narrators','Hadiths we studied','More'];
+function compRecent(){ try{return JSON.parse(localStorage.getItem('yok.comp.recent')||'[]');}catch(e){return [];} }
+function compOpened(i){ compMark(i); let r=compRecent().filter(x=>x!==i); r.unshift(i); r=r.slice(0,3); try{localStorage.setItem('yok.comp.recent',JSON.stringify(r));}catch(e){} }
+function companionsLearn(c){
+  const G=YOK.compGroups||[], seen=compSeen(), nx=compNext(c), rec=compRecent();
+  const gof={}; G.forEach((g,k)=>g.ids.forEach(n=>gof[n-1]=k)); c.cards.forEach((p,i)=>{ if(gof[i]==null) gof[i]=G.length-1; });
+  const isW=p=>/\bbint\b|^Umm /.test(p.front);
+  const sortKey=p=>dnorm(p.front).replace(/^(al|an|as|ad|ar|ash|at|az) ?-?/,'');
+  const order=c.cards.map((p,i)=>i).sort((a,b)=>sortKey(c.cards[a]).localeCompare(sortKey(c.cards[b])));
+  const row=i=>{ const p=c.cards[i], first=String(p.back).split('\n')[0];
+    return `<button type="button" class="btn cdoor" data-comp="${i}" data-g="${gof[i]==null?'':gof[i]}" data-w="${isW(p)?1:0}" data-q="${esc(cnorm(p.front))}"><b>${escH(compLabel(p))}</b>${seen.indexOf(i)>=0?' <small class="mut">✓ met</small>':''}<br><small>${escG(first)}</small></button>`; };
+  let h=`<div class="card next" style="margin-bottom:12px"><div style="font-size:.85rem;opacity:.9">Guided path</div><div style="font-weight:700;margin:4px 0 8px">${nx.started?'Continue with':'Begin with'} ${escH(compLabel(c.cards[nx.idx]))} <small>(${nx.k+1} of ${nx.total})</small></div><div style="font-size:.88rem;margin-bottom:10px">Meet the Companions step by step: the Rightly Guided Caliphs first, then the Mothers of the Believers, the Companions of the Qur'an, great narrators and more. One short card at a time.</div><button type="button" class="btn p" id="cpath" style="background:#fff;color:#3A5A88">${nx.started?'Continue the path':'Start the path'}</button></div>`;
+  h+=`<h2>Pick a Companion</h2><p class="mut" style="margin-top:0">Need one quickly? Search, or open any door. They are in alphabetical order.</p><input type="search" id="cfind" placeholder="Search, for example Aisha or Huraira" aria-label="Search for a Companion" autocomplete="off" style="width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:8px">`;
+  h+=`<div class="chips" role="group" aria-label="Filter Companions"><button type="button" class="chip on" data-f="all">All</button>${G.map((g,k)=>`<button type="button" class="chip" data-f="g${k}">${esc(CSHORT[k]||g.t)}</button>`).join('')}<button type="button" class="chip" data-f="w">Women</button></div>`;
+  if(rec.length) h+=`<div id="crecent"><h3 style="margin:12px 0 6px">Recently opened</h3><div class="grid">${rec.map(i=>c.cards[i]?row(i):'').join('')}</div></div>`;
+  h+=`<div class="grid" id="clist" style="margin-top:10px">${order.map(row).join('')}</div><p class="mut" id="cnone" hidden>No Companion matches that. Try another spelling or another filter.</p>`;
+  return h;
 }
 function drillList(cid){
   const cs = cid? COURSES.filter(c=>c.id===cid):COURSES;
@@ -420,8 +478,8 @@ function hon(t,g,st){
   if(!/[A-Za-z]/.test(t)) return t;
   t=t.replace(/(^|[\s(\["])['ʿ‘’](?=(?:A'ishah|Umar|Uthman|Ali\b|Abdullah|Abd\b|Abbas|Amr\b|Awf))/g,'$1');
   t=t.replace(/\s*\((?:RA|R\.A\.|ra|RAA)\)/g,'');
-  t=t.replace(/\b(the Messenger of Allah|the Prophet Muhammad|the Prophet|Prophet Muhammad|the Messenger(?! of Allah)|Rasulullah|Rasul Allah)(?!\s*\(?ﷺ)((?:'|’)s)?(?!\s*\(?ﷺ)/g,(m,a,b)=>a+(b||'')+' ﷺ');
-  const seen={}; let out='', last=0, m; const re=new RegExp(HON_RE.source+'(?: al-[A-Z][\\w\'’]+)?','g'); const whole=t;
+  t=t.replace(/\b(the Messenger of Allah|the Prophet Muhammad|the Prophet|Prophet Muhammad|the Messenger(?! of Allah)|Rasulullah|Rasul Allah)(?!(?:'|’)s?\s*\(?ﷺ)(?!\s*\(?ﷺ)((?:'|’)s)?(?!\s*\(?ﷺ)/g,(m,a,b)=>a+(b||'')+' ﷺ');
+  const seen={}; let out='', last=0, m; const re=new RegExp(HON_RE.source+'(?: (?:al|as|ad|an|ar|ash)-[A-Z][\\w\'’]+)?','g'); const whole=t;
   while((m=re.exec(t))){
     const end=m.index+m[0].length, after=t.slice(end,end+10), key=m[1];
     if(key==='Ali'&&/^ Imran/.test(t.slice(end))) continue;

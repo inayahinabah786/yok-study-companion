@@ -109,3 +109,9 @@ details.morewrap>summary{cursor:pointer}
 .tabb{font-size:.9rem;padding:10px 2px}
 @media (prefers-reduced-motion:no-preference){.lamp .sp{transform-box:fill-box;transform-origin:center;animation:yoktw 2.6s ease-in-out infinite}.lamp .sp:nth-of-type(2){animation-delay:.6s}.lamp .sp:nth-of-type(3){animation-delay:1.2s}}
 @keyframes yoktw{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.85rem;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:36px}
+.chip.on{background:#3A5A88;color:#fff;border-color:#3A5A88}
+.chip:focus-visible{outline:3px solid #F2B84B;outline-offset:2px}
+.cdoor small{font-weight:400}
+.next .btn.p{margin:0}

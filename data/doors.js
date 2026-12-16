@@ -60,3 +60,12 @@ tazkiyah:[
  {id:'d8',ico:'🎯',t:'Practice and key terms',notes:[],exam:1}
 ]
 };
+// Companions: doors grouped for the guided path (numbers are positions in the Companions card list, starting at 1).
+YOK.compGroups=[
+ {t:'The Rightly Guided Caliphs',ico:'👑',ids:[13,2,14,18]},
+ {t:'Mothers of the Believers',ico:'🌙',ids:[5,17,23]},
+ {t:"Companions of the Qur'an",ico:'📖',ids:[15,16,21,7,12,26,27,38]},
+ {t:'Great narrators and scholars',ico:'🎓',ids:[1,3,4,6,8,9,40]},
+ {t:'Narrators of the hadith we studied',ico:'📜',ids:[10,11,19,35,36,42,43,45,31,32,41]},
+ {t:'More Companions, more lessons',ico:'🌟',ids:[20,22,24,25,28,29,30,33,34,37,39,44]}
+];
