@@ -107,3 +107,5 @@ details.morewrap>summary{cursor:pointer}
 .tabb.on{background:#3A5A88;color:#fff}
 .tabb:focus-visible{outline:3px solid #F2B84B;outline-offset:2px}
 .tabb{font-size:.9rem;padding:10px 2px}
+@media (prefers-reduced-motion:no-preference){.lamp .sp{transform-box:fill-box;transform-origin:center;animation:yoktw 2.6s ease-in-out infinite}.lamp .sp:nth-of-type(2){animation-delay:.6s}.lamp .sp:nth-of-type(3){animation-delay:1.2s}}
+@keyframes yoktw{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}

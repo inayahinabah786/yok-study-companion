@@ -116,10 +116,16 @@ function duaCard(){
 }
 // ---- Lamp of light: fills as you learn. The light only grows; it never dims. ----
 function lightPct(items){ const n=items.length||1; return Math.round(100*items.filter(i=>store[i.id]&&store[i.id].r>0).length/n); }
+const RAY_ANG=[0,180,-35,-145,35,145,-15,-165,15,165,-55,-125];
 function lampSVG(pct,size,id){
   const p=Math.max(0,Math.min(100,pct)), y=78-(p/100)*50, op=(0.15+0.85*p/100).toFixed(2);
-  return `<svg class="lamp" width="${size}" height="${Math.round(size*1.25)}" viewBox="0 0 80 100" role="img" aria-label="Lamp of light, ${p} percent lit"><defs><clipPath id="lc${id}"><path d="M24 28h32l6 30a22 22 0 0 1-44 0z"/></clipPath><radialGradient id="lg${id}"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#F2B84B"/></radialGradient></defs>
-  <circle cx="40" cy="52" r="${20+p*0.2}" fill="#FFE9A8" opacity="${(p/100*0.35).toFixed(2)}"/>
+  const nr=p===0?0:Math.min(12,2+Math.floor(p/9)), len=5+p*0.14, ro=(0.45+0.55*p/100).toFixed(2);
+  let rays=''; for(let k=0;k<nr;k++){ const a=RAY_ANG[k]*Math.PI/180, r0=29, r1=r0+len, cx=40, cy=52; rays+=`<line x1="${(cx+r0*Math.cos(a)).toFixed(1)}" y1="${(cy+r0*Math.sin(a)).toFixed(1)}" x2="${(cx+r1*Math.cos(a)).toFixed(1)}" y2="${(cy+r1*Math.sin(a)).toFixed(1)}"/>`; }
+  const star=(x,yy,r)=>`<path class="sp" d="M${x} ${yy-r}Q${x} ${yy} ${x+r} ${yy}Q${x} ${yy} ${x} ${yy+r}Q${x} ${yy} ${x-r} ${yy}Q${x} ${yy} ${x} ${yy-r}z" fill="#F2B84B"/>`;
+  const spark=p>=100?star(4,18,5)+star(76,14,4)+star(2,70,3.5)+star(78,66,5):'';
+  return `<svg class="lamp" width="${size}" height="${Math.round(size*1.25)}" viewBox="-14 -9 108 135" role="img" aria-label="Lamp of light, ${p} percent lit"><defs><clipPath id="lc${id}"><path d="M24 28h32l6 30a22 22 0 0 1-44 0z"/></clipPath><radialGradient id="lg${id}"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#F2B84B"/></radialGradient><radialGradient id="lh${id}"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".95"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="40" cy="52" r="${(26+p*0.34).toFixed(1)}" fill="url(#lh${id})" opacity="${(p/100*0.9).toFixed(2)}"/>
+  <g stroke="#F2B84B" stroke-width="${p>=60?2.4:1.8}" stroke-linecap="round" opacity="${ro}">${rays}</g>${spark}
   <path d="M40 6v8M34 14h12M28 20q12-10 24 0v8H28z" fill="none" stroke="#3A5A88" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M24 28h32l6 30a22 22 0 0 1-44 0z" fill="#FFFDF9" stroke="#3A5A88" stroke-width="2.2" stroke-linejoin="round"/>
   <g clip-path="url(#lc${id})"><rect class="lfill" x="10" y="${y}" width="60" height="60" fill="url(#lg${id})" opacity="${op}"/></g>
