@@ -3,7 +3,21 @@ const C = window.YOK_CONFIG, COURSES = window.YOK.courses;
 const $app = document.getElementById('app');
 const LS = 'yok.progress.v1', AUTH = 'yok.auth.v1';
 const matnBox = (h,l)=> h? `<div class="explain" style="background:var(--card);border:1px solid var(--line)"><b>📜 ${l}</b><br>${h}</div>`:'';
-const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Past class dates and class numbers are never shown (the app does not name classes or dates). Future dates stay.
+const SD='(?:(?:Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?) \\d{1,2}|Dec(?:ember)? (?:[1-9]|1[0-7]))(?!\\d)';
+const SCRUB=[
+ [new RegExp('\\s*\\(\\s*'+SD+'(?:\\s*(?:,|and|to|–|-|&)\\s*'+SD+')*\\s*\\)','g'),''],
+ [new RegExp('\\s*\\b(?:from|in|of|on|at) (?:the )?[Cc]lass(?:es)? \\d+(?:\\s*(?:[-–]|to|and|&)\\s*\\d+)?','g'),''],
+ [new RegExp(',?\\s*(?:on |from |of |in )?'+SD+'(?:\\s*(?:,|and|to|–|-)\\s*'+SD+')*(?= class\\b)','g'),''],
+ [new RegExp(',\\s*'+SD+'(?:\\s*(?:,|and|to|–|-)\\s*'+SD+')*','g'),''],
+ [new RegExp('\\s+(?:on|from|of|in|since) '+SD+'(?:\\s*(?:,|and|to|–|-)\\s*'+SD+')*','g'),''],
+ [new RegExp('\\b[Cc]lass(?:es)? \\d+(?:\\s*(?:[-–]|to|and|&)\\s*\\d+)?\\s*[·:]\\s*','g'),''],
+ [new RegExp('\\b[Cc]lass(?:es)? \\d+(?:\\s*(?:[-–]|to|and|&)\\s*\\d+)?\\b','g'),'class'],
+ [new RegExp('\\b'+SD+'\\b','g'),''],
+ [/ {2,}/g,' '],[/\s+([.,;:)])/g,'$1'],[/\(\s*\)/g,''],
+];
+function scrub(t){ t=String(t); if(!/(?:Sep|Oct|Nov|Dec|[Cc]lass)/.test(t)) return t; for(const [r,x] of SCRUB) t=t.replace(r,x); return t; }
+const esc = s => scrub(String(s==null?'':s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const L = 'abcdefghijklmnop';
 // ---------- storage (per device) ----------
 let store; try { store = JSON.parse(localStorage.getItem(LS)) || {}; } catch(e){ store = {}; }
@@ -540,7 +554,7 @@ window.__salWrap=salWrap;
 // ---- Tappable hadith references: "Bukhari 79" opens the full hadith (text from sunnah.com, stored in data/hadith_text.js)
 const HCOL={'Bukhari':['bukhari','Sahih al-Bukhari'],'Muslim':['muslim','Sahih Muslim'],'Tirmidhi':['tirmidhi','Jami at-Tirmidhi'],'Abu Dawud':['abudawud','Sunan Abi Dawud'],'Ibn Majah':['ibnmajah','Sunan Ibn Majah'],"Nasa'i":['nasai',"Sunan an-Nasa'i"],'Ahmad':['ahmad','Musnad Ahmad']};
 function hadithOpen(key){ const h=(YOK.hadithText||{})[key]; if(!h) return; const m=Object.keys(HCOL).find(k=>HCOL[k][0]===key.split(':')[0]);
-  openSheet('The hadith: '+(m||'')+' '+key.split(':')[1], `<div class="hadithbox"><p class="mut" style="margin-top:0"><b>${esc(h.ref||'')}</b>${h.narrator?` · ${escG(h.narrator)}`:''}</p><div style="white-space:pre-line">${escG(h.text)}</div>${h.grade?`<p class="badge">${esc(h.grade)}</p>`:''}</div><p class="mut"><small>Wording from sunnah.com (English translation). Read it together with the class explanation.</small></p>`, 'the lesson'); }
+  openSheet('The hadith: '+(m||'')+' '+key.split(':')[1], `<div class="hadithbox"><p class="mut" style="margin-top:0"><b>${esc(h.ref||'')}</b>${h.narrator?` · ${/\b(reported|narrated|said|It is|It has|It was)\b/i.test(h.narrator)?'':'Narrated by '}${esc(h.narrator)}`:''}</p><div style="white-space:pre-line">${esc(h.text)}</div>${h.grade?`<p class="badge">${esc(h.grade)}</p>`:''}</div><p class="mut"><small>Wording from sunnah.com (English translation). Read it together with the class explanation.</small></p>`, 'the lesson'); }
 function hadithLink(root){
   const T=YOK.hadithText; if(!T||!Object.keys(T).length) return;
   const re=/\b(Bukhari|Muslim|Tirmidhi|Abu Dawud|Ibn Majah|Nasa['’]i|Ahmad)\s+(\d{1,5}[a-z]?)\b/g;

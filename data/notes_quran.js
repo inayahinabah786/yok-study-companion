@@ -46,12 +46,9 @@ N('q04','Asbab al-nuzul','Quiz 3',
 N('q05','Compilation, script and printing','',
 `• Written first in the Prophet's ﷺ lifetime (exam trick). Not one book then: revelation ongoing, abrogation possible, order not by revelation.
 • Materials the Qur'an was written on: palm stalks, thin stones, leather, shoulder blades, saddle boards.
-• Narrated by Anas (Bukhari 3810): four of the Ansar collected the Qur'an. The Ansar are the Helpers, the people of Madinah who welcomed and supported the Prophet ﷺ. The four were:
-• Ubayy
-• Muʿādh
-• Zayd, the Prophet's ﷺ chief scribe of revelation
-• Abu Zayd
-• Also narrated by Anas (Bukhari 5004): it names Abu ad-Darda' in place of Ubayy.
+• Narrated by Anas (Bukhari 3810; tap to read): four of the Ansar collected the Qur'an in the Prophet's ﷺ lifetime. The Ansar are the Helpers, the people of Madinah who welcomed and supported the Prophet ﷺ.
+• The four were Ubayy, Muʿādh, Zayd (the Prophet's ﷺ chief scribe of revelation) and Abu Zayd. This list is a Must Know for the exam.
+• Another narration by Anas (Bukhari 5004) names Abu ad-Darda' in place of Ubayy, so know that the list differs between narrations.
 • Final review: Jibril twice in the last Ramadan (Bukhari 4998).
 • Stage 2, Abu Bakr (11-13 AH): about 70 qurra' killed at Yamamah; ʿUmar proposed and persuaded Abu Bakr (he was the human means; Allah opened Abu Bakr's chest to it); Abu Khuzaymah al-Ansari had the last verses of at-Tawbah (9:128-129; do not confuse him with Khuzaymah ibn Thabit of the Uthman stage); Zayd compiled the Suhuf (Bukhari 4986). Zayd: main scribe, memorized it all, young and sharp, present at the final review, expert in recitation and inheritance. Method: two witnesses plus a written copy. Last two verses of al-Tawbah found with Abu Khuzaymah. Suhuf kept by Abu Bakr, ʿUmar, then Hafsah; Marwan burned them.
 • Stage 3, ʿUthman (24-25 AH): Armenia and Azerbaijan; Hudhayfah warned (Bukhari 4987). Committee: Zayd, ʿAbdullah ibn al-Zubayr, Saʿid ibn al-ʿAs, ʿAbd al-Rahman ibn al-Harith. Where they differed: write in the dialect of Quraysh (al-tabut). 33:23 found with Khuzaymah ibn Thabit (Bukhari 4988). Strongest: five copies sent (Madinah, Makkah, Sham, Kufah, Basrah); others burned.
