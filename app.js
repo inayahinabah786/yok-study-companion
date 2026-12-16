@@ -523,20 +523,30 @@ const SCH=[
  {re:/\bQadhi\b/g,pre:/(Yasir|Shaykh|Sheikh|Sh\.) $/,first:'Shaykh Yasir Qadhi',later:'Shaykh Yasir Qadhi',book:"An Introduction to the Sciences of the Qur'aan"},
  {re:/\b(?:al-)?Usmani\b/g,pre:/(Taqi|Mufti) $/,first:'Mufti Muhammad Taqi Usmani',later:'Mufti Taqi Usmani',book:"An Approach to the Qur'anic Sciences"},
  {re:/\b(?:al-)?Suyuti\b/g,pre:/(Imam|Din) $/,first:'Imam Jalal al-Din al-Suyuti',later:'Imam al-Suyuti',book:'al-Itqan fi ʿUlum al-Qurʾan'},
- {re:/\b(?:al-)?Zarqani\b/g,pre:/(Azim|Muhammad) $/,first:'Muhammad ʿAbd al-ʿAzim al-Zarqani',later:'al-Zarqani',book:'Manahil al-ʿIrfan fi ʿUlum al-Qurʾan'},
-  {re:/\bSabiq\b/g,pre:/(Sayyid|Syed) $/,first:'Sayyid Sabiq',later:'Sayyid Sabiq',book:'Fiqh al-Sunnah'},
-  {re:/\b(?:al-)?Fawzan\b/g,pre:/(Salih|Shaykh|Sheikh|Sh\.|Dr\.) $/,first:'Shaykh Salih al-Fawzan',later:'Shaykh al-Fawzan',book:'A Commentary on the Creed of Imam al-Tahawi'},
-  {re:/\bIbn Rajab\b/g,pre:/(Imam|Hafiz|Zayn al-Din) $/,first:'Imam Zayn al-Din Ibn Rajab al-Hanbali',later:'Imam Ibn Rajab',book:null},
-  {re:/\b(?:al-|an-)?Nawawi\b/g,pre:/(Imam|Yahya|Sharaf|Shaykh) $/,first:'Imam Yahya ibn Sharaf al-Nawawi',later:'Imam al-Nawawi',book:null},
-  {re:/\bIbn (?:al-)?Qayyim\b/g,pre:/(Imam|Shams al-Din) $/,first:'Imam Ibn al-Qayyim al-Jawziyyah',later:'Imam Ibn al-Qayyim',book:null},
-  {re:/\bIbn Qudamah\b/g,pre:/(Imam|Muwaffaq al-Din) $/,first:'Imam Ibn Qudamah al-Maqdisi',later:'Imam Ibn Qudamah',book:null}];
+ {re:/\b(?:al-)?Zarqani\b/g,pre:/(Azim|Shaykh) $/,first:'Shaykh Muhammad ʿAbd al-ʿAzim al-Zarqani',later:'Shaykh al-Zarqani',book:'Manahil al-ʿIrfan fi ʿUlum al-Qurʾan'},
+ {re:/(?:\b(?:Sayyid|Syed) )?\bSabiq\b/g,pre:/Shaykh $/,first:'Shaykh Sayyid Sabiq',later:'Shaykh Sayyid Sabiq',book:'Fiqh al-Sunnah'},
+ {re:/\b(?:al-)?Fawzan\b/g,pre:/(Salih|Shaykh|Sheikh|Sh\.|Dr\.) $/,first:'Shaykh Salih al-Fawzan',later:'Shaykh al-Fawzan',book:'A Commentary on the Creed of Imam al-Tahawi'},
+ {re:/\bIbn Rajab\b/g,pre:/(Imam|Hafiz|Zayn al-Din) $/,first:'Imam Zayn al-Din Ibn Rajab al-Hanbali',later:'Imam Ibn Rajab',book:null},
+ {re:/\b(?:al-|an-)?Nawawi\b/g,pre:/(Imam|Yahya|Sharaf|Shaykh) $/,first:'Imam Yahya ibn Sharaf al-Nawawi',later:'Imam al-Nawawi',book:null},
+ {re:/\bIbn (?:al-)?Qayyim\b/g,pre:/(Imam|Shams al-Din) $/,first:'Imam Ibn al-Qayyim al-Jawziyyah',later:'Imam Ibn al-Qayyim',book:null},
+ {re:/\bIbn Qudamah(?: al-Maqdisi)?\b/g,pre:/(Imam|Muwaffaq al-Din|Najm al-Din) $/,first:'Imam Najm al-Din Ibn Qudamah al-Maqdisi',later:'Imam Ibn Qudamah',book:null},
+ {re:/\b(?:al-)?Tahawi\b/g,pre:/(Imam|Jaʿfar|Ja'far) $/,first:'Imam Abu Jaʿfar al-Tahawi',later:'Imam al-Tahawi',book:null},
+ {re:/\bIbn Taymiyyah\b/g,pre:/(Islam|Imam) $/,first:'Shaykh al-Islam Ibn Taymiyyah',later:'Shaykh al-Islam Ibn Taymiyyah',book:null},
+ {re:/\bIbn Hajar\b(?! al-)/g,pre:/(Hafiz|Imam) $/,first:'Hafiz Ibn Hajar al-ʿAsqalani',later:'Hafiz Ibn Hajar',book:null},
+ {re:/\bIbn Kathir\b/g,pre:/(Imam|Hafiz) $/,skip:/Bazzi|Qunbul|Qalun|Warsh|Nafi|Hafs|Shuʿbah|Khalaf/,first:'Imam Ibn Kathir',later:'Imam Ibn Kathir',book:null},
+ {re:/\bIbn al-Jazari\b/g,pre:/(Imam|Din) $/,first:'Imam Shams al-Din Ibn al-Jazari',later:'Imam Ibn al-Jazari',book:null},
+ {re:/\b(?:al-)?Albani\b/g,pre:/(Shaykh|Sheikh|Din) $/,first:'Shaykh Muhammad Nasir al-Din al-Albani',later:'Shaykh al-Albani',book:null},
+ {re:/\b(?:Ibn Jarir )?(?:al-)?Tabari\b/g,pre:/(Imam|Jarir) $/,first:'Imam Ibn Jarir al-Tabari',later:'Imam al-Tabari',book:null},
+ {re:/\b(?:Al|al)-Ghazali\b/g,pre:/(Imam|Hamid) $/,first:'Imam Abu Hamid al-Ghazali',later:'Imam al-Ghazali',book:null},
+ {re:/\bAbu Hanifa\b/g,pre:/(Imam) $/,first:'Imam Abu Hanifa',later:'Imam Abu Hanifa',book:null},
+ {re:/\bIbn al-Athir\b/g,pre:/(Imam|Din) $/,first:'Imam ʿIzz al-Din Ibn al-Athir',later:'Imam Ibn al-Athir',book:null}];
 function fullNames(root){
-  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const p=n.parentElement; if(!p||p.closest('script,style,textarea,input,[data-nofn]')) return NodeFilter.FILTER_REJECT; return /Usmani|Qadhi|Suyuti|Zarqani|Sabiq|Fawzan|Ibn Rajab|Nawawi|Qayyim|Qudamah/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const p=n.parentElement; if(!p||p.closest('script,style,textarea,input,[data-nofn]')) return NodeFilter.FILTER_REJECT; return /Usmani|Qadhi|Suyuti|Zarqani|Sabiq|Fawzan|Ibn Rajab|Nawawi|Qayyim|Qudamah|Tahawi|Taymiyyah|Ibn Hajar|Ibn Kathir|Jazari|Albani|Tabari|Ghazali|Abu Hanifa|Ibn al-Athir/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
   const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
   if(!nodes.length) return; const all=root.textContent||'';
   const st=SCH.map(()=>({first:true}));
   nodes.forEach(n=>{ let v=n.nodeValue, ch=false;
-    SCH.forEach((S,k)=>{ v=v.replace(S.re,(m,off,str)=>{ const pre=str.slice(Math.max(0,off-14),off); if(S.pre.test(pre)){ st[k].first=false; return m; }
+    SCH.forEach((S,k)=>{ v=v.replace(S.re,(m,off,str)=>{ const pre=str.slice(Math.max(0,off-14),off); if(S.skip&&S.skip.test(str)) return m; if(S.pre.test(pre)){ st[k].first=false; return m; }
       let r=st[k].first?S.first:S.later; const after=str.slice(off+m.length);
       if(st[k].first&&S.book&&all.indexOf(S.book.slice(0,18))<0) r += /^,?\s*(ch\.|chapter|pp?\.|ch\b)/i.test(after)? ', '+S.book+(/^,/.test(after)?'':',') : ' ('+S.book+')';
       st[k].first=false; ch=true; return r; }); });
@@ -594,7 +604,7 @@ function hon(t,g,st){
   }
   out+=t.slice(last);
   out=out.replace(/\b(?:Sh\.|Sheikh|Shaykh) Yasir Qadhi\b/g,'Qadhi');
-  SCH.forEach(S=>{ let first=true; out=out.replace(S.re,(m,off,str)=>{ const pre=str.slice(Math.max(0,off-14),off); if(S.pre.test(pre)) { first=false; return m; }
+  SCH.forEach(S=>{ let first=true; out=out.replace(S.re,(m,off,str)=>{ const pre=str.slice(Math.max(0,off-14),off); if(S.skip&&S.skip.test(str)) return m; if(S.pre.test(pre)) { first=false; return m; }
     const after=str.slice(off+m.length); let r=first?S.first:S.later;
     if(first){ first=false; if(S.book&&str.indexOf(S.book.slice(0,18))<0){ r += /^,?\s*(ch\.|chapter|pp?\.|ch\b)/i.test(after)? ', '+S.book+(/^,/.test(after)?'':',') : ' ('+S.book+')'; } }
     return r; }); });
