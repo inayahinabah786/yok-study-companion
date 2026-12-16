@@ -60,24 +60,6 @@ const pct = (a,b)=> b? Math.round(100*a/b):0;
 function courseStats(c){ const done = c.items.filter(i=>store[i.id] && store[i.id].r+store[i.id].w>0).length; return {done, total:c.items.length, drill:c.items.filter(i=>inDrill(i.id)).length}; }
 const HERO='yok.hero.hidden';
 function heroHidden(){ try{return localStorage.getItem(HERO)==='1';}catch(e){return false;} }
-function hero(){
-  if(heroHidden()) return `<p class="mut"><a href="#" id="hs">Show the quick guide</a></p>`;
-  return `<div class="card" style="border-color:var(--acc);background:var(--acc2)"><h2 style="margin-top:0">Welcome, Dear Sister 🌿</h2>
-  <p>Your private space to quiz yourself on what we've covered this term, learn <i>why</i> each answer is right or wrong, and drill the ones you keep missing.</p>
-  <ol style="padding-left:1.2em;margin:.4em 0">
-  <li><b>Pick a course</b> below (Aqeedah, Fiqh, Hadith, Ulum al-Qur'an, Tazkiyah), or open <b>Companions</b> to meet the Companions who appear in our studies. The app remembers where you stopped in each quiz.</li>
-  <li><b>📖 Study</b>: choose a quiz, or mix everything. After each answer you see why the right option is right and why every wrong option is wrong. Each course also has a <b>Written answers</b> quiz with 2 to 5 mark questions: type or think your answer, reveal the model answer, then mark yourself.</li>
-  <li><b>⭐ Shaykah's Must Knows</b>: things your shaykahs or TAs said you must know or will be tested on.</li>
-  <li><b>🎯 Drill</b>: questions you miss are saved automatically. They stay in Drill until you get them right ${C.masteryStreak} times in a row.</li>
-  <li><b>Tazkiyah</b> has no quizzes or final, so it uses class notes, flashcards and reflection prompts to deepen your understanding for assignments.</li></ol>
-  <p style="margin:.6em 0 .2em"><b>Where the content comes from</b></p>
-  <ul style="padding-left:1.2em;margin:.2em 0">
-  <li>Class lecture notes and slides</li><li>Assigned readings</li><li>Sunnah.com (hadith)</li><li>Quran.com (Qur'an)</li><li>Turath.io (classical Arabic books)</li><li>TA announcements</li></ul>
-  <p class="mut" style="font-size:.85rem;margin:.4em 0"><b>This app grows with our classes.</b> New quizzes, Must Knows and notes are added through the year, in step with what we cover.</p>
-  <p class="mut" style="font-size:.85rem;margin:.4em 0">🔄 <b>Updates arrive on their own.</b> If you have added this app to your phone, please close it completely (swipe it away) and open it again, and the newest version will be waiting for you.</p>
-  <p class="mut" style="font-size:.85rem;margin-bottom:8px">Your progress is saved on this device only. Not affiliated with Jannah Institute; see About.</p>
-  <button class="btn s" id="hh">Got it, hide this</button></div>`;
-}
 // ---------- screens ----------
 const EXAMS={quran:'Sun, Jan 31',hadith:'Tue, Feb 2',fiqh:'Thu, Feb 4',aqeedah:'Sat, Feb 6'};
 function isDef(i){ return (i.t==='card'&&i.tag==='Definition')||(i.t==='recall'&&(i.id.includes('.d.')||(!i.id.includes('.w.')&&/\bdefine\b|^definition/i.test(i.q||'')))); }
@@ -127,9 +109,9 @@ function nextStep(){
   const fresh=COURSES.filter(c=>c.items.length&&courseStats(c).done===0)[0] || COURSES.slice().sort((a,b)=>lightPct(a.items)-lightPct(b.items)).filter(c=>c.items.length)[0];
   return {label:'Bismillah, begin here', title:fresh?`${fresh.name}: ${fresh.sub||'start a lesson'}`:'Pick a course', go:()=>fresh&&course(fresh.id)};
 }
-function introText(){ return `<p>Your private space to quiz yourself on what we've covered this term, learn <i>why</i> each answer is right or wrong, and revisit what you'd like to review.</p>
-  <ul style="padding-left:1.2em"><li><b>Pick any course</b> and any section, in any order. Go back whenever you wish.</li><li><b>📖 Study</b>: after each answer you see why the right option is right and why every wrong option is wrong.</li><li><b>🪔 Review</b>: questions you'd like another look at are gathered gently here, and they clear as you get them right (${C.masteryStreak} times in a row).</li><li><b>Tazkiyah</b> has no quizzes or final: it uses notes, cards and reflection.</li><li>Sources: Sunnah.com for hadith, Quran.com for the Qur'an, Turath.io for classical books, and your class notes.</li></ul>
-  <p class="mut" style="font-size:.88rem">This app grows with our classes. Your progress is saved on this device only. If you added the app to your phone, close it fully and open it again to get the newest version. It is a private student study aid, not affiliated with Jannah Institute; see About.</p>`; }
+function introText(){ return `<p>Your private space to quiz yourself on what we've covered, learn <i>why</i> each answer is right or wrong, and revisit what you'd like to review.</p>
+  <ul style="padding-left:1.2em"><li><b>Pick any course</b> and any section, in any order. Go back whenever you wish.</li><li><b>📖 Study</b>: after each answer you see why the right option is right and why every wrong option is wrong.</li><li><b>🪔 Review</b>: questions you'd like another look at are gathered gently here, and they clear as you get them right (${C.masteryStreak} times in a row).</li><li><b>Tazkiyah</b> has no quizzes or final: it uses notes, cards and reflection.</li></ul>
+  <p class="mut" style="font-size:.88rem">Sources, updates and the not-affiliated note are under About.</p>`; }
 function home(){
   const all=COURSES.flatMap(c=>c.items), lit=lightPct(all), ns=nextStep();
   const dr=COURSES.map(c=>({c,n:c.items.filter(i=>inDrill(i.id)).length})).filter(x=>x.n);
@@ -251,7 +233,7 @@ function notesPage(c){
 function profiles(c){
   const units=(c.cards||[]).map(p=>{ const lines=String(p.back).split('\n'); const rest=lines.slice(2).join('\n'); const first=lines[0];
     return {head:p.front,sub:first,full:rest+(p.why?'\n\n'+p.why:''),pts:[first].concat(splitPoints(rest),splitPoints(p.why||'')),src:p.src}; });
-  deckPage(c,'profiles',c.name+' · profiles','Swipe or tap Next to go through each profile one point at a time, or switch to Full text. Profiles are not a complete list yet.',units,()=>profiles(c));
+  deckPage(c,'profiles',c.name+' · profiles','Swipe or tap Next to go through each profile one point at a time, or switch to Full text.',units,()=>profiles(c));
 }
 function drillList(cid){
   const cs = cid? COURSES.filter(c=>c.id===cid):COURSES;
