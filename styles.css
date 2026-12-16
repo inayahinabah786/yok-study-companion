@@ -141,3 +141,6 @@ button.lnk{background:none;border:0;color:inherit;text-decoration:underline;padd
 button.hlink{background:none;border:0;border-bottom:1.5px dotted currentColor;color:var(--navy,#3b5b8a);font:inherit;padding:0;cursor:pointer;font-weight:600}
 button.hlink:focus-visible{outline:3px solid var(--focus,#c9a23b);outline-offset:2px}
 .hadithbox{background:#fff;border:1px solid #e6dccb;border-radius:12px;padding:12px 14px;margin:8px 0;font-size:1.02rem;line-height:1.6}
+
+/* Make the hidden attribute win over .btn/.card display rules (fixes Companion filter pills and search) */
+[hidden]{display:none !important}
