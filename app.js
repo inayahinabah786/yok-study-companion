@@ -230,31 +230,58 @@ function course(id){
   // ----- Learn tab -----
   let learn='';
   if(DR) learn += `<h2 id="doors">Choose a door</h2><p class="mut" style="margin-top:0">Each door is one topic. Open any door, in any order, then choose how to study it.</p><div class="grid doorgrid">${DR.map((r,k)=>{ const all=r.cards.concat(r.qs), lp=lightPct(all), np=doorUnits(c,r).reduce((a,u)=>a+u.pts.length,0); return `<button type="button" class="btn doortile" data-door="${k}"><span class="dico" aria-hidden="true">${r.d.ico}</span><b>${escH(r.d.t)}</b><span class="bar" style="display:block;margin:8px auto 4px"><i style="width:${lp}%"></i></span><small>${lp>0?`Light ${lp}%`:'Tap to open'}</small></button>`; }).join('')}</div>`;;
-  let lg='';
-  if(c.id==='companions') lg += nb('profiles','📚 Read the profiles',`${(c.cards||[]).length} Companions`,'<br><small>Who they are, their roles, and where we meet them in our courses.</small>');
-  if(nt) lg += nb('terms','🔤 Arabic terms',`${nt} terms`,'<br><small>Each term with its transliteration and meaning. Flip, then tell yourself honestly: knew it / missed it.</small>'+resumeTxt('terms'));
-  if(lg) learn += `<h2>${c.id==='companions'?'📚 Meet them':'🔤 Key terms'}</h2><div class="grid">${lg}</div>`;
   if(c.id==='companions') learn=companionsLearn(c);
   if(!learn) learn='<p class="mut">Nothing here yet. It grows as the classes move on.</p>';
-  // ----- Resources tab -----
-  let res='';
-  if((c.notes||[]).length) res += nb('notes','📓 Class notes',`${c.notes.length} topics`,'<br><small>What we learned, class by class: key terms, rulings and what to remember.</small>');
-  if(kn) res += nb('know',"⭐ Shaykah's Must Knows",`${kn} items`,'<br><small>Things your shaykahs or TAs said you must know or will be tested on.</small>'+resumeTxt('know'));
-  if(nd) res += nb('defs','📘 Definitions',`${nd} items`,'<br><small>Exam definitions are usually the ones your teacher pointed out. Memorize these.</small>'+resumeTxt('defs'));
-  if(ns) res += nb('surahs','📖 Essential surahs',`${ns} surahs and verses`,'<br><small>The surahs your class mentioned or quizzed on, the key verses quoted, and why each one matters.</small>'+resumeTxt('surahs'));
-  if(fc>0) res += `<button class="btn" data-z="cards"><b>🃏 Flashcards: terms, matns & concepts</b> <small>${fc} cards</small><br><small>Flip, then tell yourself honestly: knew it / missed it.</small>${resumeTxt('cards')}</button>`;
-  let resb=`<p class="mut" style="margin-top:0">Everything we have learned in class so far, in one place. It grows as the classes move on.</p><div class="grid">${res}</div>`;
-  if(c.id!=='companions'&&c.id!=='tazkiyah') resb += examGuide();
-  resb += `<button class="btn s" id="srcb" style="margin-top:10px">Sources and who is who</button>`;
-  const RK='yok.refl.'+c.id; let rv=''; try{rv=localStorage.getItem(RK)||'';}catch(e){}
-  resb += `<h2>✍️ ${c.id==='tazkiyah'?'Reflection draft':'Bonus reflection draft'}</h2><div class="card"><p class="mut" style="font-size:.88rem;margin-top:0">${c.id==='tazkiyah'?'Tazkiyah has no final. Use this space to gather your own reflections on how the course is changing you, for your assignments. Saved on this device only. For the exam subjects, the last question on every exam:':'The last question on every exam:'} "In 3-5 sentences, please explain how the subject this semester has inspired change in your life." Write it in your own words now, then copy and paste it into your own document ahead of time. Saved on this device only.</p><textarea id="rf" rows="5" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)">${esc(rv)}</textarea><div style="height:8px"></div><button class="btn s" id="rc">Copy</button> <span class="mut" id="rm"></span></div>`;;
-  // ----- Test yourself tab -----
+  // ----- Resources tab: doors -----
   const tz=c.id==='tazkiyah';
-  let test=`<div class="card" style="border-color:var(--acc)"><b>🪔 Worth another look</b><p class="mut" style="margin:6px 0 8px">${s.drill?`${s.drill} ${s.drill===1?'question is':'questions are'} waiting for a gentle second look. They stay here until you get them right ${C.masteryStreak} times in a row.`:'When a question trips you up, it waits here for a gentle second look. Nothing to review yet.'}</p>${s.drill?`<button class="btn p" id="dr">Look again at ${s.drill}</button>`:''}</div>`;
+  const RK='yok.refl.'+c.id; let rv=''; try{rv=localStorage.getItem(RK)||'';}catch(e){}
+  const reflHTMLf=()=>{ try{rv=localStorage.getItem(RK)||'';}catch(e){} return `<div class="card"><p class="mut" style="font-size:.88rem;margin-top:0">${c.id==='tazkiyah'?'Tazkiyah has no final. Use this space to gather your own reflections on how the course is changing you, for your assignments. Saved on this device only. For the exam subjects, the last question on every exam:':'The last question on every exam:'} "In 3-5 sentences, please explain how the subject this semester has inspired change in your life." Write it in your own words now, then copy and paste it into your own document ahead of time. Saved on this device only.</p><textarea id="rf" rows="5" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)">${esc(rv)}</textarea><div style="height:8px"></div><button class="btn s" id="rc">Copy</button> <span class="mut" id="rm"></span></div>`; };
+  const doorTile=(attr,k,ico,t,sub)=>`<button type="button" class="btn doortile" ${attr}="${k}"><span class="dico" aria-hidden="true">${ico}</span><b>${t}</b><small>${sub}</small></button>`;
+  const RD=[];
+  if((c.notes||[]).length) RD.push(['notes','📓','Class notes',`${c.notes.length} topics`]);
+  if(kn) RD.push(['know','⭐',"Shaykah's Must Knows",`${kn} items`]);
+  if(nd) RD.push(['defs','📘','Definitions',`${nd} items`]);
+  if(nt) RD.push(['terms','🔤','Key terms',`${nt} terms`]);
+  if(ns) RD.push(['surahs','📖','Essential surahs',`${ns} surahs and verses`]);
+  if(fc>0) RD.push(['cards','🃏','Flashcards',`${fc} cards`]);
+  if(c.id!=='companions'&&!tz) RD.push(['exam','📝','How the final works','Format and tips']);
+  RD.push(['refl','✍️',tz?'Reflection draft':'Bonus reflection','Saved on this device']);
+  RD.push(['src','📚','Sources','Books and collections']);
+  const resb=`<p class="mut" style="margin-top:0">Everything we have learned in class so far, in one place. It grows as the classes move on.</p><div class="grid doorgrid">${RD.map(r=>doorTile('data-rd',r[0],r[1],escH(r[2]),r[3])).join('')}</div>`;
+  const RDESC={know:'Things your shaykahs or TAs said you must know or will be tested on.',defs:'Exam definitions are usually the ones your teacher pointed out. Memorize these.',surahs:'The surahs your class mentioned or quizzed on, the key verses quoted, and why each one matters.',cards:'Flip, then tell yourself honestly: knew it / missed it.',terms:'Each term with its transliteration and meaning. Flip, then tell yourself honestly: knew it / missed it.'};
+  // ----- Test yourself tab: doors -----
   const pnote='Whenever a quiz is announced along with what it will cover, a matching practice quiz is added here so you can prepare in time.';
-  test += `<h2>📝 Practice quizzes</h2><p class="mut" style="margin-top:0">Written answers and practice sets built from the class guides. ${pnote}</p>${prac.length?`<div class="grid">${prac.map(qBtn).join('')}</div>`:''}`;
-  if(past.length) test += `<h2>🗂 Past quizzes</h2><p class="mut" style="margin-top:0">The quizzes we have already taken, with why each answer is right or wrong.</p><div class="grid">${past.map(qBtn).join('')}</div>`;
-  test += `<h2>${tz?'✍️ Assignment practice':'🏁 Final exam practice'}</h2><p class="mut" style="margin-top:0">${tz?'Tazkiyah has no final. Mix everything to check your understanding before an assignment.':'Definitions and a shuffled mix of everything, to prepare for the final.'}</p><div class="grid">${defq.map(qBtn).join('')}<button class="btn p" data-z="all">Mix everything (shuffled)<br><small>${c.items.length} items</small>${resumeTxt('all')}</button></div>`;
+  const writ=prac.find(z=>z.id==='w'), pracOnly=prac.filter(z=>z.id!=='w');
+  const TD=[];
+  TD.push(['drill','🪔','Worth another look',s.drill?`${s.drill} to revisit`:'Nothing yet']);
+  TD.push(['prac','📝','Practice quizzes',`${pracOnly.length} ${pracOnly.length===1?'set':'sets'}`]);
+  if(writ) TD.push(['w','✍️','Written answers',`${writ.qs.length} questions`]);
+  if(past.length) TD.push(['past','🗂','Past quizzes',`${past.length} ${past.length===1?'quiz':'quizzes'}`]);
+  TD.push(['final',tz?'✍️':'🏁',tz?'Assignment practice':'Final exam practice','Definitions and a mix']);
+  const test=`<p class="mut" style="margin-top:0">Check what you know. Nothing here is graded, and misses simply wait for a gentle second look.</p><div class="grid doorgrid">${TD.map(r=>doorTile('data-td',r[0],r[1],escH(r[2]),r[3])).join('')}</div>`;
+  // ----- sheets -----
+  const startZ=(z,fresh)=>{ let items;
+    if(z==='all') items=c.items.slice(); else if(z==='cards') items=c.items.filter(i=>i.t==='card'&&!(i.tag||'').startsWith('⭐')&&i.tag!=='📖 Essential surahs'); else if(z==='surahs') items=c.items.filter(i=>i.t==='card'&&i.tag==='📖 Essential surahs'); else if(z==='terms') items=c.items.filter(i=>i.t==='card'&&i.tag==='Arabic term'); else if(z==='defs') items=c.items.filter(isDef); else if(z==='know') items=c.items.filter(i=>i.t==='card'&&(i.tag||'').startsWith('⭐')); else items=c.items.filter(i=>i.id.startsWith(`${c.id}.${z}.`));
+    window.__fresh=!!fresh; session(c, items, z==='all'||z==='cards'||z==='defs', ()=>course(id), 'Study', c.id+':'+z); };
+  const startBtns=z=>{ const p=pos[c.id+':'+z], prog=p&&p.n>0&&p.n<p.ids.length; return `<div class="qact">${prog?`<button type="button" class="btn p" data-sz="${z}">▶ Resume at question ${p.n+1} of ${p.ids.length}</button><button type="button" class="btn s" data-sz="${z}" data-f="1">Bismillah, start over</button>`:`<button type="button" class="btn p" data-sz="${z}" data-f="1">Bismillah, start</button>`}</div>`; };
+  const bindSz=()=>document.querySelectorAll('#sheet [data-sz]').forEach(b=>b.onclick=()=>{ closeSheet(); startZ(b.dataset.sz,!!b.dataset.f); });
+  const zRow=(z)=>`<div class="card qcard"><b>${escH(z.title)}</b> <small>${z.qs.length} questions</small><br><small>${escG(z.scope||'')}</small>${z.note?`<br><span class="badge warn">${escG(z.note)}</span>`:''}${startBtns(z.id)}</div>`;
+  const openStudy=(z,title,desc,count)=>{ openSheet(title,`<p class="mut" style="margin-top:0">${desc} <small>(${count})</small></p>${startBtns(z)}`,c.name); bindSz(); };
+  const bindRefl=()=>{ const rf=document.getElementById('rf'); if(!rf) return; rf.oninput=()=>{ try{localStorage.setItem(RK,rf.value);}catch(e){} };
+    document.getElementById('rc').onclick=()=>{ const m=document.getElementById('rm'); rf.select(); try{ (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(rf.value):Promise.reject()).then(()=>m.textContent='Copied.',()=>{ try{document.execCommand('copy');m.textContent='Copied.';}catch(e){m.textContent='Select the text and copy it.';} }); }catch(e){ m.textContent='Select the text and copy it.'; } }; };
+  const resDoor=k=>{
+    if(k==='notes') return notesPage(c);
+    if(k==='src') return about();
+    if(k==='exam') return openSheet('How the final exam works',examGuide().replace(/<summary>.*?<\/summary>/s,'').replace('<details','<details open'),c.name);
+    if(k==='refl'){ openSheet(tz?'Reflection draft':'Bonus reflection draft',reflHTMLf(),c.name); return bindRefl(); }
+    const r=RD.find(x=>x[0]===k); const cnt=r?r[3]:''; openStudy(k,r?r[2]:'Study',RDESC[k]||'',cnt); };
+  const testDoor=k=>{
+    if(k==='drill'){ if(s.drill) return drillList(c.id); return openSheet('Worth another look','<p class="mut" style="margin-top:0">When a question trips you up in a quiz, it waits here for a gentle second look. Nothing to review yet.</p>',c.name); }
+    if(k==='prac'){ openSheet('Practice quizzes',`<p class="mut" style="margin-top:0">Practice sets built from the class guides. ${pnote}</p>${pracOnly.length?pracOnly.map(zRow).join(''):'<p class="mut">None yet.</p>'}`,c.name); return bindSz(); }
+    if(k==='w'){ openSheet(writ.title,`<p class="mut" style="margin-top:0">${escG(writ.scope||'')}</p>${startBtns('w')}`,c.name); return bindSz(); }
+    if(k==='past'){ openSheet('Past quizzes',`<p class="mut" style="margin-top:0">The quizzes we have already taken, with why each answer is right or wrong.</p>${past.map(zRow).join('')}`,c.name); return bindSz(); }
+    if(k==='final'){ const mix=`<div class="card qcard"><b>Mix everything (shuffled)</b> <small>${c.items.length} items</small>${startBtns('all')}</div>`;
+      openSheet(tz?'Assignment practice':'Final exam practice',`<p class="mut" style="margin-top:0">${tz?'Tazkiyah has no final. Mix everything to check your understanding before an assignment.':'Definitions and a shuffled mix of everything, to prepare for the final.'}</p>${defq.map(zRow).join('')}${mix}`,c.name); return bindSz(); } };
   const CT=window.__ct=window.__ct||{}; const cur=CT[c.id]||'learn';
   const tab=(k,t)=>`<button type="button" role="tab" class="tabb ${cur===k?'on':''}" id="tab-${k}" aria-selected="${cur===k}" aria-controls="panel-${k}" data-tab="${k}">${t}</button>`;
   b += `<div class="tabs" role="tablist" aria-label="${esc(c.name)} sections">${tab('learn','Learn')}${tab('res','Resources')}${tab('test','Test yourself')}</div>`
@@ -282,7 +309,8 @@ function course(id){
   $app.querySelectorAll('[data-door]').forEach(x=>x.onclick=()=>openDoor(c,DR[+x.dataset.door]));
   const drb=document.getElementById('dr'); if(drb) drb.onclick=()=>drillList(c.id);
   $app.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>{ const k=x.dataset.tab; window.__ct[c.id]=k; $app.querySelectorAll('[data-tab]').forEach(y=>{ const on=y.dataset.tab===k; y.classList.toggle('on',on); y.setAttribute('aria-selected',on); }); ['learn','res','test'].forEach(p=>{ document.getElementById('panel-'+p).hidden=p!==k; }); });
-  const sb=document.getElementById('srcb'); if(sb) sb.onclick=about;
+  $app.querySelectorAll('[data-rd]').forEach(x=>x.onclick=()=>resDoor(x.dataset.rd));
+  $app.querySelectorAll('[data-td]').forEach(x=>x.onclick=()=>testDoor(x.dataset.td));
   if(c.id==='companions'){
     const order=companionPath(c);
     document.getElementById('cpath').onclick=()=>profiles(c,order,'path','The Companions: guided path');
@@ -294,8 +322,6 @@ function course(id){
     cf.oninput=apply;
     $app.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>{ filt=x.dataset.f; $app.querySelectorAll('[data-f]').forEach(y=>{ const on=y===x; y.classList.toggle('on',on); y.setAttribute('aria-pressed',on); }); apply(); });
   }
-  const rf=document.getElementById('rf'); rf.oninput=()=>{ try{localStorage.setItem(RK,rf.value);}catch(e){} };
-  document.getElementById('rc').onclick=()=>{ const m=document.getElementById('rm'); rf.select(); try{ (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(rf.value):Promise.reject()).then(()=>m.textContent='Copied.',()=>{ try{document.execCommand('copy');m.textContent='Copied.';}catch(e){m.textContent='Select the text and copy it.';} }); }catch(e){ m.textContent='Select the text and copy it.'; } };
 }
 // ---- Card view: one point per card, tap or swipe through ----
 function splitPoints(body){
