@@ -100,3 +100,10 @@ details.morewrap{padding:12px 14px;margin-top:14px}
 details.morewrap>summary{cursor:pointer}
 .doortile .dico,.doortile b{display:block}
 .doortile .dico{margin-bottom:6px}
+
+/* course tabs */
+.tabs{display:flex;gap:6px;margin:14px 0 8px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:999px}
+.tabb{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:600;padding:10px 6px;border-radius:999px;cursor:pointer;min-height:44px}
+.tabb.on{background:#3A5A88;color:#fff}
+.tabb:focus-visible{outline:3px solid #F2B84B;outline-offset:2px}
+.tabb{font-size:.9rem;padding:10px 2px}
