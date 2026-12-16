@@ -486,6 +486,19 @@ function vname(s){ return window.YOK.surahName(s); }
 function vlabel(s,a,b){ return 'Surah '+vname(s)+' '+s+':'+a+(b&&b!==a?'-'+b:''); }
 const VRE=/(?<![\d:\/.\w])(\d{1,3}):(\d{1,3})(?:\s?[-–]\s?(\d{1,3}))?(?![\d:])(?!\s?(?:[AaPp]\.?[Mm]\b|pm|am))/g;
 function validRef(s,a,b){ s=+s;a=+a;b=b?+b:a; return s>=1&&s<=114&&a>=1&&b>=a&&b<=window.YOK.surahCount(s)&&a<=window.YOK.surahCount(s); }
+// Recitation for any verse reference: Mishary Rashid al-Afasy, streamed from Quran.com's audio host (nothing is stored).
+let vAud=null, vBtn=null, vRun=0;
+function vStop(){ vRun++; if(vAud){ try{vAud.pause();}catch(e){} vAud=null; } if(vBtn){ vBtn.textContent='🎧 Listen · Mishary al-Afasy'; vBtn=null; } }
+function vPlay(s,a,b,btn){
+  const same=vBtn===btn; vStop(); if(same) return; const run=++vRun; vBtn=btn; btn.textContent='⏹ Stop';
+  const p3=n=>String(n).padStart(3,'0');
+  (function next(v){
+    if(run!==vRun) return; if(v>b){ vStop(); return; }
+    const au=new Audio('https://verses.quran.com/Alafasy/mp3/'+p3(s)+p3(v)+'.mp3'); vAud=au;
+    au.onended=()=>next(v+1); au.onerror=()=>{ vStop(); btn.title='The audio could not load. Try again when online.'; btn.textContent='🎧 Audio unavailable, tap to retry'; };
+    au.play().catch(()=>{ vStop(); });
+  })(a);
+}
 let vbusy=false;
 function enhance(){
   if(vbusy||!window.YOK.surahName) return; vbusy=true;
@@ -529,6 +542,7 @@ function enhance(){
           body.innerHTML=parts.map((p,i)=>'<div class="ar" lang="ar">'+esc(p.ar)+' ﴿'+(r.a+i).toLocaleString('ar-EG')+'﴾</div><div class="en">'+(parts.length>1||r.b>r.a?'<b>'+(r.a+i)+'.</b> ':'')+esc(p.en)+'</div>').join('')
             +(r.b>end?'<div class="mut" style="margin-top:4px">Continues to '+r.s+':'+r.b+'. <a href="'+link+'" target="_blank" rel="noopener">Read all on Quran.com</a></div>':'')
             +'<div class="mut" style="font-size:.78rem;margin-top:4px">Sahih International · Quran.com</div>';
+          const pb=document.createElement('button'); pb.type='button'; pb.className='btn s vplay'; pb.textContent='🎧 Listen · Mishary al-Afasy'; pb.setAttribute('aria-label','Listen to '+vlabel(r.s,r.a,end)+' recited by Mishary al-Afasy'); pb.onclick=()=>vPlay(r.s,r.a,end,pb); body.appendChild(pb);
         })();
       }
     }
