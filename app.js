@@ -98,14 +98,15 @@ document.addEventListener('click',e=>{
   if(k==='listen'){ if(duaAudio) duaStop(); else duaPlay(-1); }
   else if(k==='slow'){ duaSlow=!duaSlow; document.querySelectorAll('[data-ll="slow"]').forEach(x=>{x.setAttribute('aria-pressed',duaSlow); x.classList.toggle('p',duaSlow);}); if(duaAudio) duaAudio.playbackRate=duaSlow?0.7:1; }
   else if(k==='word'){ duaPlay(+b.dataset.i); }
+  else if(k==='verse'){ duaStop(); const au=new Audio('https://verses.quran.com/Alafasy/mp3/020114.mp3'); duaAudio=au; au.playbackRate=duaSlow?0.8:1; au.onended=()=>duaStop(); au.onerror=()=>{ duaStop(); document.querySelectorAll('.dmsg').forEach(x=>x.textContent='The audio could not load. The words above are still here to read.'); }; au.play().catch(()=>{ duaStop(); }); }
 });
 function duaCard(){
   return `<div class="card duacard"><div class="mut" style="font-size:.88rem;letter-spacing:.04em;text-transform:uppercase;text-align:center">Before you study: a du'a</div>
   <div class="dwords" dir="rtl">${DUA_WORDS.map((w,i)=>`<button type="button" class="dw" data-ll="word" data-i="${i}" aria-label="Hear ${w.tr}, ${w.en}"><span class="ar" lang="ar">${w.ar}</span><span class="dtr">${w.tr}</span><span class="den">${w.en}</span></button>`).join('')}</div>
   <div style="text-align:center;font-size:1.02em"><i>"My Lord, increase me in knowledge."</i></div>
-  <div class="qact" style="justify-content:center"><button type="button" class="btn p" data-ll="listen">▶ Listen</button><button type="button" class="btn s pillslow" data-ll="slow" aria-pressed="false">🐢 Slower</button></div>
+  <div class="qact" style="justify-content:center"><button type="button" class="btn p" data-ll="listen">▶ Listen</button><button type="button" class="btn s pillslow" data-ll="slow" aria-pressed="false">🐢 Slower</button><button type="button" class="btn s pillslow" data-ll="verse">🎧 Whole verse</button></div>
   <div class="mut dmsg" role="status" style="text-align:center;font-size:.85rem"></div>
-  <div class="mut" style="font-size:.8rem;margin-top:4px;text-align:center">Tap a word to hear it. <span class="vref">Surah Ta-Ha 20:114</span> (Sahih International). Recitation and word meanings from Quran.com.</div></div>`;
+  <div class="mut" style="font-size:.8rem;margin-top:4px;text-align:center">Tap a word to hear it. <span class="vref">Surah Ta-Ha 20:114</span> (Sahih International). Words and meanings from Quran.com; the whole verse is recited by Mishary Rashid al-Afasy.</div></div>`;
 }
 // ---- Lamp of light: fills as you learn. The light only grows; it never dims. ----
 function lightPct(items){ const n=items.length||1; return Math.round(100*items.filter(i=>store[i.id]&&store[i.id].r>0).length/n); }
