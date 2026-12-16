@@ -58,5 +58,5 @@ R("Describe the three stages of the compilation of the Qur'an.","Stage 1, the Pr
 R("Why is the compilation of Abu Bakr not considered a bid'ah?","It preserved what the Prophet ﷺ had already left and added no new ruling or worship. The Companions agreed on it, and the reason (fear of losing the Qur'an) arose after his time.","Compare Abu Bakr's first reaction in Sahih al-Bukhari 4986.",S)
 ],NOTE);
 C.quizzes.push(q);
-C.updated='Quizzes 1 to 4 and a Quiz 5 practice set (Compilation of the Qur\'an)';
+C.updated='Quizzes 1 to 5 and a Quiz 5 practice set (Compilation of the Qur\'an)';
 })();
