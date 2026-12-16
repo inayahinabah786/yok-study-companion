@@ -73,7 +73,7 @@ AT(11,'آية',"āyah","Linguistically: a sign, a lesson, a miracle. Technically
 AT(12,'سورة',"sūrah","Linguistically: a fence or wall; also high rank. Technically: a specific group of verses with a beginning, an end and a name.","",false),
 AT(13,'الأحرف السبعة',"al-aḥruf al-sabʿah","The seven aḥruf: the various ways in which the verses of the Qur'an are read; the hadith is mutawātir (21 Companions).","Know the seven types of difference (teacher's instruction).",true,'Quran Sciences class'),
 AT(14,'قراءات',"qirāʾāt","The various ways of reciting the Qur'an that exist today, transmitted with authentic chains.","",false),
-AT(15,'مصحف',"muṣḥaf","The written copy of the Qur'an (plural: maṣāḥif).","",false),
+AT(15,'مصحف',"muṣḥaf","A bound, written copy of the Qur'an (plural: maṣāḥif).\nSuhuf (loose pages gathered together, from Abu Bakr's collection) were not a bound book and not an official copy for the Ummah.\nThe maṣāḥif are the official standard copies made by Sayyiduna ʿUthman (raḍiyAllāhu ʿanhu).","",false),
 AT(16,'لغة',"lughatan","Linguistically (the linguistic meaning).","In definition answers, always give BOTH the linguistic and the technical meaning.",true,'TA score-release email'),
 AT(17,'اصطلاحا',"iṣṭilāḥan","Technically (the technical meaning).","In definition answers, always give BOTH the linguistic and the technical meaning.",true,'TA score-release email')
 ]);
