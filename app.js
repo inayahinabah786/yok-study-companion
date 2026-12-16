@@ -38,7 +38,7 @@ function gate(msg){
 // ---------- UI helpers ----------
 function shell(title, body, back, tab){
   $app.innerHTML = `<div class="top">${back?`<button class="back" id="bk" aria-label="Back">‹</button>`:''}<div class="title">${esc(title)}</div></div>${body}`
-    + `<div class="mut" style="text-align:center;font-size:.82rem;margin-top:18px">Private student study aid · not affiliated with Jannah Institute<br>Found a mistake or something not working? Message Ināyah Inābah on Telegram: <a href="https://t.me/inayahinabah786" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@inayahinabah786</a></div><div class="nav"><button data-n="home" class="${tab==='home'?'on':''}">🏠<br>Courses</button><button data-n="drillall" class="${tab==='drillall'?'on':''}">🎯<br>Drill (${totalDrill()})</button><button data-n="about" class="${tab==='about'?'on':''}">ℹ️<br>About</button></div>`;
+    + `<div class="mut" style="text-align:center;font-size:.82rem;margin-top:18px">Private student study aid · not affiliated with Jannah Institute<br>Found a mistake or something not working? Message Ināyah Inābah on Telegram: <a href="https://t.me/inayahinabah786" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@inayahinabah786</a></div><div class="nav"><button data-n="home" class="${tab==='home'?'on':''}">🏠<br>Home</button><button data-n="drillall" class="${tab==='drillall'?'on':''}">🪔<br>Review${totalDrill()?` (${totalDrill()})`:''}</button><button data-n="about" class="${tab==='about'?'on':''}">ℹ️<br>About</button></div>`;
   if(back) document.getElementById('bk').onclick = back;
   $app.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>({home,drillall:()=>drillList(null),about})[b.dataset.n]());
   rtlPass();
@@ -100,10 +100,53 @@ function duaCard(){
   <div style="font-size:1.02em"><i>"My Lord, increase me in knowledge."</i></div>
   <div class="mut" style="font-size:.82rem;margin-top:6px"><span class="vref">Surah Ta-Ha 20:114</span>. Translation: Sahih International. Arabic and translation checked on Quran.com text.</div></div>`;
 }
+// ---- Lamp of light: fills as you learn. The light only grows; it never dims. ----
+function lightPct(items){ const n=items.length||1; return Math.round(100*items.filter(i=>store[i.id]&&store[i.id].r>0).length/n); }
+function lampSVG(pct,size,id){
+  const p=Math.max(0,Math.min(100,pct)), y=78-(p/100)*50, op=(0.15+0.85*p/100).toFixed(2);
+  return `<svg class="lamp" width="${size}" height="${Math.round(size*1.25)}" viewBox="0 0 80 100" role="img" aria-label="Lamp of light, ${p} percent lit"><defs><clipPath id="lc${id}"><path d="M24 28h32l6 30a22 22 0 0 1-44 0z"/></clipPath><radialGradient id="lg${id}"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#F2B84B"/></radialGradient></defs>
+  <circle cx="40" cy="52" r="${20+p*0.2}" fill="#FFE9A8" opacity="${(p/100*0.35).toFixed(2)}"/>
+  <path d="M40 6v8M34 14h12M28 20q12-10 24 0v8H28z" fill="none" stroke="#3A5A88" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 28h32l6 30a22 22 0 0 1-44 0z" fill="#FFFDF9" stroke="#3A5A88" stroke-width="2.2" stroke-linejoin="round"/>
+  <g clip-path="url(#lc${id})"><rect class="lfill" x="10" y="${y}" width="60" height="60" fill="url(#lg${id})" opacity="${op}"/></g>
+  <path d="M30 80h20l3 8H27z" fill="#BCD0E6" stroke="#3A5A88" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
+}
+function openSheet(title,html,backLabel){
+  closeSheet();
+  const d=document.createElement('div'); d.id='sheet'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label',title);
+  d.innerHTML=`<div class="sheet-bg"></div><div class="sheet-body"><button class="pillbtn" id="sheet-x">← Back to ${esc(backLabel||'Home')}</button><h2 style="margin-top:8px">${esc(title)}</h2>${html}</div>`;
+  document.body.appendChild(d); document.body.classList.add('sheet-open');
+  d.querySelector('.sheet-bg').onclick=closeSheet; document.getElementById('sheet-x').onclick=closeSheet; document.getElementById('sheet-x').focus();
+  document.addEventListener('keydown',sheetEsc);
+}
+function sheetEsc(e){ if(e.key==='Escape') closeSheet(); }
+function closeSheet(){ const d=document.getElementById('sheet'); if(d) d.remove(); document.body.classList.remove('sheet-open'); document.removeEventListener('keydown',sheetEsc); }
+function nextStep(){
+  let best=null; COURSES.forEach(c=>{ const k=pos.last&&pos.last[c.id], p=k&&pos[k]; if(p&&p.n>0&&p.n<p.ids.length&&(!best||(p.t||0)>(best.p.t||0))) best={c,k,p}; });
+  if(best){ const z=best.k.split(':')[1]; return {label:'Continue where you left off', title:`${best.c.name}, question ${best.p.n+1} of ${best.p.ids.length}`, go:()=>{ course(best.c.id); const b=document.querySelector(`[data-z="${z}"]:not([data-f])`); if(b) b.click(); }}; }
+  const fresh=COURSES.filter(c=>c.items.length&&courseStats(c).done===0)[0] || COURSES.slice().sort((a,b)=>lightPct(a.items)-lightPct(b.items)).filter(c=>c.items.length)[0];
+  return {label:'Bismillah, begin here', title:fresh?`${fresh.name}: ${fresh.sub||'start a lesson'}`:'Pick a course', go:()=>fresh&&course(fresh.id)};
+}
+function introText(){ return `<p>Your private space to quiz yourself on what we've covered this term, learn <i>why</i> each answer is right or wrong, and revisit what you'd like to review.</p>
+  <ul style="padding-left:1.2em"><li><b>Pick any course</b> and any section, in any order. Go back whenever you wish.</li><li><b>📖 Study</b>: after each answer you see why the right option is right and why every wrong option is wrong.</li><li><b>🪔 Review</b>: questions you'd like another look at are gathered gently here, and they clear as you get them right (${C.masteryStreak} times in a row).</li><li><b>Tazkiyah</b> has no quizzes or final: it uses notes, cards and reflection.</li><li>Sources: Sunnah.com for hadith, Quran.com for the Qur'an, Turath.io for classical books, and your class notes.</li></ul>
+  <p class="mut" style="font-size:.88rem">This app grows with our classes. Your progress is saved on this device only. If you added the app to your phone, close it fully and open it again to get the newest version. It is a private student study aid, not affiliated with Jannah Institute; see About.</p>`; }
 function home(){
-  shell(C.appName, duaCard()+hero()+examGuide()+`<div class="grid">`+
-    COURSES.map(c=>{ const s=courseStats(c); return `<button class="btn" data-c="${c.id}"><b>${c.icon||''} ${esc(c.name)}</b> <small>${esc(c.sub||'')}</small><div class="bar" style="margin:8px 0 4px"><i style="width:${pct(s.done,s.total)}%"></i></div><small>${s.done}/${s.total} attempted${s.drill?` · 🎯 ${s.drill} to drill`:''}</small></button>`; }).join('')+`</div>`, null, 'home');
+  const all=COURSES.flatMap(c=>c.items), lit=lightPct(all), ns=nextStep();
+  const dr=COURSES.map(c=>({c,n:c.items.filter(i=>inDrill(i.id)).length})).filter(x=>x.n);
+  const intro=heroHidden()?'':`<div class="card introbox"><b>Welcome, Dear Sister 🌿</b><p style="margin:.3em 0">Take it one small step at a time. There is no rush and no pressure.</p><div class="qact"><button class="btn s" id="rm">Read more</button><button class="btn s" id="hh">Got it, hide this</button></div></div>`;
+  const dr_html=dr.length?`<div class="card"><h2 style="margin-top:0">🪔 Worth another look</h2><p class="mut" style="margin-top:0">A few questions you may want to revisit. No rush, and they clear as you get them right.</p>${dr.map(x=>`<button class="btn" data-dr="${x.c.id}">${esc(x.c.name)} <small>${x.n} to revisit</small></button>`).join('')}</div>`:'';
+  shell('', `<a class="skip" href="#main">Skip to courses</a>
+  <div class="hero2"><div class="lampwrap">${lampSVG(lit,92,'h')}</div><h1>${esc(C.appName)}</h1><p class="mut" style="margin:0">Your calm space to learn, review and grow in light.</p><div class="mut" style="font-size:.85rem;margin-top:4px">Your lamp is ${lit}% lit. It only ever grows.</div></div>
+  <button class="next" id="nx"><small>Your next step</small><b>${esc(ns.label)}</b><span>${esc(ns.title)}</span></button>
+  ${intro}${heroHidden()?`<p class="mut"><a href="#" id="hs">Show the welcome note</a></p>`:''}
+  ${dr_html}
+  <h2 id="main">Your courses</h2><div class="grid">`+
+    COURSES.map(c=>{ const s=courseStats(c); const lp=lightPct(c.items); return `<button class="btn courseb" data-c="${c.id}"><span class="cl">${lampSVG(lp,34,'c'+c.id)}</span><span><b>${c.icon||''} ${esc(c.name)}</b> <small>${esc(c.sub||'')}</small><span class="bar" style="display:block;margin:8px 0 4px"><i style="width:${lp}%"></i></span><small>${lp}% lit · ${s.done} of ${s.total} tried</small></span></button>`; }).join('')+`</div>`
+  +`<div style="margin-top:14px">${duaCard()}</div>${examGuide()}`, null, 'home');
   $app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>course(b.dataset.c));
+  $app.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>drillList(b.dataset.dr));
+  document.getElementById('nx').onclick=ns.go;
+  const rm=document.getElementById('rm'); if(rm) rm.onclick=()=>openSheet('About this app',introText(),'Home');
   const hh=document.getElementById('hh'); if(hh) hh.onclick=()=>{ try{localStorage.setItem(HERO,'1');}catch(e){} home(); };
   const hs=document.getElementById('hs'); if(hs) hs.onclick=e=>{ e.preventDefault(); try{localStorage.removeItem(HERO);}catch(x){} home(); };
 }
