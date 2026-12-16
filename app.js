@@ -349,7 +349,8 @@ function deckPage(c, kind, title, intro, units, rerender){
         <div class="card deckcard"><div class="mut" style="font-size:.85rem;text-transform:uppercase;letter-spacing:.04em">${escH(k.u.head)} · point ${k.pi+1} of ${k.n}</div>
         <div style="white-space:pre-line;font-size:1.05rem;margin-top:8px">${escG(k.p)}</div>${k.u.src?`<p class="mut" style="font-size:.82rem;margin-top:10px">Source: ${escG(k.u.src)}</p>`:''}</div>
         <div class="qact"><button class="btn s" id="dk-b" ${i===0?'disabled':''}>← Back</button><button class="btn p" id="dk-n" ${i===cards.length-1?'disabled':''}>Next →</button></div>
-        <div class="qact"><button class="btn s" id="dk-s">⇤ Previous topic</button><button class="btn s" id="dk-t">Next topic ⇥</button></div>`;
+        <div class="qact"><button class="btn s" id="dk-s">⇤ Previous topic</button><button class="btn s" id="dk-t">Next topic ⇥</button></div>${i===cards.length-1?celebrate('Alhamdulillah, you reached the end')+`<button type="button" class="next" id="dk-end"><span style="opacity:.9;font-size:.85rem">Your next step</span><br><b>Back to ${escH(c.name)}</b></button>`:''}`;
+        const de=document.getElementById('dk-end'); if(de) de.onclick=()=>course(c.id);
         document.getElementById('dk-b').onclick=()=>{ if(i>0){i--;show();} };
         document.getElementById('dk-n').onclick=()=>{ if(i<cards.length-1){i++;show();} };
         document.getElementById('dk-t').onclick=()=>{ const u=cards[i].ui; const j=cards.findIndex(x=>x.ui>u); if(j>=0){i=j;show();} };
@@ -421,8 +422,13 @@ function companionsLearn(c){
 function drillList(cid){
   const cs = cid? COURSES.filter(c=>c.id===cid):COURSES;
   const items = cs.flatMap(c=>c.items.filter(i=>inDrill(i.id))).sort((a,b)=>st(b.id).w-st(a.id).w);
-  let b = items.length? `<button class="btn p" id="st">Start drill (${items.length})<br><small>Most-missed first</small></button><h2>Your weak spots</h2>`+items.slice(0,40).map(i=>`<div class="card"><span class="badge">${esc(COURSES.find(c=>c.id===i.course).name)}</span><span class="badge warn">missed ${st(i.id).w}×</span><div>${escH(i.q)}</div></div>`).join('') : `<div class="card">Nothing to drill right now. 🎉<br><span class="mut">Miss a question in Study and it will appear here. Progress is saved on this device only.</span></div>`;
-  shell(cid? COURSES.find(c=>c.id===cid).name+' · Drill':'Drill: all courses', b, cid? ()=>course(cid):home, 'drillall');
+  const nm=cid? COURSES.find(c=>c.id===cid).name:'all your courses';
+  let b=`<div class="hero2"><div class="lampwrap">${lampSVG(lightPct(cs.flatMap(c=>c.items)),70,'dl')}</div><h1>Worth another look</h1><p class="mut" style="margin:0">${items.length?`These questions tripped you up in ${esc(nm)}. They wait here, gently, until they feel familiar.`:'Nothing is waiting right now. When a question trips you up, it will wait here for a gentle second look.'}</p></div>`;
+  if(items.length){
+    b+=`<button type="button" class="next" id="st"><span style="opacity:.9;font-size:.85rem">Your next step</span><br><b>Look again at ${items.length} ${items.length===1?'question':'questions'}</b></button>`;
+    b+=`<details class="card"><summary><b>See the questions</b> <span class="mut">(tap to open)</span></summary>`+items.slice(0,40).map(i=>`<div class="card"><span class="badge">${esc(COURSES.find(c=>c.id===i.course).name)}</span><div>${escH(i.q)}</div></div>`).join('')+`</details>`;
+  } else b+=celebrate('Alhamdulillah, all clear');
+  shell(cid? COURSES.find(c=>c.id===cid).name+' · Worth another look':'Worth another look', b, cid? ()=>course(cid):home, 'drillall');
   if(items.length) document.getElementById('st').onclick=()=>session(null, items, false, ()=>drillList(cid), 'Drill');
 }
 function about(){
@@ -546,6 +552,9 @@ function shuffled(it){
   const wrong={}; for(const k in (it.wrong||{})) wrong[inv[+k]]=it.wrong[k];
   return Object.assign({},it,{opts:perm.map(o=>it.opts[o]), ans:it.ans.map(a=>inv[a]), wrong});
 }
+function celebrate(msg){
+  return `<div class="card celeb"><div class="mut" style="text-align:center;font-size:.85rem">${msg||'Alhamdulillah'}</div><div class="ar" lang="ar" dir="rtl" style="font-size:1.6em;text-align:center;margin:6px 0">رَّبِّ زِدْنِى عِلْمًا</div><div style="text-align:center"><b>rabbi zid'nī ʿil'man</b><br><i>"My Lord, increase me in knowledge."</i> <span class="mut">(Surah Ta-Ha, verse 114)</span></div></div>`;
+}
 function session(c, items, shuf, exit, mode, key){
   const shell=(...a)=>{ baseShell(...a); wireNav(); };
   let list, n=0; const results={};
@@ -560,7 +569,7 @@ function session(c, items, shuf, exit, mode, key){
   function clearPos(){ if(!key) return; delete pos[key]; if(pos.last&&c&&pos.last[c.id]===key) delete pos.last[c.id]; savePos(); }
   const right=()=>Object.values(results).filter(v=>v).length;
   const missedList=()=>list.filter((it,i)=>results[i]===false);
-  function navBar(){ return `<div class="row" style="margin:2px 0 8px"><button class="btn s" id="pv" ${n?'':'disabled'}>← Back</button><button class="btn s" id="sk2">Skip →</button><button class="btn s" id="so">↺ Start over</button></div>`; }
+  function navBar(){ return `<div class="qnav"><button type="button" class="qn" id="pv" ${n?'':'disabled'}>‹ Previous</button><button type="button" class="qn" id="sk2">Skip ›</button><button type="button" class="qn" id="so">↺ Start over</button></div>`; }
   function wireNav(){
     const pv=document.getElementById('pv'); if(!pv) return;
     pv.onclick=()=>{ if(n>0){ n--; show(); } };
@@ -570,7 +579,7 @@ function session(c, items, shuf, exit, mode, key){
   function show(){
     if(n>=list.length) return done();
     persist();
-    const it=list[n], head = navBar()+`<div class="mut" style="margin-bottom:4px">${mode} · ${n+1}/${list.length}${c?'':` · ${esc(COURSES.find(x=>x.id===it.course).name)}`}<div class="bar" style="margin-top:4px"><i style="width:${pct(n,list.length)}%"></i></div></div>`;
+    const it=list[n], head = `<div class="mut qhead">${mode==='Drill'?'Worth another look':'Study'} · ${n+1} of ${list.length}${c?'':` · ${esc(COURSES.find(x=>x.id===it.course).name)}`}<div class="bar" style="margin-top:4px"><i style="width:${pct(n,list.length)}%"></i></div></div>`+navBar();
     const tag = `<span class="badge">${esc(it.quiz)}</span>${it.quizNote?`<span class="badge warn">${esc(it.quizNote)}</span>`:''}`;
     if(it.t==='card') return card(it, head);
     if(it.t==='fill') return fill(it, head, tag);
@@ -644,13 +653,17 @@ function session(c, items, shuf, exit, mode, key){
     }; draw();
   }
   function done(){
-    clearPos(); const missed=missedList(), right_=right();
-    shell('Session complete', `<div class="card"><h2>${right_}/${list.length} correct (${pct(right_,list.length)}%)</h2><p class="mut">${missed.length? 'The '+missed.length+' you missed are saved in Drill.':'Clean sweep. Alhamdulillah!'}</p></div>`+
-      (missed.length? `<h3>Review the misses</h3>`+missed.map(m=>`<div class="card"><div class="mut">${esc(m.quiz)}</div><b>${escH(m.q)}</b><div class="explain">${esc(m.t==='mcq'||m.t==='multi'? m.ans.map(i=>L[i]+') '+m.opts[i]).join(' · '): m.answer)}<br><br>${escG(m.why||'')}</div></div>`).join(''):'')+
-      (list.some(hasH)?HFOOT:'')+`<div class="row"><button class="btn s" id="pv2">← Review last question</button><button class="btn s" id="so2">↺ Start over</button></div><div style="height:8px"></div><button class="btn p" id="ex">Back</button>`, null, null);
+    clearPos(); const missed=missedList(), right_=right(), mix=c?c.items:COURSES.flatMap(x=>x.items);
+    const title=mode==='Drill'?'Worth another look':'You finished';
+    shell(title, `<div class="hero2"><div class="lampwrap">${lampSVG(lightPct(mix),74,'dn')}</div><h1>Alhamdulillah, well done</h1><p class="mut" style="margin:0">You went through ${list.length} ${list.length===1?'question':'questions'}. ${right_} ${right_===1?'was':'were'} right the first time.</p><p class="mut" style="margin:6px 0 0">The more you learn, the more your light grows.</p></div>`
+      +celebrate('Say it with gratitude')
+      +(missed.length? `<button type="button" class="next" id="nxs"><span style="opacity:.9;font-size:.85rem">Your next step</span><br><b>Take a gentle second look at ${missed.length} ${missed.length===1?'question':'questions'}</b></button>`:`<button type="button" class="next" id="ex"><span style="opacity:.9;font-size:.85rem">Your next step</span><br><b>Back to ${c?escH(c.name):'home'}</b></button>`)
+      +(missed.length? `<details class="card"><summary><b>Read why, for the ${missed.length} to look at again</b> <span class="mut">(tap to open)</span></summary>`+missed.map(m=>`<div class="card"><div class="mut">${esc(m.quiz)}</div><b>${escH(m.q)}</b><div class="explain">${esc(m.t==='mcq'||m.t==='multi'? m.ans.map(i=>L[i]+') '+m.opts[i]).join(' · '): m.answer)}<br><br>${escG(m.why||'')}</div></div>`).join('')+`</details>`:'')
+      +(list.some(hasH)?HFOOT:'')+`<div class="row"><button class="btn s" id="pv2">‹ Last question</button><button class="btn s" id="so2">↺ Go again</button>${missed.length?`<button class="btn s" id="ex">Back</button>`:''}</div>`, null, null);
     document.getElementById('pv2').onclick=()=>{ n=list.length-1; show(); };
     document.getElementById('so2').onclick=()=>{ for(const k in results) delete results[k]; build(true); show(); };
-    document.getElementById('ex').onclick=exit;
+    const ex=document.getElementById('ex'); if(ex) ex.onclick=exit;
+    const nxs=document.getElementById('nxs'); if(nxs) nxs.onclick=()=>session(c, missed, true, exit, 'Drill');
   }
   show();
 }

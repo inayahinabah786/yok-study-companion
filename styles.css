@@ -115,3 +115,10 @@ details.morewrap>summary{cursor:pointer}
 .chip:focus-visible{outline:3px solid #F2B84B;outline-offset:2px}
 .cdoor small{font-weight:400}
 .next .btn.p{margin:0}
+.qnav{display:flex;justify-content:space-between;gap:6px;margin:2px 0 10px}
+.qn{flex:0 1 auto;border:0;background:transparent;color:#3A5A88;font:inherit;font-size:.9rem;font-weight:600;padding:10px 8px;min-height:44px;border-radius:10px;cursor:pointer}
+.qn:disabled{opacity:.35;cursor:default}
+.qn:focus-visible{outline:3px solid #F2B84B;outline-offset:2px}
+.qhead{margin-bottom:0}
+.celeb{border-color:var(--acc);background:#FFFDF6}
+button.next{display:block;width:100%;text-align:center;font:inherit;border:0;cursor:pointer;margin:12px 0}
