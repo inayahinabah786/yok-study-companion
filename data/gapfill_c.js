@@ -62,9 +62,9 @@ E('es_f6',`The 15 places of sujud al-tilawah`,`The class text counts 15 places, 
 addNotes('fiqh',[
 N('fes','Essential surahs for Fiqh','The verses the class used as proof',
 `• Surah Al-Ma'idah 5:6: the five fara'id of wudu'.
-• Surah An-Nisa' 4:43: why scholars differ (qur', lamastum) and tayammum.
-• Surah Al-Baqarah 2:238: the middle prayer ('Asr). 2:239 and Surah An-Nisa' 4:102: the fear prayer.
-• Surah An-Nahl 16:43: asking the people of knowledge (taqlid for the layperson).
+• Surah An-Nisa' 4:43: the verse of tayammum (dry ablution with clean earth when water is unavailable or harmful). The word lamastum ("you touched women") is why scholars differ on whether touching breaks wudu.
+• Surah Al-Baqarah 2:238: "maintain the prayers and the middle prayer", which is 'Asr. 2:239 and Surah An-Nisa' 4:102: the fear prayer (prayer in danger or during fighting).
+• Surah An-Nahl 16:43: "ask the people of the message if you do not know": the proof that a person who does not know should ask those who know (taqlid for the layperson).
 • Surah An-Nisa' 4:83: istinbat. Surah Hud 11:91 and Surah An-Nisa' 4:78: the meaning of fiqh. Surah Al-Jathiyah 45:18: shari'ah.
 • Sujud al-tilawah: 15 places in 14 surahs (al-Hajj has two); see the card.`,
 'Fiqh class guides and quizzes')
