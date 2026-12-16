@@ -15,13 +15,13 @@ N('h02','Al-Nawawi, Ibn Rajab and the Forty','The author and the commentary',
 `• Imam al-Nawawi (631-675 AH, from Nawa; many sources say 676): studied in Damascus, taught without pay, never married. His Arba'in holds 42 hadith; he left out the chains.
 • Growth: Ibn al-Salah dictated 26 universal hadith; al-Nawawi expanded to 42; Ibn Rajab added 8 (50) and wrote the commentary.
 • Ibn Rajab al-Hanbali (736-795 AH): student of Ibn al-Qayyim; commentary Jami' al-'Ulum wa al-Hikam. "Al-Hanbali" names his school of law.
-• Jawami' al-kalim: the Prophet's ﷺ gift of saying much in few words (Bukhari 7013).
+• Jawami' al-kalim ("comprehensive words") is the Prophet's ﷺ gift of saying a great deal in very few words (Sahih al-Bukhari 7013). The Forty Hadith are examples: each is short but opens a whole area of religion.
 • Al-Bukhari came from Bukhara and Muslim from Nishapur: great scholars came from outside the Arab heartland.`,
 'Finals review sheet, section 2'),
 N('h03','Hadith 1: Actions are by intentions','Narrator: Umar ibn al-Khattab (Bukhari 1; Muslim 1907)',
-`• Al-Shafi'i: one third of all knowledge. Al-Bukhari opened his Sahih with it.
+`• Imam al-Shafi'i (the founder of the Shafi'i school) said Hadith 1 ("Actions are by intentions") is one third of all knowledge. Imam al-Bukhari opened his Sahih with this hadith.
 • Niyyah: purpose and will. It separates worship from habit and one act of worship from another, and settles who it is for.
-• Fiqh asks if the act is valid; tazkiyah asks if it is sincere and accepted.
+• The difference between fiqh and tazkiyah: fiqh (the law) asks whether the act is valid, for example whether the prayer was done correctly. Tazkiyah (purification of the soul) asks whether it was sincere and accepted by Allah.
 • Salaf: "actions" is broad, so habits can be rewarded; later scholars: only acts needing intention. Mu'adh hoped for reward for his sleep as for his night prayer (Bukhari 4341).
 • Mixed intentions (Ibn Rajab): purely for show = rejected; a passing thought of showing off that is pushed away does no harm; a permissible second motive does not cancel reward if pleasing Allah stays the main motive.
 • Riya' is minor shirk. Intention is in the heart; saying it aloud is not required (recommended in the Shafi'i school). Avoid waswasah.
@@ -38,7 +38,7 @@ N('h04','Hadiths 2-3: Jibril and the five pillars','Narrators: Umar (Muslim 8); 
 'Finals review sheet, section 5'),
 N('h05','Hadith 4: The decree and final deeds','Narrator: Abdullah ibn Mas\'ud (Bukhari 3208; Muslim 2643)',
 `• Nutfah (days 1-40), 'alaqah (41-80), mudghah (81-120). After 120 days the angel breathes in the soul and writes four things: provision, lifespan, deeds, wretched or fortunate.
-• Wretched/fortunate refers to the Hereafter, not comfort in this life.
+• In Hadith 4, "wretched" and "fortunate" refer to a person's end in the Hereafter, not to comfort or hardship in this life.
 • "Act, for everyone is eased toward what he was created for": not an excuse to stop working or sin.
 • Deeds are judged by endings (Bukhari 6607). No one enters Paradise by deeds alone but by Allah's mercy. Ask for husn al-khatimah.
 • Qadar: nothing is outside Allah's knowledge and will; people still have real, limited choice and are responsible.
@@ -60,7 +60,7 @@ N('h07','Hadith 7: The religion is nasihah','Narrator: Tamim al-Dari (Muslim 55)
 • Qadi 'Iyad (al-Shifa): 13 signs of loving the Prophet ﷺ, e.g. following him, mentioning him often, longing to meet him, loving those he loved, love of the Qur'an, compassion for the Ummah.`,
 'Finals review sheet, section 8'),
 N('h08','Hadith 8: Sanctity of life and property','Narrator: Abdullah ibn Umar (Bukhari 25; Muslim 22)',
-`• Uqatil (not aqtul): two-sided fighting, not "to kill".
+`• "I have been commanded to fight (uqātil) the people..." (Hadith 8). The Arabic verb uqātil is a two-sided form meaning fighting against those who fight you; it is not aqtul, "to kill". So the hadith does not mean killing people simply for being non-Muslim.
 • "The people" is specific: the hostile Quraysh who blocked the message. "No compulsion in religion" (2:256).
 • After shahadah, prayer and zakah, blood and property are inviolable ('ismah); "their reckoning is with Allah". Ahl al-Qiblah (Bukhari 391).
 • Rules of war: fight those who fight you without transgressing (2:190); no killing women and children (Bukhari 3015; Muslim 1744); no killing hired workers (Abu Dawud 2669).
@@ -69,8 +69,8 @@ N('h08','Hadith 8: Sanctity of life and property','Narrator: Abdullah ibn Umar (
 N('h09','Hadiths 9-10: Commands, prohibitions, pure provision','Narrator: Abu Hurayrah (Bukhari 7288; Muslim 1337; Muslim 1015)',
 `• Hadith 9: prohibitions are absolute ("avoid"); commands "as much as you are able". Leaving haram comes first because sin spoils worship.
 • Occasion: a man asked "Every year?" about Hajj. Excessive questioning burdened Bani Isra'il with the cow (2:67-71).
-• Default in worship is prohibition; in dealings, permission.
-• Al-mujahirun: all my Ummah forgiven except those who make sins public (Bukhari 6069). Not muhajirun (emigrants).
+• Rule of thumb from Hadiths 9 and 10: in acts of worship the default is prohibition (do only what the Prophet ﷺ taught); in dealings and everyday matters the default is permission (everything is allowed unless it is forbidden).
+• Hadith (Sahih al-Bukhari 6069): all of my Ummah will be forgiven except al-mujahirun, those who make their sins public by announcing them openly. Do not confuse it with al-muhajirun, the emigrants who left Makkah for Madinah.
 • Hadith 10: Allah is Tayyib and accepts only what is tayyib (food, wealth, beliefs, deeds, speech, hearts). Halal is the baseline; tayyib adds wholesome and ethical.
 • The traveller's du'a: helped by long travel, dishevelled and dusty, raised hands, "Ya Rabb"; blocked by food, drink, clothing from haram.`,
 'Finals review sheet, section 10'),
@@ -79,14 +79,14 @@ N('h10','Hadiths 11-12: Doubt; what does not concern you','Narrators: al-Hasan i
 • Levels of wara': leave the doubtful; leave some permissible things that may lead to it; leave some halal out of extra caution.
 • Balance: certainty is not removed by doubt. Wara' is a personal discipline, not to impose on others.
 • Hadith 12: leaving what does not concern you is part of the husn of one's Islam (gossip, prying, endless scrolling). Graded hasan by al-Nawawi; sunnah.com shows Da'if for Tirmidhi 2317 and Ibn Majah 3976 (Darussalam), so check with the TA how to answer.
-• The four hadith of adab (Ibn Abi Zayd al-Qayrawani): Hadiths 15, 12, 16, 13.`,
+• The four hadith of adab (good manners) according to Ibn Abi Zayd al-Qayrawani, a scholar of the Maliki school, are Hadiths 15, 12, 16 and 13 of the Forty: speak good or keep silent, leave what does not concern you, do not get angry, and love for your brother what you love for yourself.`,
 'Finals review sheet, section 11'),
 N('h11','Hadith 13: Love for your brother what you love for yourself','Narrator: Anas ibn Malik (Bukhari 13; Muslim 45)',
-`• Anas served the Prophet ﷺ for ten years.
+`• The narrator of Hadith 13, Sayyiduna Anas ibn Malik (raḍiyAllāhu ʿanhu), served the Prophet ﷺ for ten years, so he saw his character up close.
 • Three levels: protect others from your harm; wish them good and make du'a; ithar (prefer them over yourself in worldly matters).
 • The good wished for others is above all guidance and salvation.
 • Hasad wishes a blessing removed (haram); ghibtah wishes the same good for oneself (praiseworthy in religion).
-• Tadarruj (gradualism): belief came before rulings on alcohol and zina ('A'ishah, Bukhari 4993).`,
+• Tadarruj (gradualism): Allah taught the religion step by step. Belief in Allah and the Hereafter came first, and only later the rulings on alcohol and zina (unlawful sex), as Sayyidatuna ʿAishah (raḍiyAllāhu ʿanha) explained (Sahih al-Bukhari 4993). This is a model for how we teach and change habits.`,
 'Finals review sheet, section 12'),
 N('h12','Hadith 14: Sanctity of a Muslim\'s life','Narrator: Abdullah ibn Mas\'ud (Bukhari 6878; Muslim 1676)',
 `• Three exceptions: the married adulterer, a life for a life, one who leaves the religion and the community.

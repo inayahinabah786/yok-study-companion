@@ -21,7 +21,7 @@ AT2(5,'إبليس / شيطان',"Iblīs and shayṭān","Iblis is the proper nam
 ]);
 addNotes('aqeedah',[
 {id:'ag1',title:'Structure of the Matn and how to study it',sub:'Class Sep 8, Sep 15, Oct 20',src:'Aqeedah class notes',body:`• Structure (Oct 20): Matn 1-39 describe Allah Himself. From Matn 40 the creed moves to the Prophet ﷺ and the Qur'an. The Qur'an was sent to replace the earlier scriptures, which were for a specific people, time and place; the Qur'an is for all times and places.
-• Aqeedah is what I believe; shari'ah is what I practise; there is no shari'ah without aqeedah (Sep 8).
+• Aqeedah (creed) is what I believe. Shari'ah (the practice side of religion: prayer, zakah, fasting, Hajj, dealings and conduct) is what I practise. There is no shari'ah without aqeedah, because practice has no meaning without the belief behind it.
 • A way class suggested to study each matn: write the matn, one verse for it and one example from your life; then highlight and review only what you highlighted.
 • Exam answers: answer the question, bring the proofs, and stop. Extras cost time, add writing and add mistakes (Nov 10).
 • Why "We" and "He" for Allah? "We" is the plural of majesty and does not mean more than one God. "Huwa" is grammatical gender, not a statement that Allah is male (Oct 27).`},
@@ -34,14 +34,14 @@ addNotes('aqeedah',[
 • Major and minor sins: Surah An-Nisa' 4:31 (avoid the major sins and the lesser ones are removed). The top three, shirk, killing and zina, in Surah Al-Furqan 25:68-70, with repentance in 25:70-71. Intentional killing of a believer: 4:93. Minor sins are also expiated by prayer to prayer, Jumu'ah to Jumu'ah, and charity.
 • Ahl al-Sunnah: a Muslim who commits a major sin is not a kafir, may be punished, but does not stay forever; their faith is weakened.
 • Intercession of anyone does not benefit a non-Muslim parent: "if anybody would have done it, it would have been the Rasul for his uncle. Memorize this." (Nov 10)
-• The great intercession is al-Maqam al-Mahmud, Surah Al-Isra' 17:79.`},
+• The Great Intercession is the Prophet's ﷺ intercession on the Day of Judgment, when people are waiting and ask him to plead so that judgment can begin. It is the 'praised station' (al-Maqam al-Mahmud) promised in Surah al-Isra' 17:79 (Sahih al-Bukhari 4712).`},
 {id:'ag4',title:'Qadar: further points from classes 12 and 13',sub:'Matn 85-91 (class Dec 2 and Dec 9)',src:'Aqeedah class notes',body:`• Qadar is not an excuse for sin and it is not fatalism: Allah gave us limited agency, and reward and punishment follow our choices (Dec 2).
 • Qadar is part of faith in Allah's names and attributes. Allah is beyond time and place and is the Creator of both. The unseen (ghayb) is whatever is hidden in time or place (Dec 9).
-• The Prophet ﷺ himself did not know the unseen except what Allah told him: 7:188.
+• Only Allah knows the unseen (ghayb). The Prophet ﷺ himself did not know it except what Allah told him, as Surah al-A'raf 7:188 says.
 • "From the evil of what He created" (113:2): we do not attribute evil to Allah. Names such as al-Qahhar, al-Muntaqim and al-'Adl teach us our servitude.
 • Two wills: the will built into the universe (kawniyyah) and the legislating will (shar'iyyah). Allah does not approve disbelief, and He does not like corruption (fasad), whether in nature or in legislation. Class cited Ibn al-Qayyim: the purpose of the Shari'ah is to bring the greatest benefit in this world and the next.
-• Rabbani: one who connects himself to the Lord and submits his will to Allah's will.
-• "I seek refuge in You from You": taking refuge in Allah's mercy from His punishment.
+• Rabbani (from rabb, Lord): one who connects himself to his Lord and submits his own will to Allah's will, so he is high in rank. (From the class notes; not in the finals handout, so treat the wording as unverified.)
+• "I seek refuge in You from You" is a phrase from the Prophet's ﷺ du'a. It means taking refuge in Allah's mercy from His punishment: there is nowhere to flee from Allah except to Him.
 • Do not look for signs in dreams or coincidences to decide matters. Look to what Islam told you to look at: religion, health and character (Dec 9).`},
 {id:'ag5',title:'The covenant (mithaq) and further proofs of universality',sub:'Class Dec 2 and Nov 17',src:'Aqeedah class notes',body:`• Covenants mentioned in class: Surah Al-Ahzab 33:7 (a solemn covenant taken from the prophets, including Nuh, Ibrahim, Musa, 'Isa and the Prophet ﷺ), Surah Ta-Ha 20:115 (the promise taken from Adam), and Surah Al-A'raf 7:172 (the covenant from the descendants of Adam).
 • Further proof of universality: the Farewell Pilgrimage sermon as evidence of the equality of mankind, along with the proofs already in the Universality note.
