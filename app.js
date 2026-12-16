@@ -150,7 +150,7 @@ function home(){
   const intro=heroHidden()?'':`<div class="card introbox"><b>Welcome, Dear Sister 🌿</b><p style="margin:.3em 0">Take it one small step at a time. There is no rush and no pressure.</p><div class="qact"><button class="btn s" id="rm">Read more</button><button class="btn s" id="hh">Got it, hide this</button></div></div>`;
   const dr_html=dr.length?`<div class="card"><h2 style="margin-top:0">🪔 Worth another look</h2><p class="mut" style="margin-top:0">A few questions you may want to revisit. No rush, and they clear as you get them right.</p>${dr.map(x=>`<button class="btn" data-dr="${x.c.id}">${esc(x.c.name)} <small>${x.n} to revisit</small></button>`).join('')}</div>`:'';
   shell('', `<a class="skip" href="#main">Skip to courses</a>
-  <div class="hero2"><div class="lampwrap">${lampSVG(lit,92,'h')}</div><h1>${esc(C.appName)}</h1><p class="mut" style="margin:0">Your calm space to learn, review and grow in light.</p><div class="mut" style="font-size:.9rem;margin-top:4px">The more you learn, the more your light grows.${lit>0?` Your lamp is ${lit}% full.`:''}</div></div>
+  <div class="hero2"><div class="lampwrap">${lampSVG(lit,92,'h')}</div><h1>${esc(C.appName)}</h1><p class="mut" style="margin:0">Your calm space to learn, review and grow in light.</p><div class="mut" style="font-size:.9rem;margin-top:4px">The more you learn, the more your light grows.<br>${lit>0?`Your lamp is ${lit}% full.`:'Your lamp is ready to be lit.'}</div></div>
   <button class="next" id="nx"><small>Your next step</small><b>${esc(ns.label)}</b><span>${esc(ns.title)}</span></button>
   ${duaCard()}
   ${intro}${heroHidden()?`<p class="mut"><a href="#" id="hs">Show the welcome note</a></p>`:''}
