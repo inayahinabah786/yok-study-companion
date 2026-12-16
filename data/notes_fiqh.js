@@ -213,7 +213,7 @@ N('f11','Class 24 · What is allowed, disliked and invalidating; missed, sick, f
 DISLIKED (makruhat): fidgeting, hands on the hips, raising the eyes, closing the eyes without need, covering the mouth, praying when food is served or when needing the toilet, sadl (letting the garment hang to the ground). No sin; rewarded for leaving.
 INVALIDATING (mubtilat): eating or drinking, speaking, excessive movement ('amal kathir), omitting a pillar or condition on purpose, laughing aloud (Hanafi: it also breaks wudu).
 
-MISSED PRAYERS (qada'): all four schools say a missed fard must be made up (Bukhari 597). In the textbook, Sabiq leans to the view of Ibn Hazm and Ibn Taymiyyah that a deliberately missed prayer cannot be made up. Class: it is safer to make it up.
+MISSED PRAYERS (qada'): all four schools say a missed fard must be made up (Bukhari 597). In the textbook, Sabiq gives at length the view that a deliberately missed prayer cannot be made up and, as read in class, seems to favor it. Class: it is safer to make it up.
 THE SICK: stand, then sit, then on the side, then on the back (Bukhari 1117). The prayer is never dropped while conscious.
 FEAR PRAYER (salat al-khawf, 4:102, 2:239): four becomes two; Maghrib stays three. In extreme fear: walking or riding.
 QASR (shortening): Hanafi obligatory; Maliki stressed sunnah; Hanbali and Shafi'i preferred. Class distance: about 48 miles. Duration: majority 4 days, Hanafi 15 days, Ibn Taymiyyah no limit. It starts on leaving the city.
