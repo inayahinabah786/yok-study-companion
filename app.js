@@ -79,18 +79,25 @@ function examGuide(){
 // ---- Du'a card with Listen and learn (word audio from Quran.com, Alafasy; texts checked on Quran.com) ----
 const DUA_WORDS=[{ar:'وَقُل',tr:'waqul',en:'and say',f:'016'},{ar:'رَّبِّ',tr:'rabbi',en:'My Lord',f:'017'},{ar:'زِدْنِى',tr:"zid'nī",en:'increase me',f:'018'},{ar:'عِلْمًا',tr:"ʿil'man",en:'in knowledge',f:'019'}];
 let duaAudio=null, duaRun=0;
-function duaStop(){ duaRun++; if(duaAudio){ try{duaAudio.pause();}catch(e){} duaAudio=null; } document.querySelectorAll('.dw.on').forEach(x=>x.classList.remove('on')); document.querySelectorAll('[data-ll="listen-ar"]').forEach(x=>x.textContent='🔊 Hear it word by word'); document.querySelectorAll('[data-ll="verse"]').forEach(x=>x.textContent='🎧 Hear the whole verse'); }
-function duaPlay(idx){ // idx: one word, or -1 for all four words in turn
-  duaStop(); const run=++duaRun, Q=[]; const ar=i=>({u:'https://audio.qurancdn.com/wbw/020_114_'+DUA_WORDS[i].f+'.mp3',w:i});
-  if(idx<0){ DUA_WORDS.forEach((x,i)=>Q.push(ar(i))); document.querySelectorAll('[data-ll="listen-ar"]').forEach(x=>x.textContent='⏹ Stop'); } else Q.push(ar(idx));
-  (function next(k){
-    if(run!==duaRun) return; if(k>=Q.length){ duaStop(); return; }
-    const q=Q[k]; document.querySelectorAll('.dw').forEach(x=>x.classList.toggle('on',+x.dataset.i===q.w));
-    const au=new Audio(q.u); duaAudio=au;
-    au.onended=()=>setTimeout(()=>next(k+1),250);
-    au.onerror=()=>{ duaStop(); document.querySelectorAll('.dmsg').forEach(x=>x.textContent='The audio could not load. The words above are still here to read.'); };
-    au.play().catch(()=>{ duaStop(); document.querySelectorAll('.dmsg').forEach(x=>x.textContent='Tap again to start the audio.'); });
-  })(0);
+function duaStop(){ duaRun++; clearInterval(duaTimer); if(duaAudio){ try{duaAudio.pause();}catch(e){} duaAudio=null; } document.querySelectorAll('.dw.on').forEach(x=>x.classList.remove('on')); document.querySelectorAll('[data-ll="listen-ar"]').forEach(x=>x.textContent='🔊 Hear it word by word'); document.querySelectorAll('[data-ll="verse"]').forEach(x=>x.textContent='🎧 Hear the whole verse'); }
+// Word timings (ms) for Ta-Ha 20:114 in the al-Afasy recitation, from the Quran.com segments API (words 14-17 of the verse).
+const DUA_SEG=[[13640,14330],[14340,14970],[14980,15970],[15980,17270]];
+let duaTimer=null;
+function duaPlay(idx){ // idx: one word, or -1 for all four words in turn. One recording, so tiles and sound always match.
+  duaStop(); const run=++duaRun;
+  const from=idx<0?0:idx, to=idx<0?DUA_SEG.length-1:idx, t0=DUA_SEG[from][0], t1=DUA_SEG[to][1]+120;
+  if(idx<0) document.querySelectorAll('[data-ll="listen-ar"]').forEach(x=>x.textContent='⏹ Stop');
+  const au=new Audio('https://verses.quran.com/Alafasy/mp3/020114.mp3'); duaAudio=au;
+  const fail=m=>{ duaStop(); document.querySelectorAll('.dmsg').forEach(x=>x.textContent=m); };
+  au.onerror=()=>fail('The audio could not load. The words above are still here to read.');
+  let started=false;
+  const go=()=>{ if(started||run!==duaRun) return; started=true; try{au.currentTime=t0/1000;}catch(e){}
+    au.play().catch(()=>fail('Tap again to start the audio.'));
+    clearInterval(duaTimer); duaTimer=setInterval(()=>{ if(run!==duaRun){ clearInterval(duaTimer); return; }
+      const t=au.currentTime*1000; let w=from; for(let i=from;i<=to;i++) if(t>=DUA_SEG[i][0]-30) w=i;
+      document.querySelectorAll('.dw').forEach(x=>x.classList.toggle('on',+x.dataset.i===w));
+      if(t>=t1||au.ended){ clearInterval(duaTimer); duaStop(); } },40); };
+  au.addEventListener('loadedmetadata',go); au.addEventListener('canplay',go); au.load();
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-ll]'); if(!b) return; const k=b.dataset.ll;
