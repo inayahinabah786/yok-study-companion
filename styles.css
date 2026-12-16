@@ -74,3 +74,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .sheet-body{position:absolute;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;background:var(--card);border-top:3px solid var(--coral);border-radius:20px 20px 0 0;padding:16px 16px 28px;box-shadow:0 -8px 24px rgba(0,0,0,.2)}
 .pillbtn{background:var(--acc2);color:var(--ink);border:0;border-radius:20px;padding:8px 14px;font:inherit;cursor:pointer;min-height:40px}
 body.sheet-open{overflow:hidden}
+
+.comingup{border-color:var(--acc);background:var(--acc2)}.comingup .nh{font-weight:700;font-size:1.05rem;margin-bottom:4px}.comingup ul{margin:4px 0 0 18px;padding:0}.comingup li{margin:5px 0}

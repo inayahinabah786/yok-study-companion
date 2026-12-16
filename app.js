@@ -137,11 +137,14 @@ function course(id){
   const c = COURSES.find(x=>x.id===id), s=courseStats(c);
   const resumeTxt=z=>{ const p=pos[c.id+':'+z]; return p&&p.n>0&&p.n<p.ids.length? `<br><span class="badge">▶ resume at question ${p.n+1} of ${p.ids.length}</span>`:''; };
   let b = c.blurb?`<p class="mut">${esc(c.blurb)}</p>`:'';
-  if(c.notice) b += `<div class="notice" role="note"><div class="nh"><span class="ni">🎯</span> ${esc(c.notice.h)}</div><ul>${c.notice.t.map(x=>`<li>${escH(x)}</li>`).join('')}</ul></div>`;
   const lastKey=pos.last&&pos.last[c.id], lp=lastKey&&pos[lastKey];
   if(lp&&lp.n>0&&lp.n<lp.ids.length){ const lz=lastKey.split(':')[1]; const zt=(c.quizzes||[]).find(q=>q.id===lz); b += `<button class="btn p" data-z="${lz}">▶ Continue where you left off<br><small>${esc(zt?zt.title:lz==='all'?'Mix everything':lz==='cards'?'Flashcards':lz==='know'?"Shaykah's Must Knows":lz==='defs'?'Definitions':lz)} · question ${lp.n+1} of ${lp.ids.length}</small></button>`; }
-  if(c.updated) b += `<p class="mut">Covers: ${esc(c.updated)}</p>`;
-  if(EXAMS[c.id]) b += `<p class="mut">📝 Final exam: <b>${EXAMS[c.id]}</b>, 9:00 to 11:00 AM CT (alternative 6 PM CT).</p>`;
+  if(c.id!=='companions'){
+    const today=new Date().toISOString().slice(0,10), up=((YOK.upcoming||{})[c.id]||[]).filter(u=>!u.date||u.date>=today);
+    const fin=EXAMS[c.id]?`<li>📝 <b>Final exam</b>: ${EXAMS[c.id]}, 9:00 to 11:00 AM CT (alternative time 6 PM CT)</li>`:(c.id==='tazkiyah'?`<li>📝 <b>No final exam</b>: assessed through assignments</li>`:'');
+    b += `<div class="card comingup"><div class="nh">📅 Coming up</div><ul>${up.length?up.map(u=>`<li><b>${esc(u.title)}</b> · ${esc(u.when)}${u.scope?`<br><span class="mut">${esc(u.scope)}</span>`:''}</li>`).join(''):`<li>Quiz or assignment: <span class="mut">not announced yet</span></li>`}${fin}</ul></div>`;
+  }
+  if(c.notice) b += `<div class="notice" role="note"><div class="nh"><span class="ni">🎯</span> ${esc(c.notice.h)}</div><ul>${c.notice.t.map(x=>`<li>${escH(x)}</li>`).join('')}</ul></div>`;
   const isPrac=z=>z.id==='w'||z.id==='d'||/p$/.test(z.id);
   const qBtn=z=>`<button class="btn" data-z="${z.id}"><b>${escH(z.title)}</b> <small>${z.qs.length} questions</small><br><small>${escG(z.scope||'')}</small>${resumeTxt(z.id)}${z.note?`<br><span class="badge warn">${escG(z.note)}</span>`:''}</button>`;
   const past=(c.quizzes||[]).filter(z=>!isPrac(z)), prac=(c.quizzes||[]).filter(isPrac);
