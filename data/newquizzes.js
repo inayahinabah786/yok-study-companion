@@ -3,7 +3,7 @@
 // Questions come from the quiz forms only; no names, IDs or personal answers are stored here.
 (function(){
 const NOTE='Answer key not released yet. Answers derived from class guides and handouts.';
-const H6='Hadith guide 06 (Hadith 7)', H7='Hadith guide 07 (Hadiths 9-10)', H6b='Hadith guide 06 (Hadith 8)', H8='Hadith guide 08 (Hadiths 11-12)', H9='Hadith guide 09 (Hadiths 13-14)';
+const H6='Hadith class(Hadith 7)', H7='Hadith class(Hadiths 9-10)', H6b='Hadith class(Hadith 8)', H8='Hadith class(Hadiths 11-12)', H9='Hadith class(Hadiths 13-14)';
 const FQ='Fiqh finals handout (voluntary prayers and the description of the prayer)';
 
 const hq4=Q('q4','Quiz 4','Hadiths 7 to 10: sincerity, the sanctity of a Muslim, the forbidden and the commanded, pure food (open book)',[
@@ -107,22 +107,22 @@ M("Which of the following is an obligatory act (rukn) of prayer?",["Saying \"Ami
  {0:"Amin is a sunnah, not a pillar.",2:"Qunut is part of witr and is not a pillar of every prayer.",3:"Not an obligation; the pillars are the opening takbir, standing, Fatihah, ruku', i'tidal, sujud and so on."},FQ,NOTE),
 M("According to the Sunnah, how many salams are preferred at the end of prayer?",["one","two","three","none"],[1],
  "Two taslims, right and left, are the sunnah for ending the prayer.",
- {0:"One is permitted by some but the preferred practice is two.",2:"No such practice.",3:"The prayer is ended with salam."},'Fiqh guide 13-14 (Week 7 slides; Fiqh us-Sunnah vol. 1)',NOTE+' Checked in the class guide: the first salam is the pillar and the second is sunnah; Fiqh us-Sunnah (vol. 1, pp. 107-108) says one is obligatory and two are sunnah. Hanbali counts both as pillars.'),
+ {0:"One is permitted by some but the preferred practice is two.",2:"No such practice.",3:"The prayer is ended with salam."},'Fiqh class(Week 7 slides; Fiqh us-Sunnah vol. 1)',NOTE+' Checked in the class guide: the first salam is the pillar and the second is sunnah; Fiqh us-Sunnah (vol. 1, pp. 107-108) says one is obligatory and two are sunnah. Hanbali counts both as pillars.'),
 M("Witr prayer is:",["Obligatory for all Muslims","Sunnah mu'akkadah according to the majority","Only for Ramadan","Optional and rarely performed"],[1],
  "Witr is sunnah mu'akkadah for the majority; the Hanafi school says wajib. Its time is from 'Isha until true dawn, best in the last third of the night.",
  {0:"Not fard; the Hanafi view is wajib, not obligatory like the five.",2:"It is prayed all year.",3:"It is emphasized, never rarely performed."},FQ,NOTE+' Hanafi differs (wajib).'),
 M("The Prophet ﷺ used to say \"Subhana Rabbiyal-'Azim\" in:",["Qiyam","Ruku'","Sujud","Tashahhud"],[1],
  "In ruku': \"Subhana Rabbiyal-'Azim\" (Glory be to my Lord, the Most Great).",
- {0:"Qiyam has the recitation.",2:"Sujud has Subhana Rabbiyal-A'la.",3:"Tashahhud has the testimony."},'Fiqh guide 13-14 (Week 7 slides; Fiqh us-Sunnah vol. 1)',NOTE+' Checked in the class guide (Week 7 slides, Fiqh us-Sunnah vol. 1, pp. 124, 127): Subhana Rabbiyal-Azim in ruku, 3 times.'),
+ {0:"Qiyam has the recitation.",2:"Sujud has Subhana Rabbiyal-A'la.",3:"Tashahhud has the testimony."},'Fiqh class(Week 7 slides; Fiqh us-Sunnah vol. 1)',NOTE+' Checked in the class guide (Week 7 slides, Fiqh us-Sunnah vol. 1, pp. 124, 127): Subhana Rabbiyal-Azim in ruku, 3 times.'),
 M("The phrase \"Subhana Rabbiyal-A'la\" is said during:",["Ruku'","Sujud","Sitting","Tashahhud"],[1],
  "In sujud: \"Subhana Rabbiyal-A'la\" (Glory be to my Lord, the Most High).",
- {0:"Ruku' has Subhana Rabbiyal-'Azim.",2:"Not said in sitting.",3:"Tashahhud has the testimony."},'Fiqh guide 13-14 (Week 7 slides; Fiqh us-Sunnah vol. 1)',NOTE+' Checked in the class guide (Week 7 slides, Fiqh us-Sunnah vol. 1, pp. 124, 127): Subhana Rabbiyal-A\'la in sujud, 3 times.'),
+ {0:"Ruku' has Subhana Rabbiyal-'Azim.",2:"Not said in sitting.",3:"Tashahhud has the testimony."},'Fiqh class(Week 7 slides; Fiqh us-Sunnah vol. 1)',NOTE+' Checked in the class guide (Week 7 slides, Fiqh us-Sunnah vol. 1, pp. 124, 127): Subhana Rabbiyal-A\'la in sujud, 3 times.'),
 M("Saying \"Allahu Akbar\" when moving from one position to another is:",["Obligatory","Sunnah","Optional","Preferred"],[1],
  "The takbir at each movement is among the sunan of the prayer (only the opening takbir is a pillar).",
  {0:"Only the opening takbir (takbirat al-ihram) is a pillar.",2:"It is emphasized in the Sunnah, not merely optional.",3:"The category is sunnah."},FQ,NOTE),
 M("The minimum number of times to say \"Subhanallah\" (tasbih) in ruku' or sujud is:",["one","three","five","ten"],[0],
  "The minimum is one; three is better.",
- {1:"Three is recommended but not the minimum.",2:"Not the minimum.",3:"Not the minimum."},'Fiqh guide 13-14 (Week 7 slides; Fiqh us-Sunnah vol. 1)',NOTE+' Fiqh us-Sunnah (vol. 1, p. 127): at-Tirmidhi says scholars prefer at least three; according to the majority one glorification is the minimum that suffices.'),
+ {1:"Three is recommended but not the minimum.",2:"Not the minimum.",3:"Not the minimum."},'Fiqh class(Week 7 slides; Fiqh us-Sunnah vol. 1)',NOTE+' Fiqh us-Sunnah (vol. 1, p. 127): at-Tirmidhi says scholars prefer at least three; according to the majority one glorification is the minimum that suffices.'),
 M("Reciting loudly is sunnah in:",["All prayers","Zuhr and 'Asr","Fajr, first two of Maghrib, and first two of 'Isha","None"],[2],
  "Loud recitation: Fajr, the first two rak'ahs of Maghrib and 'Isha, Jumu'ah, the two Eids, the eclipse and rain prayers.",
  {0:"Zuhr and 'Asr are silent.",1:"Zuhr and 'Asr are silent.",3:"Some prayers are recited aloud."},FQ,NOTE),

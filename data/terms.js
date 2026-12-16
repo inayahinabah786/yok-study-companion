@@ -1,9 +1,9 @@
 // Arabic terms with English meanings. AT(id, arabic, transliteration, english, extra, star)
-// star=true puts the card under ⭐ Shaykah's Must Knows (teacher said to know it); otherwise it is a flashcard.
+// star=true puts the card under ⭐ Shaykah's Must Knows (class said to know it); otherwise it is a flashcard.
 // Arabic spellings are given without vowel marks unless the class guide wrote them with vowels. English meanings come from the finals handouts.
 const AT=(id,ar,tr,en,why,star,src)=>({id:'a'+id,tag:star?"⭐ Shaykah's Must Knows":'Arabic term',ar,front:tr,back:en,why:why||'',src:src||'Class terms and finals handouts'});
 YOK.know('aqeedah',[
-AT(1,'عقيدة',"ʿaqīdah","Creed; the things hearts affirm and hold as certain, with no doubt. From ʿaqd, to tie firmly.","Teacher: the definition comes in the exam every year.",true,'Aqeedah class guide 01-02'),
+AT(1,'عقيدة',"ʿaqīdah","Creed; the things hearts affirm and hold as certain, with no doubt. From ʿaqd, to tie firmly.","Class: the definition comes in the exam every year.",true,'Aqeedah class'),
 AT(2,'توحيد',"tawḥīd","Singling out Allah with worship and leaving the worship of anything else.","",false),
 AT(3,'توحيد الربوبية',"tawḥīd al-rubūbiyyah","Oneness of Lordship: Allah alone in His actions, such as creating and providing (6:164).","",false),
 AT(4,'توحيد الألوهية',"tawḥīd al-ulūhiyyah","Oneness of worship: worship only Allah (16:36).","",false),
@@ -45,7 +45,7 @@ YOK.know('hadith',[
 AT(1,'حديث',"ḥadīth","Linguistically: something new or recent, and speech. Technically: any statement, action, approval or description ascribed to the Prophet ﷺ.","",true,'Hadith finals handout; Quiz 1 key'),
 AT(2,'إسناد',"isnād","The chain of transmitters through which scholars traced the text back to the Prophet ﷺ.","",false),
 AT(3,'متن',"matn","The text of the hadith.","",false),
-AT(4,'متواتر',"mutawātir","Narrated by so many at every level that agreeing on a lie is inconceivable.","Number vs authenticity are separate questions (exam point).",true,'Hadith class guide 01'),
+AT(4,'متواتر',"mutawātir","Narrated by so many at every level that agreeing on a lie is inconceivable.","Number vs authenticity are separate questions (exam point).",true,'Hadith class'),
 AT(5,'آحاد',"āḥād","Any report that does not reach mutawātir.","Three types: mashhūr (3 or more), ʿazīz (not less than 2), gharīb (one at some level).",false),
 AT(6,'صحيح',"ṣaḥīḥ","Authentic: connected chain, ʿadālah of every narrator, complete ḍabṭ, no shudhūdh, no ʿillah.","",false),
 AT(7,'نية',"niyyah","Linguistically: purpose, determination and will. Technically: what distinguishes acts of worship from habits, and one act of worship from another.","",false),
@@ -64,14 +64,14 @@ AT(2,'وحي',"waḥy","Revelation. Linguistically: to signify something quickly
 AT(3,'إيحاء',"īḥāʾ","The act of inspiring; also used for inspiration to others besides prophets.","",false),
 AT(4,'وحي متلو',"waḥy matluww","Recited revelation: the Qur'an.","",false),
 AT(5,'وحي غير متلو',"waḥy ghayr matluww","Unrecited revelation: the Sunnah, with meaning from Allah and wording from the Prophet ﷺ.","",false),
-AT(6,'مكي',"Makkī","Revealed before the Hijrah, wherever it was revealed.","Classification is by TIME, not place (memorize the Usmani sentence).",true,'Quran Sciences class guide 05'),
+AT(6,'مكي',"Makkī","Revealed before the Hijrah, wherever it was revealed.","Classification is by TIME, not place (memorize the Usmani sentence).",true,'Quran Sciences class'),
 AT(7,'مدني',"Madanī","Revealed after the Hijrah, wherever it was revealed (e.g. 5:3 at ʿArafah).","",false),
 AT(8,'سبب النزول',"sabab al-nuzūl","The event or question that was the direct cause of the revelation of a verse or surah.","",false),
 AT(9,'إنزال',"inzāl","Sending down ALL AT ONCE (97:1, 44:3).","Memorize: inzāl = all at once; tanzīl = bit by bit (this will be on exams).",true,'Quran Sciences class guide'),
 AT(10,'تنزيل',"tanzīl","Sending down BIT BY BIT, according to need (17:106).","",true,'Quran Sciences class guide'),
 AT(11,'آية',"āyah","Linguistically: a sign, a lesson, a miracle. Technically: a part of the Qur'an with a beginning and an end, in a specific place in a specific surah.","",false),
 AT(12,'سورة',"sūrah","Linguistically: a fence or wall; also high rank. Technically: a specific group of verses with a beginning, an end and a name.","",false),
-AT(13,'الأحرف السبعة',"al-aḥruf al-sabʿah","The seven aḥruf: the various ways in which the verses of the Qur'an are read; the hadith is mutawātir (21 Companions).","Know the seven types of difference (teacher's instruction).",true,'Quran Sciences class guide 14'),
+AT(13,'الأحرف السبعة',"al-aḥruf al-sabʿah","The seven aḥruf: the various ways in which the verses of the Qur'an are read; the hadith is mutawātir (21 Companions).","Know the seven types of difference (teacher's instruction).",true,'Quran Sciences class'),
 AT(14,'قراءات',"qirāʾāt","The various ways of reciting the Qur'an that exist today, transmitted with authentic chains.","",false),
 AT(15,'مصحف',"muṣḥaf","The written copy of the Qur'an (plural: maṣāḥif).","",false),
 AT(16,'لغة',"lughatan","Linguistically (the linguistic meaning).","In definition answers, always give BOTH the linguistic and the technical meaning.",true,'TA score-release email'),
@@ -80,7 +80,7 @@ AT(17,'اصطلاحا',"iṣṭilāḥan","Technically (the technical meaning)."
 YOK.know('tazkiyah',[
 AT(1,'تزكية',"tazkiyah","Purification and development of the soul.","",false),
 AT(2,'منازل',"manāzil","Stations: the stages of the heart's journey to Allah. You keep what you gained earlier.","",false),
-AT(3,'محاسبة',"muḥāsabah","Self-reckoning: distinguishing what you owe from what you own.","Three pillars (memorize).",true,'Tazkiyah class guide 04'),
-AT(4,'توبة',"tawbah","Repentance. Al-Harawi's three conditions: regret (nadam), relinquishing (iqlāʿ), apology (iʿtidhār).","",true,'Tazkiyah class guide 05'),
+AT(3,'محاسبة',"muḥāsabah","Self-reckoning: distinguishing what you owe from what you own.","Three pillars (memorize).",true,'Tazkiyah class'),
+AT(4,'توبة',"tawbah","Repentance. Al-Harawi's three conditions: regret (nadam), relinquishing (iqlāʿ), apology (iʿtidhār).","",true,'Tazkiyah class'),
 AT(5,'فطرة',"fiṭrah","The natural disposition.","",false)
 ]);

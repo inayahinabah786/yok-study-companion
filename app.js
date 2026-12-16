@@ -204,12 +204,14 @@ function openDoor(c,r){
   });
 }
 const dtitle=t=>t;
+function zLabel(c,lz){ const nm={all:'Mix everything',cards:'Flashcards',know:"Shaykah's Must Knows",defs:'Definitions',terms:'Key terms',surahs:'Essential surahs'}; const a=String(lz).split('@'); let t=nm[a[0]]||a[0];
+  if(a[1]){ const DR0=c.id!=='companions'?doorsFor(c):null; const r=DR0&&DR0.find(x=>x.d.id===a[1]); if(r) t+=': '+r.d.t; } return t; }
 function course(id){
   const c = COURSES.find(x=>x.id===id), s=courseStats(c);
   const resumeTxt=z=>{ const p=pos[c.id+':'+z]; return p&&p.n>0&&p.n<p.ids.length? `<br><span class="badge">▶ resume at question ${p.n+1} of ${p.ids.length}</span>`:''; };
   let b = c.blurb?`<p class="mut">${esc(c.blurb)}</p>`:'';
   const lastKey=pos.last&&pos.last[c.id], lp=lastKey&&pos[lastKey];
-  if(lp&&lp.n>0&&lp.n<lp.ids.length){ const lz=lastKey.split(':')[1]; const zt=(c.quizzes||[]).find(q=>q.id===lz); b += `<button class="btn p" data-z="${lz}">▶ Continue where you left off<br><small>${esc(zt?zt.title:lz==='all'?'Mix everything':lz==='cards'?'Flashcards':lz==='know'?"Shaykah's Must Knows":lz==='defs'?'Definitions':lz)} · question ${lp.n+1} of ${lp.ids.length}</small></button>`; }
+  if(lp&&lp.n>0&&lp.n<lp.ids.length){ const lz=lastKey.split(':')[1]; const zt=(c.quizzes||[]).find(q=>q.id===lz); b += `<button class="btn p" data-z="${lz}">▶ Continue where you left off<br><small>${esc(zt?zt.title:zLabel(c,lz))} · question ${lp.n+1} of ${lp.ids.length}</small></button>`; }
   b += duaCard();
   if(c.id!=='companions'){
     const today=new Date().toISOString().slice(0,10), up=((YOK.upcoming||{})[c.id]||[]).filter(u=>!u.date||u.date>=today);
@@ -260,24 +262,44 @@ function course(id){
   TD.push(['final',tz?'✍️':'🏁',tz?'Assignment practice':'Final exam practice','Definitions and a mix']);
   const test=`<p class="mut" style="margin-top:0">Check what you know. Nothing here is graded, and misses simply wait for a gentle second look.</p><div class="grid doorgrid">${TD.map(r=>doorTile('data-td',r[0],r[1],escH(r[2]),r[3])).join('')}</div>`;
   // ----- sheets -----
-  const startZ=(z,fresh)=>{ let items;
-    if(z==='all') items=c.items.slice(); else if(z==='cards') items=c.items.filter(i=>i.t==='card'&&!(i.tag||'').startsWith('⭐')&&i.tag!=='📖 Essential surahs'); else if(z==='surahs') items=c.items.filter(i=>i.t==='card'&&i.tag==='📖 Essential surahs'); else if(z==='terms') items=c.items.filter(i=>i.t==='card'&&i.tag==='Arabic term'); else if(z==='defs') items=c.items.filter(isDef); else if(z==='know') items=c.items.filter(i=>i.t==='card'&&(i.tag||'').startsWith('⭐')); else items=c.items.filter(i=>i.id.startsWith(`${c.id}.${z}.`));
-    window.__fresh=!!fresh; session(c, items, z==='all'||z==='cards'||z==='defs', ()=>course(id), 'Study', c.id+':'+z); };
+  const baseItems=z=>{ if(z==='all') return c.items.slice(); if(z==='cards') return c.items.filter(i=>i.t==='card'&&!(i.tag||'').startsWith('⭐')&&i.tag!=='📖 Essential surahs'); if(z==='surahs') return c.items.filter(i=>i.t==='card'&&i.tag==='📖 Essential surahs'); if(z==='terms') return c.items.filter(i=>i.t==='card'&&i.tag==='Arabic term'); if(z==='defs') return c.items.filter(isDef); if(z==='know') return c.items.filter(i=>i.t==='card'&&(i.tag||'').startsWith('⭐')); return c.items.filter(i=>i.id.startsWith(`${c.id}.${z}.`)); };
+  // topic of each card/definition, by the same keywords the doors use (unmatched go to the exam door)
+  let tmap=null; const topicOf=i=>{ if(!DR) return null; if(!tmap){ tmap={}; const ex=DR.find(r=>r.d.exam)||DR[DR.length-1]; c.items.forEach(it=>{ const t=dnorm([it.q,(it.opts||[]).join(' '),it.answer].join(' ')); let bs=0,to=null; DR.forEach(r=>{ if(!r.re) return; const n=(t.match(r.re)||[]).length; if(n>bs){bs=n;to=r;} }); tmap[it.id]=(to||ex).d.id; }); } return tmap[i.id]; };
+  const itemsFor=z=>{ const a=String(z).split('@'); const base=baseItems(a[0]); return a[1]?base.filter(i=>topicOf(i)===a[1]):base; };
+  const startZ=(z,fresh)=>{ const b0=String(z).split('@')[0]; window.__fresh=!!fresh; session(c, itemsFor(z), b0==='all'||b0==='cards'||b0==='defs', ()=>course(id), 'Study', c.id+':'+z); };
   const startBtns=z=>{ const p=pos[c.id+':'+z], prog=p&&p.n>0&&p.n<p.ids.length; return `<div class="qact">${prog?`<button type="button" class="btn p" data-sz="${z}">▶ Resume at question ${p.n+1} of ${p.ids.length}</button><button type="button" class="btn s" data-sz="${z}" data-f="1">Bismillah, start over</button>`:`<button type="button" class="btn p" data-sz="${z}" data-f="1">Bismillah, start</button>`}</div>`; };
   const bindSz=()=>document.querySelectorAll('#sheet [data-sz]').forEach(b=>b.onclick=()=>{ closeSheet(); startZ(b.dataset.sz,!!b.dataset.f); });
-  const zRow=(z)=>`<div class="card qcard"><b>${escH(z.title)}</b> <small>${z.qs.length} questions</small><br><small>${escG(z.scope||'')}</small>${z.note?`<br><span class="badge warn">${escG(z.note)}</span>`:''}${startBtns(z.id)}</div>`;
+  const qLine=z=>{ if(z.id==='w') return 'Write your own answer first, then compare it with the model answer.'; if(z.id==='d') return 'Say the plain and the technical meaning, then compare.';
+    let t=String(z.scope||'').replace(/\s*NOT (?:a|the) real[^.]*\.?/i,'').replace(/\s*Not (?:a|the) real[^.]*\.?/i,'').replace(/\s*\([^)]{40,}\)/g,'').trim();
+    t=t.replace(/^Practice (?:from|on|for) (?:the )?/i,m=>m.replace(/Practice (?:from|on|for) (?:the )?/i,'')).replace(/^class review sheet:\s*/i,'');
+    t=t.charAt(0).toUpperCase()+t.slice(1); const fs=t.search(/\.\s/); if(fs>20) t=t.slice(0,fs+1);
+    if(t.length>120){ t=t.slice(0,120).replace(/[,;:\s][^,;:\s]*$/,'')+'…'; } return t; };
+  const qFull=z=>{ if(z.id==='w'||z.id==='d') return ''; const t=String(z.scope||'').replace(/\s*NOT (?:a|the) real[^.]*\.?/i,'').trim(); const nz=x=>x.toLowerCase().replace(/[^a-z0-9]/g,''); return t&&nz(t)!==nz(qLine(z))?`<details class="morewrap"><summary>What it covers</summary><p style="margin:6px 0">${escH(t)}</p></details>`:''; };
+  const zRow=(z)=>`<div class="card qcard"><b>${escH(z.title)}</b> <small>${z.qs.length} questions</small><br><small>${escH(qLine(z))}</small>${qFull(z)}${(!isPrac(z)&&z.note)?`<br><span class="badge warn">${escG(z.note)}</span>`:''}${startBtns(z.id)}</div>`;
+  const topicGroups=items=>{ if(!DR) return null; const n={}; items.forEach(i=>{ const t=topicOf(i); n[t]=(n[t]||0)+1; }); const g=DR.filter(r=>n[r.d.id]).map(r=>({d:r.d,n:n[r.d.id]})); return g.length>1?g:null; };
+  const topicSheet=(k,title,desc)=>{ const items=baseItems(k), g=topicGroups(items), r0=RD.find(x=>x[0]===k);
+    if(!g||items.length<=15) return openStudy(k,title,desc,r0?r0[3]:'');
+    const unit=k==='cards'||k==='know'||k==='terms'?['card','cards']:['item','items'];
+    openSheet(title,`<p class="mut" style="margin-top:0">${desc} Choose a topic.</p>`+g.map(x=>`<div class="card qcard"><b>${x.d.ico} ${escH(x.d.t)}</b> <small>${x.n} ${x.n===1?unit[0]:unit[1]}</small>${startBtns(k+'@'+x.d.id)}</div>`).join('')+`<div class="card qcard"><b>🔀 Everything, shuffled</b> <small>${items.length} ${unit[1]}</small>${startBtns(k)}</div>`,c.name); bindSz(); };
+  const notesDoor=()=>{ if(!DR) return notesPage(c);
+    const used={}; const rows=DR.filter(r=>r.d.notes.length).map(r=>{ r.d.notes.forEach(k=>used[k]=1); const np=doorUnits(c,r).reduce((a,u)=>a+u.pts.length,0); return `<button type="button" class="btn" data-nd="${r.d.id}" style="margin-bottom:10px">${r.d.ico} <b>${escH(r.d.t)}</b> <small>${np} points</small></button>`; });
+    const rest=(c.notes||[]).filter((n,k)=>!used[k]); if(rest.length) rows.push(`<button type="button" class="btn" data-nd="__rest" style="margin-bottom:10px">📓 <b>More class notes</b> <small>${rest.reduce((a,n)=>a+splitPoints(n.body).length,0)} points</small></button>`);
+    openSheet('Class notes',`<p class="mut" style="margin-top:0">Choose a topic. Each opens one point at a time.</p>`+rows.join(''),c.name);
+    document.querySelectorAll('#sheet [data-nd]').forEach(b=>b.onclick=()=>{ closeSheet(); window.__fresh=true; const id0=b.dataset.nd;
+      if(id0==='__rest'){ const u=rest.map(n=>({head:n.title,sub:n.sub,full:n.body,pts:splitPoints(n.body),src:n.src})); const again=()=>deckPage(c,'notes-more','More class notes','Swipe or tap Next to go one point at a time, or switch to Full text.',u,again); return again(); }
+      const r=DR.find(x=>x.d.id===id0), u=doorUnits(c,r); const again=()=>deckPage(c,'door-'+r.d.id,r.d.t,'Swipe or tap Next to go one point at a time, or switch to Full text.',u,again); again(); }); };
   const openStudy=(z,title,desc,count)=>{ openSheet(title,`<p class="mut" style="margin-top:0">${desc} <small>(${count})</small></p>${startBtns(z)}`,c.name); bindSz(); };
   const bindRefl=()=>{ const rf=document.getElementById('rf'); if(!rf) return; rf.oninput=()=>{ try{localStorage.setItem(RK,rf.value);}catch(e){} };
     document.getElementById('rc').onclick=()=>{ const m=document.getElementById('rm'); rf.select(); try{ (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(rf.value):Promise.reject()).then(()=>m.textContent='Copied.',()=>{ try{document.execCommand('copy');m.textContent='Copied.';}catch(e){m.textContent='Select the text and copy it.';} }); }catch(e){ m.textContent='Select the text and copy it.'; } }; };
   const resDoor=k=>{
-    if(k==='notes') return notesPage(c);
+    if(k==='notes') return notesDoor();
     if(k==='src') return about();
     if(k==='exam') return openSheet('How the final exam works',examGuide().replace(/<summary>.*?<\/summary>/s,'').replace('<details','<details open'),c.name);
     if(k==='refl'){ openSheet(tz?'Reflection draft':'Bonus reflection draft',reflHTMLf(),c.name); return bindRefl(); }
-    const r=RD.find(x=>x[0]===k); const cnt=r?r[3]:''; openStudy(k,r?r[2]:'Study',RDESC[k]||'',cnt); };
+    const r=RD.find(x=>x[0]===k); const cnt=r?r[3]:''; if(k==='cards'||k==='know'||k==='defs'||k==='terms') return topicSheet(k,r?r[2]:'Study',RDESC[k]||''); openStudy(k,r?r[2]:'Study',RDESC[k]||'',cnt); };
   const testDoor=k=>{
     if(k==='drill'){ if(s.drill) return drillList(c.id); return openSheet('Worth another look','<p class="mut" style="margin-top:0">When a question trips you up in a quiz, it waits here for a gentle second look. Nothing to review yet.</p>',c.name); }
-    if(k==='prac'){ openSheet('Practice quizzes',`<p class="mut" style="margin-top:0">Practice sets built from the class guides. ${pnote}</p>${pracOnly.length?pracOnly.map(zRow).join(''):'<p class="mut">None yet.</p>'}`,c.name); return bindSz(); }
+    if(k==='prac'){ openSheet('Practice quizzes',`<p class="mut" style="margin-top:0">Practice sets are built from class material. They are not the real quizzes, which can differ, and some real quizzes are open book. ${pnote}</p>${pracOnly.length?pracOnly.map(zRow).join(''):'<p class="mut">None yet.</p>'}`,c.name); return bindSz(); }
     if(k==='w'){ openSheet(writ.title,`<p class="mut" style="margin-top:0">${escG(writ.scope||'')}</p>${startBtns('w')}`,c.name); return bindSz(); }
     if(k==='past'){ openSheet('Past quizzes',`<p class="mut" style="margin-top:0">The quizzes we have already taken, with why each answer is right or wrong.</p>${past.map(zRow).join('')}`,c.name); return bindSz(); }
     if(k==='final'){ const mix=`<div class="card qcard"><b>Mix everything (shuffled)</b> <small>${c.items.length} items</small>${startBtns('all')}</div>`;
@@ -299,12 +321,10 @@ function course(id){
     d.appendChild(row); x.replaceWith(d);
   });
   $app.querySelectorAll('[data-z]').forEach(x=>x.onclick=()=>{
-    const z=x.dataset.z; let items;
+    const z=x.dataset.z;
     if(z==='profiles') return profiles(c);
     if(z==='notes') return notesPage(c);
-    if(z==='all') items=c.items.slice(); else if(z==='cards') items=c.items.filter(i=>i.t==='card'&&!(i.tag||'').startsWith('⭐')&&i.tag!=='📖 Essential surahs'); else if(z==='surahs') items=c.items.filter(i=>i.t==='card'&&i.tag==='📖 Essential surahs'); else if(z==='terms') items=c.items.filter(i=>i.t==='card'&&i.tag==='Arabic term'); else if(z==='defs') items=c.items.filter(isDef); else if(z==='know') items=c.items.filter(i=>i.t==='card'&&(i.tag||'').startsWith('⭐')); else items=c.items.filter(i=>i.id.startsWith(`${c.id}.${z}.`));
-    window.__fresh=!!x.dataset.f;
-    session(c, items, z==='all'||z==='cards'||z==='defs', ()=>course(id), 'Study', c.id+':'+z);
+    startZ(z,!!x.dataset.f);
   });
   $app.querySelectorAll('[data-door]').forEach(x=>x.onclick=()=>openDoor(c,DR[+x.dataset.door]));
   const drb=document.getElementById('dr'); if(drb) drb.onclick=()=>drillList(c.id);
@@ -335,7 +355,7 @@ function deckPage(c, kind, title, intro, units, rerender){
   const view=viewPref();
   const tog=`<div class="viewtog"><button class="btn ${view==='cards'?'p':'s'}" data-v="cards">Card view</button><button class="btn ${view==='full'?'p':'s'}" data-v="full">Full text</button></div>`;
   let body;
-  if(view==='full'){ body=tog+`<p class="mut">${intro}</p>`+units.map(u=>`<details class="card"><summary><b>${escH(u.head)}</b>${u.sub?`<br><span class="mut">${escG(u.sub)}</span>`:''}</summary><div style="white-space:pre-line;margin-top:8px">${escG(u.full)}</div>${u.src?`<p class="mut" style="font-size:.85rem">Source: ${escG(u.src)}</p>`:''}</details>`).join(''); }
+  if(view==='full'){ body=tog+`<p class="mut">${intro}</p>`+units.map(u=>`<details class="card"><summary><b>${escH(u.head)}</b>${u.sub?`<br><span class="mut">${escG(u.sub)}</span>`:''}</summary><div style="white-space:pre-line;margin-top:8px">${escG(u.full)}</div>${srcBox(u.src)}</details>`).join(''); }
   else{
     const cards=[]; units.forEach((u,ui)=>{ u.pts.forEach((p,pi)=>cards.push({u,ui,p,pi,n:u.pts.length})); });
     const KEY='yok.deck.'+c.id+'.'+kind; let i=0; try{ i=Math.min(cards.length-1,Math.max(0,+localStorage.getItem(KEY)||0)); }catch(e){}
@@ -347,7 +367,7 @@ function deckPage(c, kind, title, intro, units, rerender){
         try{localStorage.setItem(KEY,String(i));}catch(e){}
         el.innerHTML=`<div class="mut" style="text-align:center">Card ${i+1} of ${cards.length}</div><div class="bar" style="margin:6px 0 10px"><i style="width:${Math.round((i+1)/cards.length*100)}%"></i></div>
         <div class="card deckcard"><div class="mut" style="font-size:.85rem;text-transform:uppercase;letter-spacing:.04em">${escH(k.u.head)} · point ${k.pi+1} of ${k.n}</div>
-        <div style="white-space:pre-line;font-size:1.05rem;margin-top:8px">${escG(k.p)}</div>${k.u.src?`<p class="mut" style="font-size:.82rem;margin-top:10px">Source: ${escG(k.u.src)}</p>`:''}</div>
+        <div style="font-size:1.05rem;margin-top:8px">${bl(k.p)}</div>${srcBox(k.u.src)}</div>
         <div class="qact"><button class="btn s" id="dk-b" ${i===0?'disabled':''}>← Back</button><button class="btn p" id="dk-n" ${i===cards.length-1?'disabled':''}>Next →</button></div>
         <div class="qact"><button class="btn s" id="dk-s">⇤ Previous topic</button><button class="btn s" id="dk-t">Next topic ⇥</button></div>${i===cards.length-1?celebrate('Alhamdulillah, you reached the end')+`<button type="button" class="next" id="dk-end"><span style="opacity:.9;font-size:.85rem">Your next step</span><br><b>Back to ${escH(c.name)}</b></button>`:''}`;
         const de=document.getElementById('dk-end'); if(de) de.onclick=()=>course(c.id);
@@ -464,7 +484,7 @@ const HON_M='رضي الله عنه', HON_F='رضي الله عنها';
 const HON_NAMES=[
  ['Abdullah ibn Umar',0],['Abdullah ibn Abbas',0],['Ibn Umar',0],['Abu Bakr',0],['Umar(?! (?:ibn|b\\.) Abd)',0],['Uthman(?![a-z])',0],['Ali(?! Imran)(?![a-z])',0],
  ['Zayd(?! ibn Amr)',0],['Abu Zayd',0],['Abu Hurayrah',0],['Anas',0],['Ibn Abbas',0],['Ibn Mas\'ud',0],
- ['Ubayy(?! ibn Khalaf)',0],['Mu\'adh(?!ah)',0],['Abu Khuzaymah',0],['Khuzaymah ibn Thabit',0],['Abu ad-Darda\'?',0],
+ ['Ubayy(?! ibn Khalaf)',0],['Mu[ʿ\'’]?[aā]dh(?!ah)',0],['Abu Khuzaymah',0],['Khuzaymah ibn Thabit',0],['Abu ad-Darda\'?',0],
  ['Talhah',0],['Sa\'d ibn Abi Waqqas',0],['Abdullah ibn Mas\'ud',0],['Hudhayfah',0],['Abdur?-?Rahman ibn Awf',0],
  ['Hafsah',1],['Aisha',1],['A\'ishah',1],['Khadijah',1],['Fatimah',1],['Umm Salamah',1]
 ];
@@ -501,7 +521,15 @@ function fullNames(root){
     if(ch) n.nodeValue=v; });
 }
 window.__fullNames=fullNames;
-let fnBusy=false; const fnObs=new MutationObserver(()=>{ if(fnBusy) return; fnBusy=true; Promise.resolve().then(()=>{ try{ fullNames(document.body); }catch(e){} fnBusy=false; }); });
+function salWrap(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const p=n.parentElement; if(!p||p.closest('script,style,textarea,input,.sal')) return NodeFilter.FILTER_REJECT; return n.nodeValue.indexOf('\uFDFA')>=0?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+  const ns=[]; while(w.nextNode()) ns.push(w.currentNode);
+  ns.forEach(n=>{ const parts=n.nodeValue.split('\uFDFA'), f=document.createDocumentFragment();
+    parts.forEach((t,i)=>{ if(i){ const sp=document.createElement('span'); sp.className='sal'; sp.setAttribute('lang','ar'); sp.textContent='\uFDFA'; f.appendChild(sp); } if(t) f.appendChild(document.createTextNode(t)); });
+    n.parentNode.replaceChild(f,n); });
+}
+window.__salWrap=salWrap;
+let fnBusy=false; const fnObs=new MutationObserver(()=>{ if(fnBusy) return; fnBusy=true; Promise.resolve().then(()=>{ try{ fullNames(document.body); salWrap(document.body); }catch(e){} fnBusy=false; }); });
 fnObs.observe(document.body,{childList:true,subtree:true});
 const HON_FULL={'Abu Bakr':'Abu Bakr al-Siddiq','Umar':'Umar ibn al-Khattab','Uthman':'Uthman ibn Affan','Ali':'Ali ibn Abi Talib','Aisha':'Aisha bint Abu Bakr','Hafsah':'Hafsah bint Umar','Khadijah':'Khadijah bint Khuwaylid'};
 function hon(t,g,st){
@@ -555,6 +583,55 @@ function shuffled(it){
 function celebrate(msg){
   return `<div class="card celeb"><div class="mut" style="text-align:center;font-size:.85rem">${msg||'Alhamdulillah'}</div><div class="ar" lang="ar" dir="rtl" style="font-size:1.6em;text-align:center;margin:6px 0">رَّبِّ زِدْنِى عِلْمًا</div><div style="text-align:center"><b>rabbi zid'nī ʿil'man</b><br><i>"My Lord, increase me in knowledge."</i> <span class="mut">(Surah Ta-Ha, verse 114)</span></div></div>`;
 }
+
+// ---- student-facing source lines: book / collection terms only ----
+function srcTxt(s0){
+  let s=String(s0||'');
+  const BOOK=/Qadhi|Fawzan|Fiqh us-Sunnah|Fiqh al-Sunnah|Sabiq|sunnah\.com|Quran\.com|Qur['’]an \d|\bMatn\b|\bmatn\b|Usmani|Madarij|Ibn Rajab|Nawawi|Suyuti|Zarqani|Bukhari|Muslim \d|Tirmidhi|Abu Dawud|Nasa|Ibn Majah|Hadith \d|Ahmad|Tahawi|Qudamah|Qayyim|\bpp?\. ?\d/;
+  const INTERNAL=/finals?\b.*(?:handout|review)|review (?:handout|sheet)|handout|\bguides?\b|quiz key|model answer|answer key|score-release|e-?mail|\bDrive\b|\.md\b|revision quiz|\bPart [A-Z]\b|\bnotes? [a-z]\d+|\bslides?\b|^§|Quiz \d.*scope|Quiz \d, Q\d+|gap audit|^Quiz \d|^[A-Za-z ']*Quiz\b/i;
+  s=s.replace(/\bclass transcripts?\b/ig,'Class').replace(/\b((?:Aqeedah|Hadith|Qur['’]an|Quran Sciences|Tazkiyah|Fiqh) )transcripts?\b/ig,'$1class').replace(/\s*\((?:gap audit[^)]*|verified|checked[^)]*)\)/ig,'').replace(/\s*,?\s*(?:verses )?checked(?: on [A-Za-z.]+)?(?: \d{4}-\d{2}-\d{2})?/ig,'').replace(/\s*\(verified\)/ig,'').replace(/;?\s*verified on Quran\.com/ig,'; Quran.com');
+  s=s.replace(/\s*\([Pp]arts? [^)]*\)/g,'').replace(/,?\s*Quiz \d+ key/g,'').replace(/\s*\([^()]*§[^()]*\)/g,'').replace(/,?\s*[^;,()]*§[^;,()]*/g,'').replace(/\bClass (Oct|Nov|Dec|Sep) /g,'Class, $1 ');
+  const segs=s.split(/;\s*/).map(seg=>{ let t=seg.trim(); if(!t) return '';
+    if(INTERNAL.test(t)){
+      const par=[...t.matchAll(/\(([^)]*)\)/g)].map(m=>m[1]).filter(q=>BOOK.test(q)&&!/handout|guide|\.md/i.test(q));
+      const outside=t.replace(/\([^)]*\)/g,'').trim();
+      if(par.length) return par.join('; ');
+      if(BOOK.test(outside)&&!/(guide|handout)/i.test(outside)) return outside;
+      return ''; }
+    return t; });
+  const seen={}; let out=segs.filter(x=>x&&!seen[x]&&(seen[x]=1)).join('; ');
+  const op=(out.match(/\(/g)||[]).length, cp=(out.match(/\)/g)||[]).length; if(op!==cp) out=out.replace(/[()]/g,'');
+  out=out.replace(/^[,;\s]+|[,;\s]+$/g,'').replace(/^matns?$/i,'');
+  return out||'Class review';
+}
+function srcBox(src){ if(!src) return ''; return `<details class="srcd"><summary>Sources</summary><div>${escG(srcTxt(src))}</div></details>`; }
+// ---- typed-answer key-point check (on this device, no AI) ----
+const KSTOP=new Set('a an the and or of to in on for with by is are was were be been it its this that these those as at from not no but also which who whom than then so if into his her their he she they them you your we our can may must should will would one two three four five six seven eight nine ten first second third give state define defined definition means mean meaning called known about each both any all some more most such there where when what how why do does did has have had al an ash ad ar as at'.split(' '));
+function ktoks(t){ return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[ʿʾ’'`‘]/g,'').toLowerCase().replace(/(.)\1+/g,'$1').replace(/ee|ii/g,'i').replace(/oo|uu/g,'u').split(/[^a-z]+/).filter(w=>w.length>2&&!KSTOP.has(w)); }
+function lev(a,b){ if(Math.abs(a.length-b.length)>2) return 9; const d=[]; for(let i=0;i<=a.length;i++){ d[i]=[i]; } for(let j=1;j<=b.length;j++) d[0][j]=j; for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++) d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[a.length][b.length]; }
+function kmatch(a,b){ if(a===b) return true; if(a.length>=5&&b.length>=5&&(a.slice(0,5)===b.slice(0,5)||lev(a,b)<=(a.length>=8?2:1))) return true; return false; }
+function keyPoints(ans){
+  let t=String(ans||'').replace(/\s*\((\d)\)\s*/g,'\u0001').replace(/(^|\s)(\d)\)\s/g,'$1\u0001').replace(/([.;])\s+(?=[A-Z"“'(])/g,'$1\u0001').replace(/\n+/g,'\u0001');
+  let segs=t.split('\u0001').map(x=>x.trim()).filter(Boolean).map(x=>({text:x,tk:[...new Set(ktoks(x))]}));
+  const out=[]; segs.forEach(g=>{ if(g.tk.length<2&&out.length){ out[out.length-1].text+=' '+g.text; g.tk.forEach(w=>{ if(out[out.length-1].tk.indexOf(w)<0) out[out.length-1].tk.push(w); }); } else out.push(g); });
+  if(out.length>1&&out[0].tk.length<2){ const f=out.shift(); out[0].text=f.text+' '+out[0].text; f.tk.forEach(w=>{ if(out[0].tk.indexOf(w)<0) out[0].tk.push(w); }); }
+  while(out.length>8){ let k=0,m=1e9; for(let i=0;i<out.length-1;i++){ const l=out[i].tk.length+out[i+1].tk.length; if(l<m){m=l;k=i;} } out[k].text+=' '+out[k+1].text; out[k].tk=out[k].tk.concat(out[k+1].tk.filter(w=>out[k].tk.indexOf(w)<0)); out.splice(k+1,1); }
+  return out;
+}
+function checkAnswer(ans,typed){
+  const pts=keyPoints(ans), ut=[...new Set(ktoks(typed))];
+  const res=pts.map(p=>{ const hit=p.tk.filter(w=>ut.some(u=>kmatch(u,w))); const need=p.tk.length>8?0.5:0.6; return {text:p.text,ok:p.tk.length?hit.length/p.tk.length>=need:true,miss:p.tk.filter(w=>hit.indexOf(w)<0)}; });
+  const n=res.filter(r=>r.ok).length; return {pts:res,n:n,ok:res.length?n/res.length>=0.66:false};
+}
+function shortKP(t){ t=String(t).replace(/\s+/g,' ').trim(); if(t.length>150) t=t.slice(0,150).replace(/[,;:\s][^,;:\s]*$/,'')+'…'; return t; }
+function kpHTML(r,val){
+  const tot=r.pts.length, head=tot===1?(r.n?'You covered the main idea.':'A key idea is still missing. Have another look below.'):(r.n===tot?`Alhamdulillah, you covered all ${tot} key points.`:`You covered ${r.n} of ${tot} key points.`+(r.n?' Well done so far.':' A good start; here is what to look at.'));
+  return `<div class="kpbox"><b>${head}</b>${val?`<div class="mut" style="margin:6px 0"><small>You wrote:</small> <i>${esc(shortKP(val))}</i></div>`:''}${tot>1?`<ul class="kplist">${r.pts.map(x=>`<li class="${x.ok?'kp-ok':'kp-miss'}"><span aria-hidden="true">${x.ok?'✓':'○'}</span> <span class="sr">${x.ok?'Covered: ':'To review: '}</span>${escH(shortKP(x.text))}</li>`).join('')}</ul>`:''}</div>`;
+}
+function bl(t){ t=String(t==null?'':t).replace(/^\s*[•\-–]\s+/,''); let f=splitFacts(t); const o=[]; f.forEach(x=>{ if(x.length>200&&x.indexOf('; ')>0){ x.split(/;\s+/).forEach(y=>{ if(y) o.push(y); }); } else o.push(x); });
+  if(o.length<2&&t.length<170) return escG(t); return '<ul class="bl">'+o.map(x=>`<li>${escG(x.replace(/^[•\-–]\s+/,''))}</li>`).join('')+'</ul>'; }
+function jumpFb(){ setTimeout(()=>{ const e=document.getElementById('fbk'); if(!e) return; let rm=false; try{ rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(x){} try{ e.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'}); }catch(x){ e.scrollIntoView(); } },60); }
+function splitFacts(t){ const parts=String(t||'').replace(/\n+/g,'\u0001').replace(/([.;])\s+(?=[A-Z"“'(])/g,'$1\u0001').split('\u0001').map(x=>x.trim()).filter(Boolean); const out=[]; parts.forEach(x=>{ if(out.length&&(x.length<40||/^["“']/.test(x)&&x.length<70)) out[out.length-1]+=' '+x; else out.push(x); }); return out; }
 function session(c, items, shuf, exit, mode, key){
   const shell=(...a)=>{ baseShell(...a); wireNav(); };
   let list, n=0; const results={};
@@ -587,7 +664,7 @@ function session(c, items, shuf, exit, mode, key){
     return choice(it, head, tag);
   }
   function fin(it, ok){ if(!(n in results)) record(it.id, ok); results[n]=ok; n++; show(); }
-  function foot(it){ return `${hasH(it)?HFOOT:''}${it.src?`<div class="mut" style="font-size:.82rem">Source: ${escG(it.src)}</div>`:''}${it.flag?`<div class="flag">⚠️ ${esc(it.flag)}</div>`:''}`; }
+  function foot(it){ return `${hasH(it)?HFOOT:''}${srcBox(it.src)}${it.flag?`<div class="flag">⚠️ ${esc(it.flag)}</div>`:''}`; }
   function choice(it, head, tag){
     it = shuffled(it);
     const multi = it.t==='multi', sel = new Set(); let locked=false;
@@ -601,12 +678,13 @@ function session(c, items, shuf, exit, mode, key){
       h += `</div>`;
       if(!locked && multi) h += `<div style="height:10px"></div><button class="btn p" id="ck">Check answer</button>`;
       if(locked){ const ok = [...sel].sort().join()===it.ans.slice().sort().join();
-        h += `<div class="explain"><b>${ok?'✓ Correct':'✗ Not quite'}</b><br>${escG(it.why)}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}<button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button>`; }
+        h += `<div class="explain" id="fbk"><b>${ok?'✓ Correct':'✗ Not quite'}</b><br>${bl(it.why)}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}<button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button>`; }
       shell(c?c.name:'Drill', h, exit, null);
       $app.querySelectorAll('#ops .btn').forEach(b=>b.onclick=()=>{ if(locked) return; const i=+b.dataset.i;
         if(multi){ sel.has(i)?sel.delete(i):sel.add(i); draw(); } else { sel.add(i); lock(); } });
       const ck=document.getElementById('ck'); if(ck) ck.onclick=()=>{ if(sel.size) lock(); };
       const nx=document.getElementById('nx'); if(nx) nx.onclick=()=>fin(it, [...sel].sort().join()===it.ans.slice().sort().join());
+      if(locked) jumpFb();
     };
     const lock=()=>{ locked=true; draw(); };
     draw();
@@ -618,7 +696,7 @@ function session(c, items, shuf, exit, mode, key){
       let h = head+tag+matnBox(it.pre,'The matn (from the text)')+`<div class="q">${escH(it.q)}</div>`;
       if(!checked) h += `<input type="text" id="fi" placeholder="Type your answer" autocomplete="off" autocapitalize="none" value="${esc(val)}"><div style="height:10px"></div><button class="btn p" id="ck">Check</button><div style="height:8px"></div><button class="btn s" id="sk">I don't know: show me</button>`;
       else {
-        h += `<div class="explain"><b>${ok?'✓ Correct':'✗ Not quite'}</b>${val?` &nbsp;You wrote: <i>${esc(val)}</i>`:''}<br><b>Answer:</b> ${escG(it.answer)}<br><br>${esc(it.why||'')}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}`;
+        h += `<div class="explain" id="fbk"><b>${ok?'✓ Correct':'✗ Not quite'}</b>${val?` &nbsp;You wrote: <i>${esc(val)}</i>`:''}<br><b>Answer:</b>${bl(it.answer)}${it.why?bl(it.why):''}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}`;
         h += ok? `<button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button>` : `<div class="row"><button class="btn s" id="ov">I was actually right</button><button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button></div>`;
       }
       shell(c?c.name:'Drill', h, exit, null);
@@ -627,29 +705,40 @@ function session(c, items, shuf, exit, mode, key){
       const sk=document.getElementById('sk'); if(sk) sk.onclick=()=>{ val=''; checked=true; ok=false; draw(); };
       const ov=document.getElementById('ov'); if(ov) ov.onclick=()=>{ ok=true; draw(); };
       const nx=document.getElementById('nx'); if(nx) nx.onclick=()=>fin(it, ok);
+      if(checked) jumpFb();
     };
     const go=()=>{ val=document.getElementById('fi').value; checked=true; ok=it.accept.some(a=>norm(a)===norm(val)) && norm(val)!==''; draw(); };
     draw();
   }
   function recall(it, head, tag){
-    let shown=false;
+    let shown=false, val='', res=null, msg='';
     const draw=()=>{
       let h = head+tag+matnBox(it.pre,'The matn (from the text)')+`<div class="q">${escH(it.q)}</div>`;
-      if(!shown) h += `<div class="mut">Say or write your answer first, then reveal.</div><div style="height:8px"></div><button class="btn p" id="rv">Show answer</button>`;
-      else h += `<div class="explain"><b>Answer:</b> ${escG(it.answer)}<br><br>${esc(it.why||'')}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}<p class="mut">Be honest: did you have it?</p><div class="row"><button class="btn s" id="no">✗ Missed it</button><button class="btn s" id="yes">✓ Got it</button></div>`;
+      if(!shown) h += `<label class="mut" for="ta" style="display:block;margin:6px 0">Write your answer in your own words, then check it.</label><textarea id="ta" rows="5" class="ans" placeholder="Type your answer here">${esc(val)}</textarea>${msg?`<p class="mut" role="status">${msg}</p>`:''}<div style="height:8px"></div><button class="btn p" id="ck">Check my answer</button><div style="height:8px"></div><button class="btn s" id="rv">I'll say it aloud instead: show the answer</button>`;
+      else { h += `<div class="explain" id="fbk">${res?kpHTML(res,val)+'<b>Model answer:</b>':'<b>Answer:</b>'}${bl(it.answer)}${it.why?bl(it.why):''}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}`;
+        if(res) h += `<p class="mut"><small>This is a simple key-point check on your device, not a marker. It looks for the main terms, so please judge your own answer too.</small></p><div class="row">${res.ok?'':'<button class="btn s" id="yes">I actually had it</button>'}<button class="btn p" id="no">${res.ok?'Next':'Next, review later'}</button></div>`;
+        else h += `<p class="mut">Be honest: did you have it?</p><div class="row"><button class="btn s" id="no">✗ Missed it</button><button class="btn s" id="yes">✓ Got it</button></div>`; }
       shell(c?c.name:'Drill', h, exit, null);
-      const rv=document.getElementById('rv'); if(rv) rv.onclick=()=>{shown=true;draw();};
-      if(shown){ document.getElementById('yes').onclick=()=>fin(it,true); document.getElementById('no').onclick=()=>fin(it,false); }
+      const ck=document.getElementById('ck'); if(ck) ck.onclick=()=>{ val=document.getElementById('ta').value; if(val.trim().length<3){ msg='Write a little first, or choose to say it aloud.'; return draw(); } res=checkAnswer(it.answer,val); shown=true; draw(); };
+      const rv=document.getElementById('rv'); if(rv) rv.onclick=()=>{ val=(document.getElementById('ta')||{}).value||''; res=null; shown=true; draw(); };
+      if(shown){ const y=document.getElementById('yes'); if(y) y.onclick=()=>fin(it,true); document.getElementById('no').onclick=()=>fin(it,res?res.ok:false); jumpFb(); }
     }; draw();
   }
   function card(it, head){
-    let flip=false;
+    let flip=false, pg=0;
+    const stress=(it.tag||'').startsWith('⭐');
+    const facts=splitFacts(it.answer); const pages=facts.slice(); if(it.why&&facts.length>1) pages.push(it.why);
+    const pager=pages.length>1;
     const draw=()=>{
-      let h = head+`<div class="card flash" id="fl">${flip? `<div>${it.ar?`<div class="ar" dir="rtl" style="font-size:1.5em">${esc(it.ar)}</div><b>${escH(it.q)}</b>`:''}<div style="text-align:left;white-space:pre-line">${escG(it.answer)}</div>${it.why?`<p class="mut" style="text-align:left">${escG(it.why)}</p>`:''}${it.src?`<p class="mut" style="font-size:.8rem;text-align:left">Source: ${escG(it.src)}</p>`:''}</div>` : `<div>${it.tag?`<span class="badge">${esc(it.tag)}</span><br>`:''}${it.ar?`<div class="ar" dir="rtl" style="font-size:1.8em">${esc(it.ar)}</div>`:''}<b>${escH(it.q)}</b><p class="mut">Tap to flip</p></div>`}</div>`;
-      if(flip) h += `<div class="row"><button class="btn s" id="no">✗ Again</button><button class="btn s" id="yes">✓ Knew it</button></div>`;
+      let back;
+      if(pager){ const isNote=it.why&&pg===pages.length-1; back=`<div><div class="mut" style="font-size:.85rem">${isNote?'Grade and note':`Fact ${pg+1} of ${facts.length}`}</div>${it.ar&&pg===0?`<div class="ar" dir="rtl" style="font-size:1.5em">${esc(it.ar)}</div>`:''}<div class="${stress&&!isNote?'stressed':''}" style="text-align:left;margin:8px 0">${isNote?bl(pages[pg]):escG(pages[pg])}</div><div class="qact"><button type="button" class="btn s" id="pg-b" ${pg?'':'disabled'}>‹ Back</button><button type="button" class="btn s" id="pg-n" ${pg<pages.length-1?'':'disabled'}>Next fact ›</button></div></div>`; }
+      else back=`<div>${it.ar?`<div class="ar" dir="rtl" style="font-size:1.5em">${esc(it.ar)}</div><b>${escH(it.q)}</b>`:''}<div class="${stress?'stressed':''}" style="text-align:left">${bl(it.answer)}</div>${it.why?`<div class="mut" style="text-align:left">${bl(it.why)}</div>`:''}</div>`;
+      let h = head+(flip&&stress?`<p class="stresslbl"><span class="stressed">Stressed in class</span> means your class said to know it or that it will be tested.</p>`:'')+`<div class="card flash" id="fl">${flip? back : `<div>${it.tag?`<span class="badge">${esc(it.tag)}</span><br>`:''}${it.ar?`<div class="ar" dir="rtl" style="font-size:1.8em">${esc(it.ar)}</div>`:''}<b>${escH(it.q)}</b><p class="mut">Tap to flip</p></div>`}</div>`;
+      if(flip) h += srcBox(it.src)+`<div class="row"><button class="btn s" id="no">✗ Again</button><button class="btn s" id="yes">✓ Knew it</button></div>`;
       shell(c?c.name:'Drill', h, exit, null);
-      document.getElementById('fl').onclick=()=>{ if(!flip){flip=true;draw();} };
-      if(flip){ document.getElementById('yes').onclick=()=>fin(it,true); document.getElementById('no').onclick=()=>fin(it,false); }
+      document.getElementById('fl').onclick=e=>{ if(e.target.closest&&e.target.closest('button')) return; if(!flip){flip=true;draw();} };
+      if(flip){ document.getElementById('yes').onclick=()=>fin(it,true); document.getElementById('no').onclick=()=>fin(it,false);
+        const pb=document.getElementById('pg-b'), pn=document.getElementById('pg-n'); if(pb) pb.onclick=e=>{ e.stopPropagation(); if(pg>0){ pg--; draw(); } }; if(pn) pn.onclick=e=>{ e.stopPropagation(); if(pg<pages.length-1){ pg++; draw(); } }; }
     }; draw();
   }
   function done(){

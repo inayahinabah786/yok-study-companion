@@ -9,9 +9,9 @@ const addNotes=(cid,list)=>{const c=course(cid); c.notes=(c.notes||[]).concat(li
 
 // ===================== AQEEDAH =====================
 addCards('aqeedah',[
-KK('g_e1',`Why does Allah say "We" and "He" in the Qur'an? (class: memorize an answer)`,`"We" is the plural of majesty and authority. It does not mean more than one God. "Huwa" (He) is grammatical masculine gender and does not mean that Allah is male.`,`The teacher said to get one of these answers and memorize it (Oct 27).`,`Aqeedah class, Oct 27`),
+KK('g_e1',`Why does Allah say "We" and "He" in the Qur'an? (class: memorize an answer)`,`"We" is the plural of majesty and authority. It does not mean more than one God. "Huwa" (He) is grammatical masculine gender and does not mean that Allah is male.`,`Class said to get one of these answers and memorize it (Oct 27).`,`Aqeedah class, Oct 27`),
 KK('g_e2',`Aqeedah and Shari'ah`,`Aqeedah is what I believe. Shari'ah is what I practise (prayer, zakah, fasting, Hajj, dealings and conduct). There is no shari'ah without aqeedah. Faith comes with righteous deeds ("amanu wa 'amilu al-salihat").`,`Class, Sep 8.`,`Aqeedah class, Sep 8`),
-KK('g_e3',`Children who die before accountability, and a non-Muslim parent`,`Anyone who was not yet accountable (not mukallaf) goes to Jannah. The intercession of anyone does not benefit a non-Muslim parent: "If anybody would have done it, it would have been the Rasul for his uncle. Memorize this."`,`Class, Nov 10. The teacher's point is that even the Prophet ﷺ could not benefit his uncle Abu Talib beyond lightening his punishment. Her other remarks about children are her own sayings and are not added here.`,`Aqeedah class, Nov 10`),
+KK('g_e3',`Children who die before accountability, and a non-Muslim parent`,`Anyone who was not yet accountable (not mukallaf) goes to Jannah. The intercession of anyone does not benefit a non-Muslim parent: "If anybody would have done it, it would have been the Rasul for his uncle. Memorize this."`,`Class, Nov 10. Class's point is that even the Prophet ﷺ could not benefit his uncle Abu Talib beyond lightening his punishment. Her other remarks about children are her own sayings and are not added here.`,`Aqeedah class, Nov 10`),
 KK('g_e4',`The three reasons not to add extras in an exam answer`,`"Answer it, bring the proofs, and you're done." Extras expose you to three things: waste of time, more writing, and more mistakes.`,`Class, Nov 10. Start with the evidence and keep to the question.`,`Aqeedah class, Nov 10`),
 AT2(1,'شريعة',"sharīʿah (aqeedah course)","What you practise: prayer, zakah, fasting, Hajj, dealings and conduct. Aqeedah is what you believe.","No shari'ah without aqeedah (class, Sep 8).",false,'Aqeedah class, Sep 8'),
 AT2(2,'معطلة',"Muʿaṭṭilah","Those who deny Allah's attributes in order to avoid likening Him to creation.","One of the two groups that went astray on the attributes (Matn 72).",false,'Aqeedah class, Nov 10'),
@@ -22,11 +22,11 @@ AT2(5,'إبليس / شيطان',"Iblīs and shayṭān","Iblis is the proper nam
 addNotes('aqeedah',[
 {id:'ag1',title:'Structure of the Matn and how to study it',sub:'Class Sep 8, Sep 15, Oct 20',src:'Aqeedah class notes',body:`• Structure (Oct 20): Matn 1-39 describe Allah Himself. From Matn 40 the creed moves to the Prophet ﷺ and the Qur'an. The Qur'an was sent to replace the earlier scriptures, which were for a specific people, time and place; the Qur'an is for all times and places.
 • Aqeedah is what I believe; shari'ah is what I practise; there is no shari'ah without aqeedah (Sep 8).
-• A way the teacher suggested to study each matn: write the matn, one verse for it and one example from your life; then highlight and review only what you highlighted.
+• A way class suggested to study each matn: write the matn, one verse for it and one example from your life; then highlight and review only what you highlighted.
 • Exam answers: answer the question, bring the proofs, and stop. Extras cost time, add writing and add mistakes (Nov 10).
 • Why "We" and "He" for Allah? "We" is the plural of majesty and does not mean more than one God. "Huwa" is grammatical gender, not a statement that Allah is male (Oct 27).`},
 {id:'ag2',title:'Attributes, the seeing of Allah and the names of the Hereafter',sub:'Matn 69-72 (class Nov 3 and Nov 10)',src:'Aqeedah class notes',body:`• Two groups went astray on the attributes: the Mu'attilah, who deny them to avoid likening, and the Mushabbihah, who liken Allah to creation. Matn 72: whoever does not guard against negation (nafy) and likening (tashbih) has erred. Ahl al-Sunnah affirm without likening and without denying (42:11). "Allah sees and you see, but not alike."
-• The seeing of Allah in the Hereafter is established by mutawatir hadiths (class, Nov 3). The teacher also called the Sunnah "the second revelation" (al-wahy al-thani).
+• The seeing of Allah in the Hereafter is established by mutawatir hadiths (class, Nov 3). Class also called the Sunnah "the second revelation" (al-wahy al-thani).
 • Dar al-Salam (the Abode of Peace) is a name of Jannah (Matn 69-70). The class said to know the other names of Jannah and of the Fire too.
 • The Isra' is mentioned in Surah Al-Isra' 17:1. The Mi'raj is mentioned in Surah An-Najm 53:13-18, the sight at the Lote Tree of the Utmost Boundary (class: memorize this).`},
 {id:'ag3',title:'Intercession, sins and who stays in the Fire',sub:'Matn 82-83 (class Dec 2, Nov 10)',src:'Aqeedah class notes',body:`• Two kinds of intercession: between people, good or evil (Surah An-Nisa' 4:85), and with Allah, which is only by His permission and only for people of tawhid.
@@ -39,7 +39,7 @@ addNotes('aqeedah',[
 • Qadar is part of faith in Allah's names and attributes. Allah is beyond time and place and is the Creator of both. The unseen (ghayb) is whatever is hidden in time or place (Dec 9).
 • The Prophet ﷺ himself did not know the unseen except what Allah told him: 7:188.
 • "From the evil of what He created" (113:2): we do not attribute evil to Allah. Names such as al-Qahhar, al-Muntaqim and al-'Adl teach us our servitude.
-• Two wills: the will built into the universe (kawniyyah) and the legislating will (shar'iyyah). Allah does not approve disbelief, and He does not like corruption (fasad), whether in nature or in legislation. The teacher cited Ibn al-Qayyim: the purpose of the Shari'ah is to bring the greatest benefit in this world and the next.
+• Two wills: the will built into the universe (kawniyyah) and the legislating will (shar'iyyah). Allah does not approve disbelief, and He does not like corruption (fasad), whether in nature or in legislation. Class cited Ibn al-Qayyim: the purpose of the Shari'ah is to bring the greatest benefit in this world and the next.
 • Rabbani: one who connects himself to the Lord and submits his will to Allah's will.
 • "I seek refuge in You from You": taking refuge in Allah's mercy from His punishment.
 • Do not look for signs in dreams or coincidences to decide matters. Look to what Islam told you to look at: religion, health and character (Dec 9).`},
@@ -49,7 +49,7 @@ addNotes('aqeedah',[
 ]);
 const addQuiz=(cid,q)=>{const c=course(cid); c.quizzes=(c.quizzes||[]).concat([q]);};
 addQuiz('aqeedah',Q('agp','Aqeedah gap-fill: recall (Matn 69-91)','Practice on points added from classes 10 to 13. NOT a real quiz.',[
-TF("The Mi'raj is mentioned in Surah An-Najm (53) and the Isra' in Surah Al-Isra' (17).",true,"The teacher said to memorize this (Nov 10).","False swaps or drops the surahs.",'Aqeedah class, Nov 10'),
+TF("The Mi'raj is mentioned in Surah An-Najm (53) and the Isra' in Surah Al-Isra' (17).",true,"Class said to memorize this (Nov 10).","False swaps or drops the surahs.",'Aqeedah class, Nov 10'),
 M("Which are the two groups that went astray on Allah's attributes?",["Those who deny them (Mu'attilah) and those who liken Allah to creation (Mushabbihah)","Ash'aris and Maturidis","Khawarij and Murji'ah","Sufis and Salafis"],[0],"Matn 72: whoever does not guard against negation and likening has erred. Ahl al-Sunnah affirm without likening and without denying (42:11).",{1:"Not the two groups named in class.",2:"Those are groups on the question of sins and faith.",3:"Not the groups named in class."},'Aqeedah class, Nov 10'),
 TF("The intercession of the Prophet ﷺ benefits a non-Muslim parent.",false,"Class: if anybody could have done it, it would have been the Prophet ﷺ for his uncle. Memorize this.","True contradicts the class point.",'Aqeedah class, Nov 10'),
 M("Which verse is about a good or an evil intercession between people?",["4:85","17:79","7:188","113:2"],[0],"Surah An-Nisa' 4:85: whoever intercedes for a good cause has a share, and whoever intercedes for an evil cause has a portion.",{1:"17:79 is the praised station (al-Maqam al-Mahmud).",2:"7:188 is about the unseen.",3:"113:2 is about the evil of what He created."},'Aqeedah class, Dec 2'),
@@ -59,8 +59,8 @@ M("Which verse is the covenant taken from the prophets, including Nuh, Ibrahim, 
 
 // ===================== FIQH =====================
 addCards('fiqh',[
-KK('g_e5',`Tasbih in ruku' and sujud: the minimum`,`Answer on the quiz and exam: the minimum is one ("Subhana Rabbiyal-'Azim" in ruku', "Subhana Rabbiyal-A'la" in sujud). Class (Oct 26): the teacher said to at least say it three times, and more is allowed.`,`The quiz key follows the book (minimum one). Three is the recommended practice.`,`Fiqh class, Oct 26; Quiz 3 key`),
-KK('g_e6',`Raising the hands: four places`,`The class text (author): the hands are raised at four points. The teacher added that this is the view of most scholars: the Hanafi school does not hold it, and it is disliked in the Maliki school. The exam answer follows the author.`,`Class, Oct 26. For tests the class rule is: use what is on the slides or in the book, not your own school.`,`Fiqh class, Oct 26`),
+KK('g_e5',`Tasbih in ruku' and sujud: the minimum`,`Answer on the quiz and exam: the minimum is one ("Subhana Rabbiyal-'Azim" in ruku', "Subhana Rabbiyal-A'la" in sujud). Class (Oct 26): class said to at least say it three times, and more is allowed.`,`The quiz key follows the book (minimum one). Three is the recommended practice.`,`Fiqh class, Oct 26; Quiz 3 key`),
+KK('g_e6',`Raising the hands: four places`,`The class text (author): the hands are raised at four points. Class added that this is the view of most scholars: the Hanafi school does not hold it, and it is disliked in the Maliki school. The exam answer follows the author.`,`Class, Oct 26. For tests the class rule is: use what is on the slides or in the book, not your own school.`,`Fiqh class, Oct 26`),
 KK('g_e7',`Leading the prayer: the ruling of congregation`,`Most scholars: an emphasized sunnah (sunnah mu'akkadah). Shafi'i: fard kifayah. Hanafi: wajib or fard (the class said it differs). Maliki: sunnah mu'akkadah. The proof of those who say obligatory is the hadith about burning the houses, and the blind man who was told to respond.`,`The class named these four. Say "at the least, an emphasized sunnah" if you are unsure.`,`Fiqh class, Nov 23`),
 KK('g_e8',`Shortening the prayer: the time frame`,`Majority: four days and four nights. Hanafi: fifteen days. Ibn Taymiyyah: no limit. The textbook author follows Ibn Taymiyyah's view, so on an exam answered from the author the "no limit" view may be the key.`,`Class, Dec 7.`,`Fiqh class, Dec 7`),
 KK('g_e9',`Only three prostrations outside the prayer`,`The prescribed prostrations outside the prayer's own sujud are three: for recitation (tilawah), thanks (shukr) and forgetfulness (sahw). Any other prostration, for example for du'a, is disliked or an innovation in all schools.`,`Class, Nov 23.`,`Fiqh class, Nov 23`)
@@ -113,7 +113,7 @@ addNotes('fiqh',[
 • Hajj and 'Umrah: all that is allowed except tawaf; the ihram is valid while menstruating; sa'i only after tawaf.
 • Tayammum: surfaces are soil, sand, rock and a clean clay wall (whether dust must reach the hand is disputed; one strike or two). 'Ammar rolled in the dust in the narration. You may carry sand on a plane.`},
 {id:'fg8',title:'Where the class and the book or quiz differ',sub:'For exam answers',src:'Fiqh class notes',body:`The class rule (Sep 13, Oct 25, Nov 2, Nov 23): for tests and the exam, answer from the slides or the book, not from your own school.
-• Tasbih in ruku' and sujud: the quiz key says the minimum is one; the teacher said three at least. Answer one.
+• Tasbih in ruku' and sujud: the quiz key says the minimum is one; class said three at least. Answer one.
 • Salawat in the final tashahhud: the textbook (vol. 1, p. 133) says preferred, not obligatory; Shafi'i and Hanbali hold it obligatory; the class (Oct 25) said the whole final tashahhud is required including the salawat. Answer from the book and mention the class view.
 • Raising the hands: the author says sunnah in four places; Hanafi do not hold it; Maliki dislike it (class, Oct 26).
 • Sujud tilawah: the class text counts 15 places; school numbers were not given in class.
@@ -121,7 +121,7 @@ addNotes('fiqh',[
 • Qasr duration: the author takes Ibn Taymiyyah's no-limit view.
 • Mosque rewards: use 100,000 (al-Haram), 1,000 (an-Nabawi), 500 (al-Aqsa). A second narration read on Nov 9 gave 10,000 for the Prophet's mosque.`}
 ]);
-addQuiz('fiqh',Q('fgp','Fiqh gap-fill: recall (Nov to Dec classes)','Practice on points added from the later classes. NOT a real quiz.',[
+addQuiz('fiqh',Q('fg2p','Fiqh gap-fill: recall (Nov to Dec classes)','Practice on points added from the later classes. NOT a real quiz.',[
 TF("A woman leading women stands in front of the row.",false,"She stands in the middle of the row (A'ishah and Umm Salamah).","True forgets the practice of A'ishah and Umm Salamah.",'Fiqh class, Nov 23'),
 TF("Qunut is recited in witr in all four schools.",false,"Maliki do not recite qunut in witr; Maliki and Shafi'i recite it in Fajr.","True ignores the Maliki view.",'Fiqh class, Nov 2'),
 TF("Driving 48 miles around your own city lets you shorten the prayer.",false,"One condition is that the journey goes outside the city limits.","True drops the city-limit condition.",'Fiqh class, Dec 7'),

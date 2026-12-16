@@ -1,4 +1,4 @@
-// Hadith class notes. Source: the verified Hadith study guides 1-11 and the "YOK Hadith Finals Review Sheet" (classes to Dec 6; Hadith 1-16 of al-Nawawi's Forty).
+// Hadith class notes. Source: the verified Hadith study the "YOK Hadith Finals Review Sheet" (classes to Dec 6; Hadith 1-16 of al-Nawawi's Forty).
 YOK.notes('hadith',[
 N('h01','Hadith sciences: the basics','Terms, grading, collections',
 `• Hadith: any statement (qawl), action (fi'l), tacit approval (taqrir) or description (sifah) of the Prophet ﷺ.

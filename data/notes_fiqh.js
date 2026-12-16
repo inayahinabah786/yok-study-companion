@@ -1,4 +1,4 @@
-// Fiqh class notes, class by class. Source: the verified Fiqh study guides 01-24 and the "Finals Review: Fiqh" handout (Sheikha Zehra Hazratji; textbook Fiqh us-Sunnah, Sayyid Sabiq).
+// Fiqh class notes, class by class. Source: the verified Fiqh study the "Finals Review: Fiqh" handout (Sheikha Zehra Hazratji; textbook Fiqh us-Sunnah, Sayyid Sabiq).
 // Rule from class: on quizzes and exams, answer by the textbook (Fiqh us-Sunnah) where it differs from your own madhhab, unless the note says the class view is the one to use.
 YOK.notes('fiqh',[
 N('f01','Class 1 · Introduction to Fiqh','Fiqh, Shari\'ah, ijtihad, the five rulings',
@@ -29,7 +29,7 @@ THE FIVE RULINGS
 • Haram: punished for doing, rewarded for leaving (riba, abandoning salah).
 
 GRADING OF THE COURSE: class participation 25%, semester exams 25%, finals 50%.`,
-'Fiqh guide 01; Finals Review: Fiqh §2A'),
+'Fiqh class; Finals Review: Fiqh §2A'),
 N('f02','Classes 2-3 · The four Imams and the madhhabs','Who they were, their sources, why scholars differ',
 `SIX STAGES OF FIQH: Foundation (609-632), Establishment (632-661), Building (661-750), Flowering and Codification (750-950), Consolidation (950-1258), Stagnation (1258 on).
 SIX CENTERS OF LEARNING: Makkah, Madinah, Kufa, Basra, Sham, Egypt.
@@ -53,7 +53,7 @@ IKHTILAF (legitimate difference) comes from: words with more than one meaning (q
 MURSAL: a Successor quotes the Prophet without naming the Companion.
 EACH IMAM told his followers to drop his words if they contradict the Sunnah.
 THE LAYPERSON follows one recognized madhhab or a trustworthy scholar. Changing madhhab is not haram; fatwa shopping is not allowed.`,
-'Fiqh guides 02-03; Finals Review: Fiqh §2A and §3'),
+'Fiqh class; Finals Review: Fiqh §2A and §3'),
 N('f03','Classes 4-7 · Purification (taharah)','Water, impurities, wudu, wiping, ghusl, tayammum',
 `TAHARAH: purity, the precondition of prayer. "The key to prayer is purification, its opening is the takbir, its conclusion the taslim" (Abu Dawud 61). Half of faith (slides).
 HADATH: ritual impurity. Asghar (minor) needs wudu; akbar (major) needs ghusl. NAJASAH: physical filth on body, clothes or place.
@@ -84,7 +84,7 @@ GHUSL: washing the entire body. REQUIRED (five): semen discharge with stimulatio
 Barriers: nail polish and waterproof glue block water; henna does not.
 
 TAYAMMUM (aiming for pure soil to wipe the face and hands): allowed when there is no water, harm, extreme cold, danger or difficulty reaching it, water is needed for drinking, or the prayer time is ending. Method: intention, basmalah, strike pure ground, wipe the face and hands to the wrists. Finding water after the prayer: no repeat. Before praying or during the prayer: tayammum is void. With janabah, ghusl is still needed when water is found.`,
-'Fiqh guides 04-07; Finals Review: Fiqh §2B and §3'),
+'Fiqh class; Finals Review: Fiqh §2B and §3'),
 N('f04','Classes 8-10 · Menstruation, nifas and istihadah','Definitions, durations, what is forbidden and permitted',
 `DEFINITIONS
 • Hayd: blood that exits the uterus naturally from a healthy adult woman. Nifas: postnatal bleeding. Istihadah: bleeding from a vein ('irq), not menstruation; the woman is mustahadah. Tuhr: purity between periods.
@@ -105,7 +105,7 @@ FORBIDDEN IN MENSES: prayer (never made up), fasting (made up), tawaf, staying i
 PERMITTED: dhikr, du'a, listening to Qur'an, attending 'Eid (staying away from the rows), "do everything except intercourse" (Muslim 302).
 MAKING UP: fasts yes, prayers no (Muslim 335).
 Becoming pure at night and delaying ghusl past sunrise: the fast is valid.`,
-'Fiqh guides 08-10; Finals Review: Fiqh §2C and §3'),
+'Fiqh class; Finals Review: Fiqh §2C and §3'),
 N('f05','Classes 11-12 · Prerequisites, prayer times and the adhan','Who must pray, the five times, forbidden times, adhan and iqamah',
 `SALAH: obligatory five times daily; commanded directly at al-Mi'raj (reduced from 50 to 5 with the reward of 50). Fard 'ayn = individual obligation; fard kifayah = communal.
 WHO MUST PRAY: a Muslim, sane, adult, free of menses and nifas. Puberty without signs: 15 lunar years (majority), 18 (Maliki). Teach at 7, discipline lightly at 10 (Abu Dawud 4403, the pen is lifted).
@@ -129,7 +129,7 @@ ADHAN
 • Ruling: sunnah mu'akkadah (majority) or fard kifayah (Hanbali). 15 phrases (19 with repetition). Fajr adds tathwib ("as-salatu khayrun minan-nawm"); two calls for Fajr.
 • Iqamah: Hanafi, phrases doubled; Shafi'i and Hanbali, singular except takbir and "qad qamat".
 • The listener repeats the caller, says hawqalah (la hawla wa la quwwata illa billah) at the two hayya'alas, then salawat and the wasilah du'a. Du'a between adhan and iqamah is not rejected.`,
-'Fiqh guides 11-12; Finals Review: Fiqh §2D and §3'),
+'Fiqh class; Finals Review: Fiqh §2D and §3'),
 N('f06','Classes 13-14 · Pillars and sunan of the prayer','The man who prayed badly, pillars, the four schools, the sunan',
 `THE HADITH OF THE MAN WHO PRAYED BADLY (Bukhari 757, Muslim 397): "Go back and pray, for you have not prayed" (three times). The lesson is calm, correct prayer (tuma'ninah).
 
@@ -150,7 +150,7 @@ KEY POINTS
 
 SUNAN: raising the hands at four points (opening, going into ruku', rising, standing for the third rak'ah); right hand over left on the chest (quiz key); du'a al-istiftah; ta'awwudh; Amin; a surah after Fatihah; tasbih in ruku' ("Subhana Rabbiyal-'Azim") and sujud ("Subhana Rabbiyal-A'la"), minimum one, three preferred; takbir at each movement; iftirash (sitting on the left foot, right upright: first tashahhud and between sujuds) and tawarruk (bottom on the floor, left foot under the right leg: final tashahhud).
 LOUD RECITATION: Fajr, the first two of Maghrib and 'Isha, Jumu'ah, 'Eids, eclipse, rain.`,
-'Fiqh guides 13-14; Finals Review: Fiqh §2D and §3'),
+'Fiqh class; Finals Review: Fiqh §2D and §3'),
 N('f07','Classes 15-16 · Dhikr after prayer, nawafil, witr and qunut','Rawatib, what to say after salah, witr rulings',
 `AFTER THE PRAYER (Muslim 591): istighfar three times, "Allahumma antas-salam", tahlil, 33-33-33 tasbih, Ayat al-Kursi, the Mu'awwidhat.
 
@@ -167,7 +167,7 @@ WITR (the odd number)
 QUNUT (a dedicated supplication while standing)
 • Hanafi: before ruku', all year. Hanbali: after ruku', all year. Shafi'i: after ruku', second half of Ramadan. Maliki: none in witr.
 QADA' OF WITR: Hanafi, 3 rak'ahs with qunut. Shafi'i and Hanbali, an even number by day.`,
-'Fiqh guides 15-16; Finals Review: Fiqh §2E and §3'),
+'Fiqh class; Finals Review: Fiqh §2E and §3'),
 N('f08','Classes 17-19 · Night prayers and prayers of purpose','Qiyam, tahajjud, tarawih, duha, istikharah, hajah, tasbih, tawbah',
 `QIYAM AL-LAYL: standing the night; any worship between 'Isha and Fajr, no sleep needed. TAHAJJUD: the voluntary night prayer, some say after sleeping. Maxim: every tahajjud is qiyam al-layl, but not every qiyam al-layl is tahajjud.
 • The night prayer was never more than 11 rak'ahs (4, 4, 3, per 'A'ishah). A missed portion is prayed between Fajr and Dhuhr (Muslim 747); the Prophet prayed 12 by day.
@@ -178,7 +178,7 @@ ISTIKHARAH: seeking the best (khayr) from Allah between two permissible options.
 SALAT AL-HAJAH: two rak'ahs asking for a specific need.
 SALAT AT-TASBIH: 4 rak'ahs with 75 tasbihat per rak'ah (15, then 10 in six places), 300 in total. Frequency: daily, weekly, monthly, yearly or once in a lifetime. Ahmad weak; Hanafi encourages. Never mu'akkadah; do not pray it in congregation.
 TAWBAH: immediate obligation; the prayer of tawbah is only recommended. Three conditions: stop the sin, regret it, firm resolve not to return. A fourth for human rights: return the rights or seek forgiveness.`,
-'Fiqh guides 17-19; Finals Review: Fiqh §2E and §3'),
+'Fiqh class; Finals Review: Fiqh §2E and §3'),
 N('f09','Classes 20-21 · Eclipse, rain and the occasional prostrations','Kusuf and khusuf, istisqa\', tilawah, shukr, sahw',
 `ECLIPSE PRAYER (kusuf = solar, khusuf = lunar; terms often interchanged)
 • Sunnah mu'akkadah for men and women. No adhan; call "As-salatu jami'ah". Recite aloud.
@@ -191,7 +191,7 @@ SUJUD AT-TILAWAH: one prostration on reciting or hearing an ayah of prostration.
 SAJDAT ASH-SHUKR: a single prostration outside the prayer for a blessing or deliverance; no two rak'ahs of shukr.
 SUJUD AS-SAHW: two prostrations to repair an unintentional error: deficiency (naqs), addition (ziyadah) or doubt (shakk). It cannot repair a missing pillar. In doubt: build on certainty (the lesser number). Hanafi: one taslim, then two sujuds, then repeat the tashahhud. Maliki: before the taslim for deficiency, after for addition. Shafi'i: before the taslim. Hanbali: before by default.
 Hadith of Dhul-Yadayn: the Prophet gave the taslim after two rak'ahs (Bukhari and Muslim).`,
-'Fiqh guides 20-21; Finals Review: Fiqh §2E and §3'),
+'Fiqh class; Finals Review: Fiqh §2E and §3'),
 N('f10','Classes 22-23 · Congregational prayer, the masjid and the sutrah','Jama\'ah, imamah, positions, three mosques, disliked places',
 `RULING FOR MEN: Maliki, sunnah mu'akkadah (also Fiqh us-Sunnah); Shafi'i, fard kifayah; Hanafi, wajib; Hanbali, fard 'ayn. Minimum two (imam and one follower). Reward: 25 to 27 times that of praying alone.
 WOMEN: home is better; they may not be prevented from attending; no perfume.
@@ -207,7 +207,7 @@ TAHIYYAT AL-MASJID: two rak'ahs on entering before sitting (Bukhari 444, Muslim 
 SEVEN DISLIKED PLACES: dunghill, slaughterhouse, graveyard, middle of the road, bathhouse, camel pens, roof of the Ka'bah.
 FORBIDDEN IN THE MASJID: announcing lost items, trading, vain poetry, circles before Jumu'ah, raising voices. Tashbik (interlacing the fingers) is disliked on the way to and in the masjid.
 SUTRAH: a barrier in front of the one praying; sunnah mu'akkadah; about a saddle-peg height (12 to 18 inches). The imam's sutrah serves the followers. Crossing in front is a major sin, but it does not void the prayer (textbook).`,
-'Fiqh guides 22-23; Finals Review: Fiqh §2E and §3'),
+'Fiqh class; Finals Review: Fiqh §2E and §3'),
 N('f11','Class 24 · What is allowed, disliked and invalidating; missed, sick, fear and traveler\'s prayer','Mubtilat, makruhat, qada\', qasr and jam\'',
 `ALLOWED IN PRAYER (when needed): crying from fear, turning the head, killing a snake or scorpion, a few steps, carrying a child (clean), gesturing a greeting, saying SubhanAllah (men) or clapping (women).
 DISLIKED (makruhat): fidgeting, hands on the hips, raising the eyes, closing the eyes without need, covering the mouth, praying when food is served or when needing the toilet, sadl (letting the garment hang to the ground). No sin; rewarded for leaving.
@@ -219,5 +219,5 @@ FEAR PRAYER (salat al-khawf, 4:102, 2:239): four becomes two; Maghrib stays thre
 QASR (shortening): Hanafi obligatory; Maliki stressed sunnah; Hanbali and Shafi'i preferred. Class distance: about 48 miles. Duration: majority 4 days, Hanafi 15 days, Ibn Taymiyyah no limit. It starts on leaving the city.
 JAM' (combining): in travel, the majority allow it, the Hanafis do not. At 'Arafah and Muzdalifah (Hajj): all schools. In rain: for the mosque congregation, majority.
 Terms: muqim = resident, musafir = traveler.`,
-'Fiqh guide 24; Finals Review: Fiqh §2D-E and §3')
+'Fiqh class; Finals Review: Fiqh §2D-E and §3')
 ]);
