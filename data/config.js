@@ -6,5 +6,5 @@ window.YOK_CONFIG = {
   appName: "YOK Study Companion",
   termLabel: "Fall 2026",
   masteryStreak: 3,   // right answers in a row needed to leave the Drill list
-  contentUpdated: "2026-12-13"
+  contentUpdated:'2026-12-16'
 };

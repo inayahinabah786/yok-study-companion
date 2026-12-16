@@ -342,9 +342,27 @@ function drillList(cid){
   if(items.length) document.getElementById('st').onclick=()=>session(null, items, false, ()=>drillList(cid), 'Drill');
 }
 function about(){
-  shell('About & sources', `<div class="card" style="border-color:var(--acc)"><b>Not an official resource</b><br><span class="mut">This is a private study aid made by a student for personal use. It is <b>not affiliated with, endorsed by, or an official resource of Jannah Institute</b>. It is shared only with students registered in the Year of Knowledge program. Please share it only with registered YOK sisters, for example in the YOK Telegram group. Always check the official class materials and your teachers.</span></div><div class="card" style="border-color:var(--acc)"><b>💬 Found an issue?</b><br><span class="mut">If you spot a mistake, a wrong answer or something that is not working, please contact Ināyah Inābah on Telegram (<a href="https://t.me/inayahinabah786" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@inayahinabah786</a>) so it can be fixed for everyone.</span></div><div class="card"><b>${esc(C.appName)}</b><br><span class="mut">Content updated ${esc(C.contentUpdated)}. Built from the actual class quizzes, the verified finals handouts and class materials.</span></div>
-  <div class="card"><h3>Who is who</h3><ul><li><b>Usmani</b>: Mufti Muhammad Taqi Usmani, <i>An Approach to the Qur'anic Sciences</i> (Ulum al-Quran course book).</li><li><b>Qadhi</b>: Shaykh Yasir Qadhi, <i>An Introduction to the Sciences of the Qur'aan</i> (course book).</li><li><b>al-Suyuti</b>: Imam Jalal al-Din al-Suyuti, <i>al-Itqan fi ʿUlum al-Qurʾan</i> (classical reference used in class).</li><li><b>al-Zarqani</b>: author of <i>Manahil al-ʿIrfan fi ʿUlum al-Qurʾan</i>, recommended by the teacher for Arabic readers.</li><li><b>Titles</b>: Sayyiduna (our master) is used for male Companions and Sayyidatuna for female Companions, with raḍiyAllāhu ʿanhu / ʿanhā, and ﷺ after the Prophet.</li></ul></div><div class="card"><h3>How it works</h3><ul><li><b>Updated through the year</b>: new quizzes, Must Knows and notes are added in step with our classes.</li><li><b>Always current</b>: updates arrive on their own. If you have installed the app on your phone, close it completely (swipe it away) and open it again to receive the latest version.</li><li><b>Study</b>: every answer explains why the right option is right and why each wrong option is wrong.</li><li><b>Drill</b>: misses are saved on this device (not shared, not synced) and repeat until you get them right ${C.masteryStreak} times in a row.</li></ul></div>
-  <div class="card"><h3>Source checks</h3><ul><li>Where class and a textbook differ, the app shows what was taught in class and marks the textbook view separately, because the class stressed it.</li><li>General sources: class lecture notes and slides, assigned readings, Sunnah.com, Quran.com, Turath.io and TA announcements.</li><li>Qur'an verses were checked against Quran.com text (Sahih International) via the Quran.ai connector.</li><li>Hadith in Sahih al-Bukhari and Sahih Muslim are accepted as authentic by consensus. Grades for other collections are from sunnah.com, with the grader named: al-Albani (Abu Dawud); Darussalam (Tirmidhi, Ibn Majah, Nasa'i).</li><li>Where a quiz answer key was not released, the answer is derived from the class handout and is badged as such.</li></ul></div>
+  shell('About & sources', `<div class="card" style="border-color:var(--acc)"><b>Not an official resource</b><br><span class="mut">This is a private study aid made by a student for personal use. It is <b>not affiliated with, endorsed by, or an official resource of Jannah Institute</b>. It is shared only with students registered in the Year of Knowledge program. Please share it only with registered YOK sisters, for example in the YOK Telegram group. Always check the official class materials and your teachers.</span></div><div class="card"><h3>How it works</h3><p class="mut" style="font-size:.88rem;margin-top:0">${esc(C.appName)}. Content updated ${esc(C.contentUpdated)}.</p><ul>
+  <li><b>Choose a course, then a door.</b> Each course has three tabs: <b>Learn</b> (one door for every topic, then <i>Learn it</i>, <i>Flashcards</i> or <i>Quiz me</i>), <b>Resources</b> (class notes, Must Knows, definitions, essential surahs) and <b>Test yourself</b> (practice quizzes, past quizzes and final exam practice).</li>
+  <li><b>Study:</b> every answer explains why the right option is right and why each wrong option is wrong.</li>
+  <li><b>Worth another look:</b> questions you miss are saved on this device only (not shared, not synced) and come back gently until you get them right ${C.masteryStreak} times in a row.</li>
+  <li><b>Your lamp:</b> the more you learn, the more your light grows. It only ever grows.</li>
+  <li><b>Always current:</b> new quizzes, Must Knows and notes are added in step with the classes. If you installed the app on your phone, close it completely (swipe it away) and open it again to receive the latest version.</li></ul></div>
+  <div class="card" data-nofn="1"><h3>Our sources</h3><p class="mut" style="font-size:.88rem;margin-top:0">Books and collections only. Every answer says where it comes from.</p>
+  <ul><li><b>Fiqh:</b> <i>Fiqh al-Sunnah</i> by Sayyid Sabiq.</li>
+  <li><b>Qur'anic Sciences:</b> <i>An Approach to the Qur'anic Sciences</i> by Mufti Muhammad Taqi Usmani; <i>An Introduction to the Sciences of the Qur'aan</i> by Shaykh Yasir Qadhi; <i>al-Itqan fi ʿUlum al-Qurʾan</i> by Imam Jalal al-Din al-Suyuti; <i>Manahil al-ʿIrfan fi ʿUlum al-Qurʾan</i> by Muhammad ʿAbd al-ʿAzim al-Zarqani.</li>
+  <li><b>Aqeedah:</b> <i>al-ʿAqidah al-Tahawiyyah</i> by Imam al-Tahawi, with <i>A Commentary on the Creed of Imam al-Tahawi</i> by Shaykh Salih al-Fawzan.</li>
+  <li><b>Hadith:</b> <i>The Forty Hadith</i> by Imam Yahya ibn Sharaf al-Nawawi, with <i>Jamiʿ al-ʿUlum wa'l-Hikam</i> by Imam Zayn al-Din Ibn Rajab al-Hanbali.</li>
+  <li><b>Tazkiyah:</b> <i>Madarij al-Salikin</i> by Imam Ibn al-Qayyim al-Jawziyyah, <i>Manazil al-Sa'irin</i> by al-Harawi, and <i>The Inner Secrets of Worship</i> by Imam Ibn Qudamah al-Maqdisi.</li>
+  <li><b>Companion profiles:</b> <i>al-Tabaqat al-Kubra</i> (Ibn Saʿd), <i>Tahdhib al-Tahdhib</i> (Ibn Hajar), <i>Usd al-Ghabah</i> (Ibn al-Athir), <i>al-Bidaya wa al-Nihaya</i> (Ibn Kathir), <i>al-ʿIqd al-Thamin</i> (al-Taqi al-Fasi) and <i>Muʿjam al-Mufassirin</i>.</li>
+  <li><b>Hadith collections:</b> Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jamiʿ al-Tirmidhi, Sunan Ibn Majah, Sunan al-Nasa'i, Muwatta' Malik and Musnad Ahmad.</li>
+  <li><b>Checking tools:</b> Quran.com (Sahih International), Sunnah.com, Qaf, Turath.io and IslamQA for fatwas, plus the course slides, lecture notes and finals handouts.</li>
+  <li><b>Titles:</b> Sayyiduna (our master) is used for male Companions and Sayyidatuna for female Companions, with raḍiyAllāhu ʿanhu / ʿanhā, and ﷺ after the Prophet.</li></ul></div>
+  <div class="card"><h3>How we check</h3><ul><li>Where class and a textbook differ, the app shows what was taught in class and marks the textbook view separately, because the class stressed it.</li>
+  <li>Qur'an verses were checked against Quran.com (Sahih International).</li>
+  <li>Hadith in Sahih al-Bukhari and Sahih Muslim are accepted as authentic by consensus. Grades for other collections are from sunnah.com, with the grader named: al-Albani (Abu Dawud); Darussalam (Tirmidhi, Ibn Majah, Nasa'i).</li>
+  <li>Where a quiz answer key was not released, the answer is derived from the class handout and is badged as such.</li></ul></div>
+  <div class="card" style="border-color:var(--acc)"><b>💬 Found an issue?</b><br><span class="mut">If you spot a mistake, a wrong answer or something that is not working, please contact Ināyah Inābah on Telegram (<a href="https://t.me/inayahinabah786" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@inayahinabah786</a>) so it can be fixed for everyone.</span></div><h2>On this device</h2>
   <div class="card"><h3>My bonus reflections</h3><p class="mut" style="font-size:.88rem;margin-top:0">Copies all your saved reflection drafts, one per course, so you can paste them into your own document ahead of time.</p><button class="btn s" id="ra">Copy all my reflections</button> <span class="mut" id="rn"></span></div>
   <div class="card"><button class="btn s" id="rs">Reset my progress on this device</button><div style="height:8px"></div><button class="btn s" id="lo">Lock the app</button></div>`, null, 'about');
   let armed=false; const rs=document.getElementById('rs'); rs.onclick=()=>{ if(!armed){armed=true; rs.textContent='Tap again to erase ALL progress on this device'; return;} store={}; save(); home(); };
@@ -373,7 +391,28 @@ const SCH=[
  {re:/\bQadhi\b/g,pre:/(Yasir|Shaykh|Sheikh|Sh\.) $/,first:'Shaykh Yasir Qadhi',later:'Shaykh Yasir Qadhi',book:"An Introduction to the Sciences of the Qur'aan"},
  {re:/\b(?:al-)?Usmani\b/g,pre:/(Taqi|Mufti) $/,first:'Mufti Muhammad Taqi Usmani',later:'Mufti Taqi Usmani',book:"An Approach to the Qur'anic Sciences"},
  {re:/\b(?:al-)?Suyuti\b/g,pre:/(Imam|Din) $/,first:'Imam Jalal al-Din al-Suyuti',later:'Imam al-Suyuti',book:'al-Itqan fi ʿUlum al-Qurʾan'},
- {re:/\b(?:al-)?Zarqani\b/g,pre:/(Azim|Muhammad) $/,first:'Muhammad ʿAbd al-ʿAzim al-Zarqani',later:'al-Zarqani',book:'Manahil al-ʿIrfan fi ʿUlum al-Qurʾan'}];
+ {re:/\b(?:al-)?Zarqani\b/g,pre:/(Azim|Muhammad) $/,first:'Muhammad ʿAbd al-ʿAzim al-Zarqani',later:'al-Zarqani',book:'Manahil al-ʿIrfan fi ʿUlum al-Qurʾan'},
+  {re:/\bSabiq\b/g,pre:/(Sayyid|Syed) $/,first:'Sayyid Sabiq',later:'Sayyid Sabiq',book:'Fiqh al-Sunnah'},
+  {re:/\b(?:al-)?Fawzan\b/g,pre:/(Salih|Shaykh|Sheikh|Sh\.|Dr\.) $/,first:'Shaykh Salih al-Fawzan',later:'Shaykh al-Fawzan',book:'A Commentary on the Creed of Imam al-Tahawi'},
+  {re:/\bIbn Rajab\b/g,pre:/(Imam|Hafiz|Zayn al-Din) $/,first:'Imam Zayn al-Din Ibn Rajab al-Hanbali',later:'Imam Ibn Rajab',book:null},
+  {re:/\b(?:al-|an-)?Nawawi\b/g,pre:/(Imam|Yahya|Sharaf|Shaykh) $/,first:'Imam Yahya ibn Sharaf al-Nawawi',later:'Imam al-Nawawi',book:null},
+  {re:/\bIbn (?:al-)?Qayyim\b/g,pre:/(Imam|Shams al-Din) $/,first:'Imam Ibn al-Qayyim al-Jawziyyah',later:'Imam Ibn al-Qayyim',book:null},
+  {re:/\bIbn Qudamah\b/g,pre:/(Imam|Muwaffaq al-Din) $/,first:'Imam Ibn Qudamah al-Maqdisi',later:'Imam Ibn Qudamah',book:null}];
+function fullNames(root){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const p=n.parentElement; if(!p||p.closest('script,style,textarea,input,[data-nofn]')) return NodeFilter.FILTER_REJECT; return /Usmani|Qadhi|Suyuti|Zarqani|Sabiq|Fawzan|Ibn Rajab|Nawawi|Qayyim|Qudamah/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+  const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+  if(!nodes.length) return; const all=root.textContent||'';
+  const st=SCH.map(()=>({first:true}));
+  nodes.forEach(n=>{ let v=n.nodeValue, ch=false;
+    SCH.forEach((S,k)=>{ v=v.replace(S.re,(m,off,str)=>{ const pre=str.slice(Math.max(0,off-14),off); if(S.pre.test(pre)){ st[k].first=false; return m; }
+      let r=st[k].first?S.first:S.later; const after=str.slice(off+m.length);
+      if(st[k].first&&S.book&&all.indexOf(S.book.slice(0,18))<0) r += /^,?\s*(ch\.|chapter|pp?\.|ch\b)/i.test(after)? ', '+S.book+(/^,/.test(after)?'':',') : ' ('+S.book+')';
+      st[k].first=false; ch=true; return r; }); });
+    if(ch) n.nodeValue=v; });
+}
+window.__fullNames=fullNames;
+let fnBusy=false; const fnObs=new MutationObserver(()=>{ if(fnBusy) return; fnBusy=true; Promise.resolve().then(()=>{ try{ fullNames(document.body); }catch(e){} fnBusy=false; }); });
+fnObs.observe(document.body,{childList:true,subtree:true});
 const HON_FULL={'Abu Bakr':'Abu Bakr al-Siddiq','Umar':'Umar ibn al-Khattab','Uthman':'Uthman ibn Affan','Ali':'Ali ibn Abi Talib','Aisha':'Aisha bint Abu Bakr','Hafsah':'Hafsah bint Umar','Khadijah':'Khadijah bint Khuwaylid'};
 function hon(t,g,st){
   t=String(t==null?'':t); st=st||{gl:{}};
@@ -401,7 +440,7 @@ function hon(t,g,st){
   out=out.replace(/\b(?:Sh\.|Sheikh|Shaykh) Yasir Qadhi\b/g,'Qadhi');
   SCH.forEach(S=>{ let first=true; out=out.replace(S.re,(m,off,str)=>{ const pre=str.slice(Math.max(0,off-14),off); if(S.pre.test(pre)) { first=false; return m; }
     const after=str.slice(off+m.length); let r=first?S.first:S.later;
-    if(first){ first=false; if(str.indexOf(S.book.slice(0,18))<0){ r += /^,?\s*(ch\.|chapter|pp?\.|ch\b)/i.test(after)? ', '+S.book+(/^,/.test(after)?'':',') : ' ('+S.book+')'; } }
+    if(first){ first=false; if(S.book&&str.indexOf(S.book.slice(0,18))<0){ r += /^,?\s*(ch\.|chapter|pp?\.|ch\b)/i.test(after)? ', '+S.book+(/^,/.test(after)?'':',') : ' ('+S.book+')'; } }
     return r; }); });
   return out;
 }
