@@ -87,3 +87,16 @@ body.sheet-open{overflow:hidden}
 .dwords{flex-wrap:nowrap}.dw{min-width:0;flex:1;padding:8px 4px}.dw .ar{font-size:1.35rem}.dw .dtr{font-size:.78rem}.dw .den{font-size:.72rem;text-align:center}
 
 .dgroup{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.dgroup .dgl{font-weight:700;font-size:.88rem;text-align:center}.dgroup .dgl span{font-weight:400}.dgroup .qact{justify-content:center}
+
+/* door tiles */
+.doorgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.doortile{flex-direction:column;text-align:center;align-items:center;gap:6px;padding:18px 10px 14px;border-radius:44px 44px 14px 14px;border:1.5px solid var(--line);background:var(--card)}
+.doortile>span:last-child{width:100%}
+.doortile .bar{margin:8px auto 4px!important}
+@media (max-width:340px){.doorgrid{grid-template-columns:1fr}}
+.dico{font-size:1.7rem;line-height:1}
+.doortile b{font-size:.98rem;line-height:1.25}
+details.morewrap{padding:12px 14px;margin-top:14px}
+details.morewrap>summary{cursor:pointer}
+.doortile .dico,.doortile b{display:block}
+.doortile .dico{margin-bottom:6px}

@@ -150,13 +150,13 @@ function home(){
   const intro=heroHidden()?'':`<div class="card introbox"><b>Welcome, Dear Sister 🌿</b><p style="margin:.3em 0">Take it one small step at a time. There is no rush and no pressure.</p><div class="qact"><button class="btn s" id="rm">Read more</button><button class="btn s" id="hh">Got it, hide this</button></div></div>`;
   const dr_html=dr.length?`<div class="card"><h2 style="margin-top:0">🪔 Worth another look</h2><p class="mut" style="margin-top:0">A few questions you may want to revisit. No rush, and they clear as you get them right.</p>${dr.map(x=>`<button class="btn" data-dr="${x.c.id}">${esc(x.c.name)} <small>${x.n} to revisit</small></button>`).join('')}</div>`:'';
   shell('', `<a class="skip" href="#main">Skip to courses</a>
-  <div class="hero2"><div class="lampwrap">${lampSVG(lit,92,'h')}</div><h1>${esc(C.appName)}</h1><p class="mut" style="margin:0">Your calm space to learn, review and grow in light.</p><div class="mut" style="font-size:.85rem;margin-top:4px">Your lamp is ${lit}% lit. It only ever grows.</div></div>
+  <div class="hero2"><div class="lampwrap">${lampSVG(lit,92,'h')}</div><h1>${esc(C.appName)}</h1><p class="mut" style="margin:0">Your calm space to learn, review and grow in light.</p><div class="mut" style="font-size:.9rem;margin-top:4px">The more you learn, the more your light grows.${lit>0?` Your lamp is ${lit}% full.`:''}</div></div>
   <button class="next" id="nx"><small>Your next step</small><b>${esc(ns.label)}</b><span>${esc(ns.title)}</span></button>
   ${duaCard()}
   ${intro}${heroHidden()?`<p class="mut"><a href="#" id="hs">Show the welcome note</a></p>`:''}
   ${dr_html}
-  <h2 id="main">Your courses</h2><div class="grid">`+
-    COURSES.map(c=>{ const s=courseStats(c); const lp=lightPct(c.items); return `<button class="btn courseb" data-c="${c.id}"><span class="cl">${lampSVG(lp,34,'c'+c.id)}</span><span><b>${c.icon||''} ${esc(c.name)}</b> <small>${esc(c.sub||'')}</small><span class="bar" style="display:block;margin:8px 0 4px"><i style="width:${lp}%"></i></span><small>${lp}% lit · ${s.done} of ${s.total} tried</small></span></button>`; }).join('')+`</div>`
+  <h2 id="main">Choose a door</h2><p class="mut" style="margin-top:0">Each door opens a course. Go in any order you like.</p><div class="grid doorgrid">`+
+    COURSES.map(c=>{ const s=courseStats(c); const lp=lightPct(c.items); return `<button class="btn courseb doortile" data-c="${c.id}"><span class="cl">${lampSVG(lp,34,'c'+c.id)}</span><span><b>${c.icon||''} ${esc(c.name)}</b> <small>${esc(c.sub||'')}</small><span class="bar" style="display:block;margin:8px 0 4px"><i style="width:${lp}%"></i></span><small>${lp>0?`Light ${lp}% · ${s.done} of ${s.total} tried`:'Open the door to begin'}</small></span></button>`; }).join('')+`</div>`
   +`${examGuide()}`, null, 'home');
   $app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>course(b.dataset.c));
   $app.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>drillList(b.dataset.dr));
@@ -166,6 +166,38 @@ function home(){
   const hs=document.getElementById('hs'); if(hs) hs.onclick=e=>{ e.preventDefault(); try{localStorage.removeItem(HERO);}catch(x){} home(); };
 }
 (function(){ const bt=document.createElement('button'); bt.id='toTop'; bt.setAttribute('aria-label','Scroll to top'); bt.textContent='↑'; bt.style.display='none'; bt.onclick=()=>{ try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);} }; document.body.appendChild(bt); window.addEventListener('scroll',()=>{ bt.style.display=(window.scrollY>300)?'block':'none'; },{passive:true}); })();
+// ---- Doors by topic ----
+const dnorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[ʿʾ’'`]/g,'');
+function doorsFor(c){
+  if(c._doors) return c._doors; const defs=(YOK.doors||{})[c.id]; if(!defs) return null;
+  const res=defs.map(d=>({d,re:d.kw?new RegExp(dnorm(d.kw),'g'):null,cards:[],qs:[]}));
+  const surahD=res.find(r=>r.d.surah), examD=res.find(r=>r.d.exam)||res[res.length-1];
+  c.items.forEach(i=>{
+    const z=i.id.split('.')[1]||''; let to;
+    if(i.tag==='📖 Essential surahs'||/^es/.test(z)) to=surahD||examD;
+    else if((i.tag||'').startsWith('⭐')||/^(w|d)$/.test(z)||isDef(i)) to=examD;
+    else { const t=dnorm([i.q,(i.opts||[]).join(' '),i.answer].join(' ')); let bs=0; res.forEach(r=>{ if(!r.re) return; const n=(t.match(r.re)||[]).length; if(n>bs){bs=n;to=r;} }); if(!to) to=examD; }
+    (i.t==='card'?to.cards:to.qs).push(i);
+  });
+  return c._doors=res;
+}
+function doorUnits(c,r){ return r.d.notes.map(k=>c.notes[k]).filter(Boolean).map(n=>({head:n.title,sub:n.sub,full:n.body,pts:splitPoints(n.body),src:n.src})); }
+function openDoor(c,r){
+  const units=doorUnits(c,r), np=units.reduce((a,u)=>a+u.pts.length,0), isEx=!!r.d.exam;
+  const btn=(k,cls,txt)=>`<button type="button" class="btn ${cls}" data-dp="${k}" style="margin-bottom:10px">${txt}</button>`;
+  let h=`<p class="mut" style="margin-top:0">${isEx?'Must Knows, definitions, written answers and anything that does not belong to one topic. Choose how you would like to study it.':'Choose how you would like to study this topic. Start anywhere.'}</p>`;
+  if(np) h+=btn('learn','p',`📖 Learn it<br><small>${np} points, one at a time</small>`);
+  if(r.cards.length) h+=btn('flash',np?'s':'p',`🃏 Flashcards<br><small>${r.cards.length} ${r.cards.length===1?'card':'cards'}</small>`);
+  if(r.qs.length) h+=btn('quiz','s',`❓ Quiz me<br><small>${r.qs.length} ${r.qs.length===1?'question':'questions'}</small>`);
+  if(!np&&!r.cards.length&&!r.qs.length) h+='<p class="mut">Nothing here yet. It grows as the classes move on.</p>';
+  openSheet(dtitle(r.d.t),h,c.name);
+  document.querySelectorAll('#sheet [data-dp]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.dp; closeSheet(); window.__fresh=true;
+    if(k==='learn'){ const learn=()=>deckPage(c,'door-'+r.d.id,r.d.t,'Swipe or tap Next to go one point at a time, or switch to Full text.',units,learn); learn(); }
+    else session(c, k==='flash'?r.cards:r.qs, true, ()=>course(c.id), 'Study');
+  });
+}
+const dtitle=t=>t;
 function course(id){
   const c = COURSES.find(x=>x.id===id), s=courseStats(c);
   const resumeTxt=z=>{ const p=pos[c.id+':'+z]; return p&&p.n>0&&p.n<p.ids.length? `<br><span class="badge">▶ resume at question ${p.n+1} of ${p.ids.length}</span>`:''; };
@@ -179,6 +211,9 @@ function course(id){
     b += `<div class="card comingup"><div class="nh">📅 Coming up</div><ul>${up.length?up.map(u=>`<li><b>${esc(u.title)}</b> · ${esc(u.when)}${u.scope?`<br><span class="mut">${esc(u.scope)}</span>`:''}</li>`).join(''):`<li>Quiz or assignment: <span class="mut">not announced yet</span></li>`}${fin}</ul></div>`;
   }
   if(c.notice) b += `<div class="notice" role="note"><div class="nh"><span class="ni">🎯</span> ${esc(c.notice.h)}</div><ul>${c.notice.t.map(x=>`<li>${escH(x)}</li>`).join('')}</ul></div>`;
+  const DR=c.id!=='companions'?doorsFor(c):null;
+  if(DR){ b += `<h2 id="doors">Choose a door</h2><p class="mut" style="margin-top:0">Each door is one topic. Open any door, in any order, then choose how to study it.</p><div class="grid doorgrid">${DR.map((r,k)=>{ const all=r.cards.concat(r.qs), lp=lightPct(all), np=doorUnits(c,r).reduce((a,u)=>a+u.pts.length,0); return `<button type="button" class="btn doortile" data-door="${k}"><span class="dico" aria-hidden="true">${r.d.ico}</span><b>${escH(r.d.t)}</b><span class="bar" style="display:block;margin:8px auto 4px"><i style="width:${lp}%"></i></span><small>${lp>0?`Light ${lp}%`:'Tap to open'}</small></button>`; }).join('')}</div>`; }
+  const mark=b.length;
   const isPrac=z=>z.id==='w'||z.id==='d'||/p$/.test(z.id);
   const qBtn=z=>`<button class="btn" data-z="${z.id}"><b>${escH(z.title)}</b> <small>${z.qs.length} questions</small><br><small>${escG(z.scope||'')}</small>${resumeTxt(z.id)}${z.note?`<br><span class="badge warn">${escG(z.note)}</span>`:''}</button>`;
   const past=(c.quizzes||[]).filter(z=>!isPrac(z)), prac=(c.quizzes||[]).filter(isPrac);
@@ -198,6 +233,7 @@ function course(id){
   if(nd) mat += `<button class="btn" data-z="defs" style="border-color:var(--acc)"><b>📘 Definitions</b> <small>${nd} items</small><br><small>Exam definitions are usually the ones your teacher pointed out. Memorize these.</small>${resumeTxt('defs')}</button>`;
   mat += `<button class="btn p" data-z="all">Mix everything (shuffled)<br><small>${c.items.length} items</small>${resumeTxt('all')}</button>`;
   b += `<h2>📖 Course material (up to date)</h2><p class="mut" style="margin-top:0">What we have learned in class so far. It grows as the classes move on.</p><div class="grid">${mat}</div>`;
+  if(DR) b=b.slice(0,mark)+`<details class="card morewrap"><summary><b>More ways to study</b><br><span class="mut">Full quizzes, practice sets, flashcards and definitions</span></summary>`+b.slice(mark)+`</details>`;
   b += `<h2>🎯 Drill to improve</h2><button class="btn ${s.drill?'p':''}" id="dr">${s.drill?`Drill my ${s.drill} weak spots`:'Nothing to drill yet'}<br><small>${s.drill?'Questions you got wrong stay here until you get them right '+C.masteryStreak+' times in a row.':'Questions you miss in Study show up here automatically.'}</small></button>`;
   const RK='yok.refl.'+c.id; let rv=''; try{rv=localStorage.getItem(RK)||'';}catch(e){}
   b += `<h2>✍️ ${c.id==='tazkiyah'?'Reflection draft':'Bonus reflection draft'}</h2><div class="card"><p class="mut" style="font-size:.88rem;margin-top:0">${c.id==='tazkiyah'?'Tazkiyah has no final. Use this space to gather your own reflections on how the course is changing you, for your assignments. Saved on this device only. For the exam subjects, the last question on every exam:':'The last question on every exam:'} "In 3-5 sentences, please explain how the subject this semester has inspired change in your life." Write it in your own words now, then copy and paste it into your own document ahead of time. Saved on this device only.</p><textarea id="rf" rows="5" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)">${esc(rv)}</textarea><div style="height:8px"></div><button class="btn s" id="rc">Copy</button> <span class="mut" id="rm"></span></div>`;
@@ -219,6 +255,7 @@ function course(id){
     window.__fresh=!!x.dataset.f;
     session(c, items, z==='all'||z==='cards'||z==='defs', ()=>course(id), 'Study', c.id+':'+z);
   });
+  $app.querySelectorAll('[data-door]').forEach(x=>x.onclick=()=>openDoor(c,DR[+x.dataset.door]));
   document.getElementById('dr').onclick=()=>drillList(c.id);
   const rf=document.getElementById('rf'); rf.oninput=()=>{ try{localStorage.setItem(RK,rf.value);}catch(e){} };
   document.getElementById('rc').onclick=()=>{ const m=document.getElementById('rm'); rf.select(); try{ (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(rf.value):Promise.reject()).then(()=>m.textContent='Copied.',()=>{ try{document.execCommand('copy');m.textContent='Copied.';}catch(e){m.textContent='Select the text and copy it.';} }); }catch(e){ m.textContent='Select the text and copy it.'; } };
