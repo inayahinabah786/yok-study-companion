@@ -704,20 +704,28 @@ function session(c, items, shuf, exit, mode, key){
   }
   function fin(it, ok){ if(!(n in results)) record(it.id, ok); results[n]=ok; n++; show(); }
   function foot(it){ return `${hasH(it)?HFOOT:''}${srcBox(it.src)}${it.flag?`<div class="flag">⚠️ ${esc(it.flag)}</div>`:''}`; }
+  const NRM=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[ʿʾ'’`]/g,'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+  const firstSent=t=>{ const x=String(t||'').replace(/\s+/g,' ').trim(); const m=x.match(/^.*?[.!?](?=\s|$)/); return (m?m[0]:x).slice(0,220); };
+  let GLOS=null;
+  const glossary=()=>{ if(GLOS) return GLOS; GLOS=[]; const seen={}; (window.YOK.courses||[]).forEach(cc=>(cc.cards||[]).forEach(k=>{ if(k.tag!=='Arabic term') return; const key=NRM(k.front); if(key.length<4||seen[key]) return; seen[key]=1; GLOS.push({key,term:k.front,def:firstSent((()=>{ const ls=String(k.back||'').split(/\n+/).filter(Boolean); const mine=ls.find(l=>NRM(l).startsWith(key+' ')); return (mine||ls[0]||'').replace(/^(Linguistic|Linguistically):\s*/i,'').replace(/^[A-Za-zāīūʿʾ' ]{2,20}:\s+(?=[A-Z])/,''); })())}); })); GLOS.sort((a,b)=>b.key.length-a.key.length); return GLOS; };
+  const wordsIn=it=>{ const text=' '+NRM([it.q].concat(it.opts||[]).join(' '))+' '; const out=[]; glossary().forEach(g=>{ if(out.length<4 && text.includes(' '+g.key+' ') && !out.some(o=>o.key.includes(g.key))) out.push(g); }); return out; };
+  const whyNotFull=(it,i)=>{ const base=String(it.wrong&&it.wrong[i]||'').trim(); if(base.split(/\s+/).filter(Boolean).length>=14) return base;
+    const right=it.ans.map(k=>it.opts[k]).join(' and '); const b=base?(/[.!?]$/.test(base)?base:base+'.'):'This one does not fit what the question asks.';
+    return `${b} The correct answer is "${right}": ${firstSent(it.why)}`; };
   function choice(it, head, tag){
     it = shuffled(it);
     const multi = it.t==='multi', sel = new Set(); let locked=false;
     const draw = ()=>{
       let h = head+tag+matnBox(it.pre,'The matn (from the text)')+`<div class="q">${escH(it.q)}</div>${multi?'<div class="mut">Select all that apply.</div>':''}<div class="grid" id="ops">`;
       it.opts.forEach((o,i)=>{ const isR=it.ans.includes(i); let cls='opt btn'; let why='';
-        if(locked){ if(isR) {cls+=' right'; } else if(sel.has(i)) cls+=' wrong'; if(isR&&!sel.has(i)) cls+=' miss'; if(!isR) why = it.wrong[i]||''; }
+        if(locked){ if(isR) {cls+=' right'; } else if(sel.has(i)) cls+=' wrong'; if(isR&&!sel.has(i)) cls+=' miss'; if(!isR) why = whyNotFull(it,i); }
         else if(sel.has(i)) cls+=' sel';
         const mark = locked? (isR? (sel.has(i)?'✓ ':'✓ (you missed this) '): (sel.has(i)?'✗ ':'')) : '';
         h += `<button class="${cls}" data-i="${i}"><span class="k">${L[i]})</span><span>${mark}${escH(o)}${why?`<span class="why">Why not: ${escH(why)}</span>`:''}</span></button>`; });
       h += `</div>`;
       if(!locked && multi) h += `<div style="height:10px"></div><button class="btn p" id="ck">Check answer</button>`;
       if(locked){ const ok = [...sel].sort().join()===it.ans.slice().sort().join();
-        h += `<div class="explain" id="fbk"><b>${ok?'✓ Correct':'✗ Not quite'}</b><br>${bl(it.why)}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}<button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button>`; }
+        h += `<div class="explain" id="fbk"><b>${ok?'✓ Correct':'✗ Not quite'}</b><br>${bl(it.why)}</div>${(()=>{ const w=wordsIn(it); return w.length?`<div class="explain"><b>Words in this question</b><ul>${w.map(g=>`<li><b>${escH(g.term)}</b>: ${escH(g.def)}</li>`).join('')}</ul></div>`:''; })()}${matnBox(it.post,'The matn (from the text)')}${foot(it)}<button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button>`; }
       shell(c?c.name:'Drill', h, exit, null);
       $app.querySelectorAll('#ops .btn').forEach(b=>b.onclick=()=>{ if(locked) return; const i=+b.dataset.i;
         if(multi){ sel.has(i)?sel.delete(i):sel.add(i); draw(); } else { sel.add(i); lock(); } });
