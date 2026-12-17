@@ -10,7 +10,7 @@ const AT2=(id,ar,tr,en,why,star,src)=>({id:'g'+id,tag:star?"⭐ Shaykah's Must K
 
 // ---------------- HADITH ----------------
 const h=course('hadith');
-h.blurb='Quizzes 1–3 (Hadith sciences intro, Hadiths 1–6) plus class notes up to Hadith 16. Scope: the final covers Hadiths 1 to 19 (class, Nov 22). Hadiths 17, 18 and 19 will be added after they are taught in class.';
+h.blurb='Quizzes 1–3 (Hadith sciences intro, Hadiths 1–6) plus class notes up to Hadith 16. Scope: the final covers Hadiths 1 to 19 (class, Nov 22). Hadith 17 is added; Hadiths 18 and 19 will be completed after they are taught in class. The Final exam guide (Resources) has a lesson for every hadith.';
 addKnow('hadith',[
 KK('g_h1',"Exam scope: Hadiths 1 to 19, and Ibn Rajab may be tested","Class (Nov 22 and Dec 6): the final covers the hadith sciences, the scholars and texts, and Hadiths 1 through 19. Teacher (intro): quiz and exam questions might draw on Ibn Rajab's commentary (Jami' al-'Ulum wa al-Hikam), but she will give a study guide so you do not need to read all of it.","Hadiths 17 to 19 will be added after class.",'Hadith class 01; Nov 22; Dec 6'),
 KK('g_h2',"Most mutawatir hadith: \"whoever lies about me\" (and what mutawatir means)","The example given in class of the most mutawatir hadith is the one beginning \"whoever deliberately lies against me...\" (for example Sahih al-Bukhari 107: \"Whoever tells a lie against me intentionally, let him take his seat in Hellfire\"). Everyone quoting Hadith 1 does not make it mutawatir: Hadith 1 is gharib. Mutawatir in wording (lafzi): the \"lies about me\" hadith. Mutawatir in meaning (ma'nawi): descriptions of how the Prophet ﷺ prayed and raised his hands in du'a.","Student guessed Hadith 1; class said no.",'Hadith class 01'),

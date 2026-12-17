@@ -319,6 +319,8 @@ function course(id){ try{ localStorage.setItem('yok.lastcourse',id); }catch(e){}
   if(ns) RD.push(['surahs','📖','Essential surahs',`${ns} surahs and verses`]);
   if(fc>0) RD.push(['cards','🃏','Flashcards',`${fc} cards`]);
   if(matnUnits(c).length) RD.push(['matns','📜','Learn your matns',`${matnUnits(c).length} groups, with meaning`]);
+  const FGL=((window.YOK.lessons&&YOK.lessons[c.id])||[]).filter(L=>/^hf_/.test(L.id));
+  if(FGL.length) RD.push(['fg','🎓','Final exam guide',`${FGL.length} lessons: Part 1 and Hadiths 1 to 19`]);
   if(c.id!=='companions'&&!tz) RD.push(['exam','📝','How the final works','Format and tips']);
   RD.push(['refl','✍️',tz?'Reflection draft':'Bonus reflection','Saved on this device']);
   RD.push(['src','📚','Sources','Books and collections']);
@@ -369,7 +371,7 @@ function course(id){ try{ localStorage.setItem('yok.lastcourse',id); }catch(e){}
     document.querySelectorAll('#sheet [data-door]').forEach(b=>b.onclick=()=>{ const z=b.dataset.door, nm=b.querySelector('b').textContent; openSheet(nm,startBtns(z),title); bindSz(); const x=document.getElementById('sheet-x'); x.onclick=()=>topicSheet(k,title,desc); }); };
   const notesDoor=()=>{ if(!DR) return notesPage(c);
     const used={}; const rows=DR.filter(r=>r.d.notes.length).map(r=>{ r.d.notes.forEach(k=>used[k]=1); const np=doorUnits(c,r).reduce((a,u)=>a+u.pts.length,0); return `<button type="button" class="btn" data-nd="${r.d.id}" style="margin-bottom:10px">${r.d.ico} <b>${escH(r.d.t)}</b> <small>${np} points</small></button>`; });
-    ((window.YOK.lessons&&YOK.lessons[c.id])||[]).slice().reverse().forEach(L=>rows.unshift(`<button type="button" class="btn" data-nd="ls:${L.id}" style="margin-bottom:10px">${L.ico||'🪜'} <b>${escH(L.title)}</b> <small>${L.steps.length} steps · guided lesson</small></button>`));
+    ((window.YOK.lessons&&YOK.lessons[c.id])||[]).filter(L=>!/^hf_/.test(L.id)).slice().reverse().forEach(L=>rows.unshift(`<button type="button" class="btn" data-nd="ls:${L.id}" style="margin-bottom:10px">${L.ico||'🪜'} <b>${escH(L.title)}</b> <small>${L.steps.length} steps · guided lesson</small></button>`));
     const rest=(c.notes||[]).filter((n,k)=>!used[k]); if(rest.length) rows.push(`<button type="button" class="btn" data-nd="__rest" style="margin-bottom:10px">📓 <b>More class notes</b> <small>${rest.reduce((a,n)=>a+splitPoints(n.body).length,0)} points</small></button>`);
     openSheet('Class notes',`<p class="mut" style="margin-top:0">Choose a topic. Guided lessons (🪜) open a ladder with Meaning, Example and Proof for each step; the rest open one point at a time.</p>`+rows.join(''),c.name);
     document.querySelectorAll('#sheet [data-nd]').forEach(b=>b.onclick=()=>{ closeSheet(); window.__fresh=true; const id0=b.dataset.nd; if(id0.slice(0,3)==='ls:') return lessonOpen(c,id0.slice(3));
@@ -381,6 +383,9 @@ function course(id){ try{ localStorage.setItem('yok.lastcourse',id); }catch(e){}
   const resDoor=k=>{
     if(k==='notes') return notesDoor();
     if(k==='matns') return matnSheet(c);
+    if(k==='fg'){ const part=(t,list)=>`<h3 style="margin:14px 0 8px">${t}</h3>`+list.map(L=>`<button type="button" class="btn" data-fg="${L.id}" style="margin-bottom:10px">${L.ico||'📜'} <b>${escH(L.title)}</b> <small>${L.steps.length} steps · guided lesson</small></button>`).join('');
+      openSheet('Final exam guide',`<p class="mut" style="margin-top:0">Built from the TA's study guide for the final. Part 1 is the scholars, terms and types of hadith. Part 2 gives, for each hadith, the narrator, source, matn with its key words, main topic, main lessons and how to apply it. Go in any order; open a lesson, then try the practice tests under Test yourself.</p>`+part('Part 1: the basics',FGL.filter(L=>/^hf_p1/.test(L.id)))+part('Part 2: Hadiths 1 to 19',FGL.filter(L=>/^hf_h/.test(L.id))),c.name);
+      document.querySelectorAll('#sheet [data-fg]').forEach(b=>b.onclick=()=>{ closeSheet(); window.__fresh=true; lessonOpen(c,b.dataset.fg); }); return; }
     if(k==='src') return about();
     if(k==='exam') return openSheet('How the final exam works',examGuide().replace(/<summary>.*?<\/summary>/s,'').replace('<details','<details open'),c.name);
     if(k==='refl'){ openSheet(tz?'Reflection draft':'Bonus reflection draft',reflHTMLf(),c.name); return bindRefl(); }

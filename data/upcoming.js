@@ -3,7 +3,7 @@
 YOK.upcoming={
  aqeedah:[{title:'Quiz 4',when:'Sat, Dec 19',date:'2026-12-19',scope:'Closed book. Questions not yet released.'}],
  fiqh:[],
- hadith:[],
+ hadith:[{title:'Final exam (Google Form, closed book)',when:'Tue, Feb 2: 9 to 11 a.m. CT, or 6 to 8 p.m. CT',date:'2027-02-02',scope:'Covers Intro to Hadith, Types of Hadith and Hadiths 1 to 19. Bonus: a short reflection on how the forty hadith changed your life.'}],
  quran:[],
  tazkiyah:[],
  companions:[]

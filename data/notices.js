@@ -13,7 +13,7 @@ const N={
 // Trim intro text that repeated the "Covers:" line.
 (function(){ const B={
  aqeedah:'', fiqh:'', quran:'',
- hadith:"Class notes go up to Hadith 16. The final covers Hadiths 1 to 19 (class, Nov 22); Hadiths 17, 18 and 19 are added after they are taught.",
+ hadith:"The final covers Hadiths 1 to 19. Class notes go up to Hadith 17. Hadiths 18 and 19 have not been taught yet, so their lessons only cover the text, narrator and source for now. Open Resources, then Final exam guide, for the full learning path.",
  tazkiyah:"Class notes, terms and lists, built for understanding and reflection.",
  companions:"The Companions (ṣaḥābah) who narrate our hadiths and shaped the Qur'an's compilation. Each profile says who they are and where they show up in our courses. This is not a complete list: more are added as classes go on. Ask your TA if a detail differs in class." };
  const U={hadith:'Quizzes 1–5 (Hadith sciences intro, Hadiths 1–14). Quizzes 4 and 5 have no released answer key yet.', companions:''};
