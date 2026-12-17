@@ -75,9 +75,15 @@ N('q05','Compilation, script and printing','',
 • Printing: Hamburg 1694; St Petersburg 1787 (first by Muslims); Cairo 1925; King Fahd Complex; most copies Hafs ʿan ʿAsim. Preservation: 15:9, 41:42.`,
 'Finals handout sections 2.6, 3.5'),
 N('q06','Verses, surahs, the seven ahruf and qira\'at','',
-`• Ayah: sign (2:248), lesson (26:67), miracle (2:211), verse (16:101). Technical: part of the Qur'an of words and letters, separated from what comes before and after, with a beginning and end, in a specific surah.
-• Surah: the word comes from sur, meaning a wall (a surah is like a wall enclosing its verses).
-• Technical meaning: a group of verses with a beginning, an end, a name, and at least three verses.
+`• Ayah (āyah, plural āyāt) = a verse of the Qur'an. Linguistic meaning: a sign, proof, indication or miracle. The word is used in the Qur'an with four shades of meaning:
+  – sign: "a sign of his kingship" (2:248)
+  – lesson or proof: "Indeed in that is a sign" (26:67)
+  – miracle or clear evidence: "how many a sign of evidence We have given them" (2:211)
+  – verse: "when We substitute a verse in place of a verse" (16:101)
+• Ayah, technical meaning: a part of the Qur'an made of words and letters, separated from what comes before and after it, with a clear beginning and end, inside a specific surah. Its boundaries were fixed by the Prophet ﷺ through revelation (tawqīfī: taught by Allah ﷻ, not decided by people). Each verse is itself a sign from Allah ﷻ.
+• Surah (sūrah, plural suwar) = a chapter of the Qur'an. Linguistic meaning: from sūr, an enclosing wall, boundary or high rank. Just as a wall encloses a city, a surah encloses a group of verses.
+• Surah, technical meaning: an independent section of the Qur'an with a name, a known beginning and end, and at least three verses (the shortest, al-Kawthar, has three).
+• How many: the Qur'an has 114 surahs. The longest surah is al-Baqarah (2). The longest verse is Ayat al-Dayn (2:282), about writing down debts.
 • Basmalah opens 113 surahs (not al-Tawbah) and occurs inside 27:30, so 114. Al-Sabʿ al-Mathani: al-Fatihah (15:87).
 • Harf (plural ahruf) is an Arabic word with several meanings: a letter; an edge or side (22:11, worshipping Allah ﷻ "on an edge"); and to distort (2:75).
 • Ahruf is the plural for a small number, meaning three to ten, which fits "seven".
