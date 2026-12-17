@@ -234,16 +234,51 @@ FORBIDDEN IN THE MASJID: announcing lost items, trading, vain poetry, circles be
 SUTRAH: a barrier in front of the one praying; sunnah mu'akkadah; about a saddle-peg height (12 to 18 inches). The imam's sutrah serves the followers. Crossing in front is a major sin, but it does not void the prayer (textbook).`,
 'Fiqh class; Finals Review: Fiqh §2E and §3'),
 N('f11','Class 24 · What is allowed, disliked and invalidating; missed, sick, fear and traveler\'s prayer','Mubtilat, makruhat, qada\', qasr and jam\'',
-`ALLOWED IN PRAYER (when needed): crying from fear, turning the head, killing a snake or scorpion, a few steps, carrying a child (clean), gesturing a greeting, saying SubhanAllah (men) or clapping (women).
-DISLIKED (makruhat): fidgeting, hands on the hips, raising the eyes, closing the eyes without need, covering the mouth, praying when food is served or when needing the toilet, sadl (letting the garment hang to the ground). No sin; rewarded for leaving.
-INVALIDATING (mubtilat): eating or drinking, speaking, excessive movement ('amal kathir), omitting a pillar or condition on purpose, laughing aloud (Hanafi: it also breaks wudu).
-
-MISSED PRAYERS (qada'): Class: the majority view is that a missed prayer, even one missed on purpose, must be made up after sincere tawbah (Bukhari 597); this is the safer course. Textbook (Sabiq, vol. 2): reports at length the minority view of Ibn Hazm and Ibn Taymiyyah that it cannot be made up, and the class understood him to favor it.
-THE SICK: pray standing; if you cannot, sitting; if you cannot, lying on your side; and if you cannot, on your back (Bukhari 1117).
-• The prayer is never dropped while the person is conscious.
-FEAR PRAYER (salat al-khawf, 4:102, 2:239): four becomes two; Maghrib stays three. In extreme fear: walking or riding.
-QASR (shortening): Hanafi obligatory; Maliki stressed sunnah; Hanbali and Shafi'i preferred. Class distance: about 48 miles. Duration: majority 4 days, Hanafi 15 days, Ibn Taymiyyah no limit. It starts on leaving the city.
-JAM' (combining): in travel, the majority allow it, the Hanafis do not. At 'Arafah and Muzdalifah (Hajj): all schools. In rain: for the mosque congregation, majority.
-Terms: muqim = a resident (not travelling); musafir = a traveler.`,
+`• Allowed in prayer when there is a need (the prayer stays valid):
+Crying from fear of Allah ﷻ or from khushūʿ (humble focus).
+Turning the head slightly.
+Killing a snake or scorpion.
+A few steps.
+Carrying a small child, as long as the child is clean.
+Gesturing a reply to someone's greeting.
+Saying "SubḥānAllāh" (men) or clapping (women) to alert the imam or someone at the door.
+• Disliked in prayer (makrūhāt = things that are disliked): no sin, but you are rewarded for leaving them:
+Fidgeting.
+Putting your hands on your hips.
+Raising your eyes to the sky.
+Closing your eyes without a reason.
+Covering your mouth.
+Praying when food is served or when you need the toilet.
+Sadl (letting your garment hang down to the ground in prayer).
+• What invalidates the prayer (mubṭilāt = things that break it; you must pray again):
+Eating or drinking.
+Speaking on purpose.
+Excessive movement (ʿamal kathīr = a lot of continuous movement that is not part of the prayer).
+Leaving out a pillar or a condition on purpose.
+Laughing out loud. The Hanafi school (one of the four schools) says this also breaks wudu.
+• Missed prayers (qaḍāʾ = making up a prayer after its time):
+Class: the majority view is that a missed prayer, even one missed on purpose, must be made up after sincere tawbah (repentance). See Bukhari 597. This is the safer course.
+Textbook (Fiqh al-Sunnah by Sayyid Sabiq, vol. 2): reports at length the minority view of Ibn Hazm and Imam Ibn Taymiyyah that a prayer missed on purpose cannot be made up. The class understood the textbook to favour this view.
+• The sick person's prayer (see Bukhari 1117):
+Pray standing.
+If you cannot, pray sitting.
+If you cannot, pray lying on your side.
+If you cannot, pray lying on your back.
+The prayer is never dropped while the person is conscious.
+• Fear prayer (ṣalāt al-khawf = the prayer in danger, 4:102 and 2:239):
+A four-rakʿah prayer becomes two. Maghrib stays three.
+In extreme fear you may pray walking or riding.
+• Qaṣr (shortening a four-rakʿah prayer to two when travelling):
+Hanafi school: obligatory. Maliki: a stressed sunnah. Hanbali and Shafiʿi: preferred.
+Distance in class: about 48 miles.
+How long you may shorten: the majority say 4 days, the Hanafis 15 days, Imam Ibn Taymiyyah no limit.
+It starts when you leave the city.
+• Jamʿ (combining two prayers into one time):
+While travelling: the majority allow it, the Hanafis do not.
+At ʿArafah and Muzdalifah during Hajj: all the schools allow it.
+In rain, for the congregation at the mosque: the majority allow it.
+• Two words to know:
+Muqīm = a resident (not travelling).
+Musāfir = a traveller.`,
 'Fiqh class; Finals Review: Fiqh §2D-E and §3')
 ]);

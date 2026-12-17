@@ -369,7 +369,10 @@ function course(id){
 function splitPoints(body){
   const lines=String(body||'').split('\n'), pts=[]; let cur=null;
   lines.forEach(l=>{ if(!l.trim()){ return; } if(/^\s*[•\-–]\s/.test(l)||/^\s*\d+[.)]\s/.test(l)||!cur){ cur=l.trim(); pts.push(cur); } else { pts[pts.length-1]+='\n'+l.trim(); } });
-  return pts;
+  const out=[]; pts.forEach(q=>{ if(q.length<=230||q.indexOf('\n')>0){ out.push(q); return; }
+    const segs=q.split(/(?<=[.;])\s+(?=[A-Z][A-Za-z'’ʿ ()\/,\-]{2,45}:\s)/); if(segs.length<2){ out.push(q); return; }
+    segs.forEach((x,i)=>out.push(i&&!/^[•\-–]/.test(x)?'• '+x:x)); });
+  return out.reduce((a,q)=>a.concat(q.indexOf('\n')>0?[q]:shortPts([q])),[]);
 }
 function viewPref(){ try{return localStorage.getItem('yok.view')||'cards';}catch(e){return 'cards';} }
 function setViewPref(v){ try{localStorage.setItem('yok.view',v);}catch(e){} }
@@ -667,7 +670,7 @@ function kpHTML(r,val){
   const tot=r.pts.length, head=tot===1?(r.n?'You covered the main idea.':'A key idea is still missing. Have another look below.'):(r.n===tot?`Alhamdulillah, you covered all ${tot} key points.`:`You covered ${r.n} of ${tot} key points.`+(r.n?' Well done so far.':' A good start; here is what to look at.'));
   return `<div class="kpbox"><b>${head}</b>${val?`<div class="mut" style="margin:6px 0"><small>You wrote:</small> <i>${esc(shortKP(val))}</i></div>`:''}${tot>1?`<ul class="kplist">${r.pts.map(x=>`<li class="${x.ok?'kp-ok':'kp-miss'}"><span aria-hidden="true">${x.ok?'✓':'○'}</span> <span class="sr">${x.ok?'Covered: ':'To review: '}</span>${escH(shortKP(x.text))}</li>`).join('')}</ul>`:''}</div>`;
 }
-function bl(t){ t=String(t==null?'':t).replace(/^\s*[•\-–]\s+/,''); let f=splitFacts(t); const o=[]; f.forEach(x=>{ if(x.length>200&&x.indexOf('; ')>0){ x.split(/;\s+/).forEach(y=>{ if(y) o.push(y); }); } else o.push(x); });
+function bl(t){ t=String(t==null?'':t).replace(/^\s*[•\-–]\s+/,''); let f=/\n/.test(t.trim())?t.split(/\n+/).map(x=>x.trim()).filter(Boolean):splitFacts(t); const o=[]; f.forEach(x=>{ if(x.length>200&&x.indexOf('; ')>0){ x.split(/;\s+/).forEach(y=>{ if(y) o.push(y); }); } else o.push(x); });
   if(o.length<2&&t.length<170) return escG(t); return '<ul class="bl">'+o.map(x=>`<li>${escG(x.replace(/^[•\-–]\s+/,''))}</li>`).join('')+'</ul>'; }
 function jumpFb(){ setTimeout(()=>{ const e=document.getElementById('fbk'); if(!e) return; let rm=false; try{ rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(x){} try{ e.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'}); }catch(x){ e.scrollIntoView(); } },60); }
 function splitFacts(t){ const parts=String(t||'').replace(/\n+/g,'\u0001').replace(/([.;])\s+(?=[A-Z"“'(])/g,'$1\u0001').split('\u0001').map(x=>x.trim()).filter(Boolean); const out=[]; parts.forEach(x=>{ if(out.length&&(x.length<40||/^["“']/.test(x)&&x.length<70)) out[out.length-1]+=' '+x; else out.push(x); }); return out; }
