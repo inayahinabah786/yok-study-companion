@@ -69,6 +69,34 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
     ],
     "ex": [],
     "proof": []
+   },
+   {
+    "n": 5,
+    "t": "More about Imam al-Nawawi",
+    "one": "Details the slides give.",
+    "what": [
+     "Born in Muharram 631 AH in Nawa, near Damascus, Syria. He loved to study from a young age.",
+     "At 18 he went to Damascus to study the Islamic sciences and soon became a master of them. He began teaching at 24 and never accepted a stipend. He lived a very simple, austere life.",
+     "He began writing around 663 AH. Within 12 to 13 years he compiled some of the most important works in Islamic history: Riyāḍ al-Ṣāliḥīn (Gardens of the Righteous), his commentary on Ṣaḥīḥ Muslim, the Forty Hadith, Minhāj al-Ṭālibīn, and many more.",
+     "He passed away on 24 Rajab 675 AH at the age of 44, in his hometown of Nawa. Though his life was short, what he accomplished equalled or exceeded those who lived twice as long."
+    ],
+    "ex": [
+     "Note: the slide names his work Minhāj al-Ṭālibīn; our earlier notes said 'al-Minhāj'. Both refer to the same kind of answer: know that he wrote a book of that name."
+    ],
+    "proof": []
+   },
+   {
+    "n": 6,
+    "t": "More about Imam Ibn Rajab",
+    "one": "Details the slides give.",
+    "what": [
+     "Born in Baghdad in 736 AH (1335 CE). His father and grandfather were scholars.",
+     "From the age of 5 he moved among Damascus, Jerusalem, Baghdad, Makkah and Egypt, studying in each. His teachers included Ibn al-Naqīb, al-Subkī, al-ʿIrāqī, Muḥammad ibn Ismāʿīl al-Khabbāz and Imam Ibn al-Qayyim al-Jawziyyah.",
+     "His commentary on the Forty, Jāmiʿ al-ʿUlūm wa al-Ḥikam, is the largest and considered the best available.",
+     "He began Fatḥ al-Bārī, a commentary on Ṣaḥīḥ al-Bukhari, but passed away (793 AH, 1393 CE; the slide says d. 1393) before finishing. It was completed about 20 years later by Ibn Ḥajar al-ʿAsqalānī."
+    ],
+    "ex": [],
+    "proof": []
    }
   ],
   "terms": [
@@ -175,6 +203,48 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
      "Muṣannaf: arranged by topic. The earliest that survives is al-Muwaṭṭaʾ of Imam Malik (d. 179 AH). Musnad: arranged by narrator, for example Abu Dawud al-Ṭayālisī (d. 204 AH).",
      "Then the Ṣaḥīḥ and Sunan books: Bukhari (d. 256), Muslim (d. 261), Ibn Majah (d. 273), Abu Dawud (d. 275), Tirmidhi (d. 279), Nasa'i (d. 303). Musnad Ahmad is d. 241.",
      "ʿUmar ibn ʿAbd al-ʿAzīz ordered early collecting, and al-Zuhri led it."
+    ],
+    "ex": [],
+    "proof": []
+   },
+   {
+    "n": 6,
+    "t": "The two branches: riwāyah and dirāyah",
+    "one": "Two ways of studying hadith.",
+    "what": [
+     "ʿIlm al-Riwāyah (the science of narration): memorizing, narrating and transmitting the texts. Its subject is the person of the Prophet ﷺ: his words, actions, approvals and characteristics.",
+     "ʿIlm al-Dirāyah (the science of analysis and understanding): its subject is hadith in terms of acceptance or rejection. It includes Asmāʾ al-Rijāl (biographies of narrators, isnād criticism) and al-Jarḥ wa'l-Taʿdīl (the science of criticizing, or praising, the reporters).",
+     "The slides name two sources: Mustalaḥ al-Ḥadīth by Dr. al-Ṭaḥḥān, and Hadith: Muhammad's Legacy in the Medieval and Modern World by Jonathan A.C. Brown."
+    ],
+    "ex": [
+     "Easy memory: riwāyah = carrying the text; dirāyah = checking the carriers."
+    ],
+    "proof": []
+   },
+   {
+    "n": 7,
+    "t": "Titles of hadith scholars (the slide's definitions)",
+    "one": "What each title means.",
+    "what": [
+     "Muḥaddith: one who works extensively in the area of hadith.",
+     "Ḥāfiẓ: either the same as muḥaddith or a higher rank.",
+     "Ḥākim: a very thorough knowledge of hadith.",
+     "Musnid: one who narrates hadith with the chain, whether or not he knows about it.",
+     "Our review sheet orders them lowest to highest as musnid, muḥaddith, ḥāfiẓ, ḥākim and says scholars differ. Learn the order and these meanings."
+    ],
+    "ex": [],
+    "proof": []
+   },
+   {
+    "n": 8,
+    "t": "Early collections in more detail",
+    "one": "What each kind of book is.",
+    "what": [
+     "Ṣaḥīfah: small private notebooks of papyrus or tanned skins, kept by Companions who could write.",
+     "Muṣannaf: the first topically organised works; transcripts of legal discourse from the first two centuries, dealing with legal or ritual questions. The earliest surviving one is Imam Malik's Muwaṭṭaʾ, a mixture of hadith, rulings of his Companions, practices of the scholars of Madinah and his own opinions.",
+     "Musnad: collections of the late 8th and early 9th centuries organised by isnād (all the hadith of one Companion in one chapter). Earliest known: Abu Dawud al-Ṭayālisī (d. 204 AH). Most famous: Imam Aḥmad.",
+     "Ṣaḥīḥ and Sunan movement (9th and 10th centuries): scholars combined musnad and muṣannaf. Sunan are organised by topic with the full isnād, easy to use as a legal reference. Bukhari (d. 256) and Muslim (d. 261) were the first to produce collections only of authentic hadith; the two together are the Ṣaḥīḥayn.",
+     "Other famous books: Sunan Abu Dawud (d. 275), Jāmiʿ of al-Tirmidhi (d. 279), and al-Nasāʾī (Mujtabā and Ṣaḥīḥ)."
     ],
     "ex": [],
     "proof": []
@@ -320,6 +390,58 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
     "ex": [
      "Example: 'Whoever preserves forty hadith...' (al-Nawawi's introduction) is weak by agreement. He uses it only to encourage a virtuous deed. Do not use it as a main proof on an exam."
     ],
+    "proof": []
+   },
+   {
+    "n": 7,
+    "t": "Mutawātir: the two kinds and the slide's examples",
+    "one": "Lafẓī and maʿnawī.",
+    "what": [
+     "Lafẓī: the same in word and meaning. Example on the slide: 'Whoever tells a lie about me deliberately, let him take his place in Hell', narrated by more than 70 Companions, and by more than 70 narrators at every level, with the same wording.",
+     "Maʿnawī: the same in meaning but not in wording. The slide's example is the many reports of the Prophet ﷺ raising his hands in supplication (al-Adab al-Mufrad 610; Tirmidhi, Book 47, Hadith 133): different words, one agreed meaning.",
+     "The slides do not list which of the Forty are mutawātir. Hadith 1 is the slides' example of gharīb. If the exam asks which studied hadith is mutawātir, ask your teacher or check the Types slides again: we have not found a statement."
+    ],
+    "ex": [],
+    "proof": []
+   },
+   {
+    "n": 8,
+    "t": "Mashhūr, ʿazīz, gharīb: what the slide adds",
+    "one": "Number is not the same as strength.",
+    "what": [
+     "Mashhūr: well-known among people without needing any criteria. It includes reports narrated by 3 or more at every level.",
+     "The slide says a mashhūr hadith can be ṣaḥīḥ, ḥasan, ḍaʿīf or even mawḍūʿ. Being well known does not make it authentic.",
+     "ʿAzīz: not fewer than 2 narrators at every level.",
+     "Gharīb: one narrator (at some level); also called 'the singular'. Example on the slide: Hadith 1."
+    ],
+    "ex": [],
+    "proof": []
+   },
+   {
+    "n": 9,
+    "t": "Ṣaḥīḥ in detail: ʿadālah and ḍabṭ",
+    "one": "What 'upright' and 'precise' mean.",
+    "what": [
+     "Ṣaḥīḥ, linguistically healthy or sound. Technically: a connected sanad from start to end, through narrators each of whom is ʿadl (upright) and ḍābiṭ (retentive), with no shudhūdh or ʿillah, at every level of the chain.",
+     "ʿAdālah (uprightness): the narrator is a Muslim, bāligh (mature), ʿāqil (of sound mind), not a fāsiq (open sinner), and not makhrūm al-murūʾah (compromising his overall dignity).",
+     "Ḍabṭ (retentiveness): completely retentive, either by heart (ḍabṭ al-ṣadr) or by writing (ḍabṭ al-kitāb). 'Don't forget' is the slide's one-line summary.",
+     "Shudhūdh: a thiqah (trustworthy narrator) contradicts an even more reliable narrator. ʿIllah: a hidden, obscure defect that damages authenticity although the hadith appears sound.",
+     "Collections that gather ṣaḥīḥ hadith, as listed on the slide: Ṣaḥīḥ al-Bukhari, Ṣaḥīḥ Muslim, Ṣaḥīḥ Ibn Khuzaymah, Ṣaḥīḥ Ibn Ḥibbān, Mustadrak al-Ḥākim."
+    ],
+    "ex": [],
+    "proof": []
+   },
+   {
+    "n": 10,
+    "t": "Ḥasan and ḍaʿīf: definitions and causes",
+    "one": "Why a hadith is weak.",
+    "what": [
+     "Ḥasan, linguistically beautiful. Technically: a connected sanad through narrators who are each ʿadl, though at a lesser degree of ḍabṭ, without shudhūdh or ʿillah.",
+     "Ḍaʿīf, linguistically weak. Technically: does not have the criteria of ḥasan; the honesty of the report cannot be confirmed because one or more conditions of acceptance are unfulfilled.",
+     "Cause 1, omission in the isnād: a break because one or more narrators are missing, deliberately or not, at the beginning, the end, or anywhere along the chain.",
+     "Cause 2, criticism of the narrator in his ʿadālah and religious commitment, or in his ḍabṭ (memory and attentiveness). Reasons listed: lying, being accused of lying, open sinfulness, innovation, being unknown, poor memory, mistakes."
+    ],
+    "ex": [],
     "proof": []
    }
   ],
@@ -530,6 +652,17 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
    },
    {
     "n": 13,
+    "t": "Model answer: applying Hadith 1 and Hadith 2",
+    "one": "From the review sheet.",
+    "what": [
+     "Hadith 1: do your outward duties, such as honouring your mother and fulfilling her rights, with a sincere intention to seek Allah's pleasure and not people's reactions.",
+     "Hadith 2 (Ihsan): remember that Allah sees your effort and patience even when people do not appreciate them, and that He rewards the conviction in the heart."
+    ],
+    "ex": [],
+    "proof": []
+   },
+   {
+    "n": 14,
     "t": "Practical application",
     "one": "How to live it this week.",
     "what": [
@@ -736,6 +869,26 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
    },
    {
     "n": 12,
+    "t": "Qur'an references",
+    "one": "Where the Qur'an speaks of these ideas.",
+    "what": [
+     "Islam and Iman: 49:14.",
+     "The Hour: 31:34 and 7:187: its knowledge is only with Allah."
+    ],
+    "ex": [],
+    "proof": [
+     [
+      "Qur'an 49:14",
+      "The bedouins say, \"We have believed.\" Say, \"You have not [yet] believed; but say [instead], 'We have submitted,' for faith has not yet entered your hearts. And if you obey Allāh and His Messenger, He will not deprive you from your deeds of anything. Indeed, Allāh is Forgiving and Merciful.\""
+     ],
+     [
+      "Qur'an 7:187",
+      "They ask you, [O Muḥammad], about the Hour: when is its arrival? Say, \"Its knowledge is only with my Lord. None will reveal its time except Him. It lays heavily upon the heavens and the earth. It will not come upon you except unexpectedly.\" They ask you as if you are familiar with it. Say, \"Its knowledge is only with Allāh, but most of the people do not know.\""
+     ]
+    ]
+   },
+   {
+    "n": 13,
     "t": "Practical application",
     "one": "How to live it this week.",
     "what": [
@@ -1071,6 +1224,57 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
    },
    {
     "n": 12,
+    "t": "Qur'an references: creation and the decree",
+    "one": "Where the Qur'an speaks of these ideas.",
+    "what": [
+     "The stages of human creation: 23:12 to 14 (and 22:5, the formed and unformed lump).",
+     "The decree: 57:22.",
+     "Eased to what one was created for: 92:5 to 10."
+    ],
+    "ex": [],
+    "proof": [
+     [
+      "Qur'an 23:12",
+      "And certainly did We create man from an extract of clay."
+     ],
+     [
+      "Qur'an 23:13",
+      "Then We placed him as a sperm-drop in a firm lodging [i.e., the womb]."
+     ],
+     [
+      "Qur'an 23:14",
+      "Then We made the sperm-drop into a clinging clot, and We made the clot into a lump [of flesh], and We made [from] the lump, bones, and We covered the bones with flesh; then We developed him into another creation. So blessed is Allāh, the best of creators."
+     ],
+     [
+      "Qur'an 57:22",
+      "No disaster strikes upon the earth or among yourselves except that it is in a register before We bring it into being - indeed that, for Allāh, is easy -"
+     ],
+     [
+      "Qur'an 92:5",
+      "As for he who gives and fears Allāh"
+     ],
+     [
+      "Qur'an 92:6",
+      "And believes in the best [reward],"
+     ],
+     [
+      "Qur'an 92:7",
+      "We will ease him toward ease."
+     ]
+    ]
+   },
+   {
+    "n": 13,
+    "t": "Model answer: why not be overconfident",
+    "one": "Short-answer practice.",
+    "what": [
+     "Overconfidence leads to arrogance and can corrupt one's intention. Only Allah knows our true intention and when our end will come. Hadith 4 teaches that deeds are judged by their ending, so keep sincerity for Allah's sake and do not rely on past deeds."
+    ],
+    "ex": [],
+    "proof": []
+   },
+   {
+    "n": 14,
     "t": "Practical application",
     "one": "How to live it this week.",
     "what": [
@@ -1241,6 +1445,23 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
    },
    {
     "n": 11,
+    "t": "Examples to know",
+    "one": "Not bidʿah and bidʿah.",
+    "what": [
+     "Worldly example, not bidʿah: cars or phones (new things in worldly matters).",
+     "Religious example, blameworthy bidʿah: praying 5 rakʿahs for Ẓuhr, or fasting at night.",
+     "The five-part table of al-ʿIzz ibn ʿAbd al-Salām shows that not every new religious matter is unlawful; blameworthy bidʿah needs all three conditions."
+    ],
+    "ex": [],
+    "proof": [
+     [
+      "Qur'an 5:3",
+      "Prohibited to you are dead animals, blood, the flesh of swine, and that which has been dedicated to other than Allāh, and [those animals] killed by strangling or by a violent blow or by a head-long fall or by the goring of horns, and those from which a wild animal has eaten, except what you [are able to] slaughter [before its death], and those which are sacrificed on stone altars, and [prohibited is] that you seek decision through divining arrows. That is grave disobedience. This day those who disbelieve have despaired of [defeating] your religion; so fear them not, but fear Me. This day I have perfected for you your religion and completed My favor upon you and have approved for you Islām as religion. But whoever is forced by severe hunger with no inclination to sin - then indeed, Allāh is Forgiving and Merciful."
+     ]
+    ]
+   },
+   {
+    "n": 12,
     "t": "Practical application",
     "one": "How to live it this week.",
     "what": [
@@ -1406,6 +1627,18 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
    },
    {
     "n": 11,
+    "t": "Model answer: results of avoiding and engaging",
+    "one": "Short-answer practice.",
+    "what": [
+     "Avoiding doubtful matters protects religion and honour.",
+     "Engaging in them puts religion and honour at risk and makes falling into the haram nearly inevitable, like the shepherd grazing around the sanctuary.",
+     "In doubtful matters, refer to scholars."
+    ],
+    "ex": [],
+    "proof": []
+   },
+   {
+    "n": 12,
     "t": "Practical application",
     "one": "How to live it this week.",
     "what": [
@@ -1707,6 +1940,19 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
    },
    {
     "n": 10,
+    "t": "Model answer: why not 'fight everyone until they convert'",
+    "one": "Five-mark short answer.",
+    "what": [
+     "Uqātil is a Form III verb meaning fighting between two sides, not aqtul (to kill). It reflects Quraysh making war after years of daʿwah.",
+     "An-nās ('the people') is general in form but specific here: the hostile polytheists of Quraysh blocking the daʿwah.",
+     "For 13 years in Makkah the Prophet ﷺ never raised his hand against those who persecuted him, and Qur'an 2:256 says there is no compulsion in religion.",
+     "Once a person testifies, prays and pays zakah, their blood and wealth are protected and their reckoning is with Allah."
+    ],
+    "ex": [],
+    "proof": []
+   },
+   {
+    "n": 11,
     "t": "Practical application",
     "one": "How to live it this week.",
     "what": [
@@ -1861,6 +2107,29 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
    },
    {
     "n": 11,
+    "t": "Qur'an references",
+    "one": "Where the Qur'an speaks of these ideas.",
+    "what": [
+     "As much as you are able: 64:16. The cow of Banī Isrāʾīl: 2:67 to 71. The Prophet lifts burdens: 7:157."
+    ],
+    "ex": [],
+    "proof": [
+     [
+      "Qur'an 64:16",
+      "So fear Allāh as much as you are able and listen and obey and spend [in the way of Allāh]; it is better for your selves. And whoever is protected from the stinginess of his soul - it is those who will be the successful."
+     ],
+     [
+      "Qur'an 2:67",
+      "And [recall] when Moses said to his people, \"Indeed, Allāh commands you to slaughter a cow.\" They said, \"Do you take us in ridicule?\" He said, \"I seek refuge in Allāh from being among the ignorant.\""
+     ],
+     [
+      "Qur'an 7:157",
+      "Those who follow the Messenger, the unlettered prophet, whom they find written [i.e., described] in what they have of the Torah and the Gospel, who enjoins upon them what is right and prohibits them from what is wrong and makes lawful for them what is good and forbids them from what is evil and relieves them of their burden and the shackles which were upon them. So they who have believed in him, honored him, supported him and followed the light which was sent down with him - it is those who will be the successful."
+     ]
+    ]
+   },
+   {
+    "n": 12,
     "t": "Practical application",
     "one": "How to live it this week.",
     "what": [
@@ -1989,6 +2258,24 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
    },
    {
     "n": 8,
+    "t": "Halal and ṭayyib: the model answer",
+    "one": "Four helps, one block.",
+    "what": [
+     "Helps for du'a: a long journey, a dishevelled and dusty appearance, raised hands, and calling 'Yā Rabb, Yā Rabb'.",
+     "Blocker: his food, drink, clothing and nourishment were haram.",
+     "Lesson: Allah accepts only what is ṭayyib, so lawful earnings and food are needed for the acceptance of du'a and charity.",
+     "Halal is the baseline lawfulness. Ṭayyib adds purity and ethics: how food is raised, earned and reaches us. Halal and ṭayyib belong together."
+    ],
+    "ex": [],
+    "proof": [
+     [
+      "Qur'an 5:100",
+      "Say, \"Not equal are the evil and the good, although the abundance of evil might impress you.\" So fear Allāh, O you of understanding, that you may be successful."
+     ]
+    ]
+   },
+   {
+    "n": 9,
     "t": "Practical application",
     "one": "How to live it this week.",
     "what": [
@@ -2112,6 +2399,16 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
    },
    {
     "n": 9,
+    "t": "Check with your slides: levels of warāʿ",
+    "one": "Open point.",
+    "what": [
+     "Our class notes list three levels (leave the doubtful; leave some permissible things that may lead to it; leave some halal out of extra caution). The review sheet says four levels were taught. The fourth is not in our notes: check the Hadith 11 slides before the exam."
+    ],
+    "ex": [],
+    "proof": []
+   },
+   {
+    "n": 10,
     "t": "Practical application",
     "one": "How to live it this week.",
     "what": [
@@ -2229,6 +2526,16 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
    },
    {
     "n": 8,
+    "t": "Check with your teacher: the grade",
+    "one": "Open point.",
+    "what": [
+     "al-Nawawī calls it ḥasan. sunnah.com shows Daʿīf (Darussalam) for Tirmidhi 2317 and Ibn Majah 3976. For the exam, give the grade your teacher gave in class, and know that the two views exist."
+    ],
+    "ex": [],
+    "proof": []
+   },
+   {
+    "n": 9,
     "t": "Practical application",
     "one": "How to live it this week.",
     "what": [
@@ -2362,6 +2669,21 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
    },
    {
     "n": 10,
+    "t": "Qur'an reference: ithār",
+    "one": "The Anṣār preferred others.",
+    "what": [
+     "Qur'an 59:9 praises the Anṣār of Madinah who loved those who emigrated to them and preferred them over themselves."
+    ],
+    "ex": [],
+    "proof": [
+     [
+      "Qur'an 59:9",
+      "And [also for] those who were settled in the Home [i.e.,al-Madīnah] and [adopted] the faith before them. They love those who emigrated to them and find not any want in their breasts of what they [i.e., the emigrants] were given but give [them] preference over themselves, even though they are in privation. And whoever is protected from the stinginess of his soul - it is those who will be the successful."
+     ]
+    ]
+   },
+   {
+    "n": 11,
     "t": "Practical application",
     "one": "How to live it this week.",
     "what": [
@@ -2493,6 +2815,21 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
    },
    {
     "n": 9,
+    "t": "Qur'an references",
+    "one": "Where the Qur'an speaks of these ideas.",
+    "what": [
+     "Do not kill the soul Allah has forbidden except by right: 17:33. The penalty for unlawful intercourse: 24:2."
+    ],
+    "ex": [],
+    "proof": [
+     [
+      "Qur'an 17:33",
+      "And do not kill the soul [i.e., person] which Allāh has forbidden, except by right. And whoever is killed unjustly - We have given his heir authority, but let him not exceed limits in [the matter of] taking life. Indeed, he has been supported [by the law]."
+     ]
+    ]
+   },
+   {
+    "n": 10,
     "t": "Practical application",
     "one": "How to live it this week.",
     "what": [
@@ -2538,7 +2875,10 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
     "n": 1,
     "t": "Who narrated it",
     "one": "Sayyiduna Abū Hurayrah (raḍiyAllāhu ʿanhu)",
-    "what": "As before.",
+    "what": [
+     "Sayyiduna Abū Hurayrah (raḍiyAllāhu ʿanhu): ʿAbd al-Raḥmān ibn Ṣakhr al-Dawsī.",
+     "Kunya Abū Hurayrah means 'father of the kitten', because he loved cats. He accepted Islam in 7 AH, was known for his strong memory and devotion to learning, was one of the Aṣḥāb al-Ṣuffah (the poor Companions who lived at the Prophet's ﷺ mosque to study), and narrated the largest number of hadith: about 5,300 (exact 5,374)."
+    ],
     "ex": [],
     "proof": []
    },
@@ -2546,7 +2886,10 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
     "n": 2,
     "t": "Source and grade",
     "one": "Bukhari 6018 and Muslim 47. It is ṣaḥīḥ.",
-    "what": "Agreed upon.",
+    "what": [
+     "Bukhari 6018 and Muslim 47. It is muttafaqun ʿalayh (both Bukhari and Muslim narrated it) and ṣaḥīḥ.",
+     "Jāʾizah and the three days come from the related hadith of Abū Shurayḥ (Bukhari 6019; Muslim 48)."
+    ],
     "ex": [],
     "proof": []
    },
@@ -2626,6 +2969,96 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
    },
    {
     "n": 9,
+    "t": "Faith shows in action",
+    "one": "Why the phrase repeats three times.",
+    "what": [
+     "'Whoever believes in Allah and the Last Day' is repeated before each of the three commands. It reminds us that each action must come from belief.",
+     "Each command is a test of faith. Speaking, treating neighbours and hosting guests are presented as signs of belief.",
+     "The commands call for complete faith, not basic belief.",
+     "Why the Last Day? Every word and deed will be accounted for, so these are not just social niceties."
+    ],
+    "ex": [],
+    "proof": []
+   },
+   {
+    "n": 10,
+    "t": "Speak good or keep silent: the rule",
+    "one": "Think before you speak.",
+    "what": [
+     "Imam al-Shāfiʿī's rule, as on the slide: if what you are about to say is pure good, free from harm, sin and anything that leads to more wrong, say it. Otherwise stay silent. Even permissible talk is better not said when it wastes time or may slide into what Allah dislikes.",
+     "Rewarded speech: remembering Allah, enjoining good, forbidding evil. Punished: evil speech, backbiting, filthy language. Neutral: permissible talk, better avoided.",
+     "Ask yourself: is this speech worth writing into my book of deeds?"
+    ],
+    "ex": [
+     "Class slide sayings: ʿUmar ibn al-Khaṭṭāb (raḍiyAllāhu ʿanhu) said the more a person speaks, the more his mistakes increase (as worded on the slide); Ibn al-Mubārak said if obedient speech is silver, silence from sin is gold; al-Ṭabarānī narrates 'you remain safe while you are silent; once you speak, it is written for you or against you'. These are class slide quotations; the grade of the last one is not stated on the slide."
+    ],
+    "proof": [
+     [
+      "Qur'an 50:18",
+      "He [i.e., man] utters no word except that with him is an observer prepared [to record]."
+     ]
+    ]
+   },
+   {
+    "n": 11,
+    "t": "Silence has limits",
+    "one": "Do not be silent in front of evil.",
+    "what": [
+     "Speak good: an act of worship. Stay silent when talk would lead to evil: an act of protection. Speak truth when silence would help evil: an act of courage. Staying silent then is being a 'mute devil' (as the slide says).",
+     "Silence is not a ritual: the slide cites a hadith (Abu Dawud) that it is unlawful to remain silent from dawn till night.",
+     "Al-Aḥnaf said silence benefits only the one who keeps it; good speech benefits everyone who hears it."
+    ],
+    "ex": [],
+    "proof": []
+   },
+   {
+    "n": 12,
+    "t": "Honour your neighbour",
+    "one": "Who is a neighbour and what is the right?",
+    "what": [
+     "Honouring means consistent kindness, preventing harm, patience with their mistakes and a cheerful face.",
+     "Who? Near and distant, Muslim or not. It is defined by custom: the next flat, the same lane. The classical view: forty houses in each direction.",
+     "Qur'an 4:36 commands kindness to the near and the distant neighbour.",
+     "The slide also teaches: share your food (Muslim, Abū Dharr: when you cook broth, add water and give some to your neighbours), and bear their harm with patience (al-Ḥasan al-Baṣrī: good neighbourliness is not only avoiding harm but patiently bearing harm).",
+     "The slide's 'three levels of neighbour rights' (non-Muslim neighbour: neighbourhood; Muslim neighbour: neighbourhood and Islam; Muslim relative: neighbourhood, Islam and kinship) matches our review sheet's warning: the narration for it is weak (al-Bazzār, Jābir), so use it as a general idea and not a main proof."
+    ],
+    "ex": [
+     "Bukhari 6016 and Muslim 46: 'By Allah, he does not believe' (three times), the person whose neighbour is not safe from his harm."
+    ],
+    "proof": [
+     [
+      "Qur'an 4:36",
+      "Worship Allāh and associate nothing with Him, and to parents do good, and to relatives, orphans, the needy, the near neighbor, the neighbor farther away, the companion at your side, the traveler, and those whom your right hands possess. Indeed, Allāh does not like those who are self-deluding and boastful,"
+     ]
+    ]
+   },
+   {
+    "n": 13,
+    "t": "Honour your guest",
+    "one": "Three stages.",
+    "what": [
+     "First day and night: special hospitality; give the guest the best you can offer.",
+     "Days 2 and 3: regular hospitality; offer what you normally have.",
+     "After three days: charity (ṣadaqah); optional kindness.",
+     "For the host: welcome with warmth, not show; simple food is enough ('the food of two is enough for three'). For the guest: do not overstay until the host is burdened; stay longer only if the host sincerely invites you."
+    ],
+    "ex": [],
+    "proof": []
+   },
+   {
+    "n": 14,
+    "t": "Major takeaways (slides)",
+    "one": "Nine points.",
+    "what": [
+     "1 The faith of a person must connect to social obligations. 2 If our faith does not improve our conduct, we must take account of ourselves. 3 Speech has etiquette: speak less, and be silent if you cannot say good.",
+     "4 The neighbour who has proximity has rights, Muslim or not. 5 The neighbour who is a relative and a believer has the most rights. 6 Do not isolate yourselves from the larger society.",
+     "7 Hospitality is part of Islam. 8 The guest is entitled to three days. 9 Anything over three days is ṣadaqah and the guest should try not to burden the host."
+    ],
+    "ex": [],
+    "proof": []
+   },
+   {
+    "n": 15,
     "t": "Practical application",
     "one": "How to live it this week.",
     "what": [
@@ -2755,6 +3188,27 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
    },
    {
     "n": 9,
+    "t": "Qur'an references: anger",
+    "one": "Swallowing rage and forgiving.",
+    "what": [
+     "3:134 and 3:135 describe those who restrain anger and pardon; 7:154 describes Musa's anger subsiding."
+    ],
+    "ex": [
+     "Al-Ghazālī: too little anger is cowardice, too much is recklessness, balanced is courage. Al-Ḥasan al-Baṣrī's four: raghbah (desire), rahbah (fear), shahwah (appetite), ghaḍab (anger)."
+    ],
+    "proof": [
+     [
+      "Qur'an 3:135",
+      "And those who, when they commit an immorality or wrong themselves [by transgression], remember Allāh and seek forgiveness for their sins - and who can forgive sins except Allāh? - and [who] do not persist in what they have done while they know."
+     ],
+     [
+      "Qur'an 7:154",
+      "And when the anger subsided in Moses, he took up the tablets; and in their inscription was guidance and mercy for those who are fearful of their Lord."
+     ]
+    ]
+   },
+   {
+    "n": 10,
     "t": "Practical application",
     "one": "How to live it this week.",
     "what": [
@@ -3160,7 +3614,6 @@ YOK.lessons.hadith=(YOK.lessons.hadith||[]).concat([
   "src": "Arbaʿīn al-Nawawī 19 on sunnah.com"
  }
 ]);
-
 YOK.notes('hadith',[
 N('h15','Hadith 17: Excellence (ihsan) in all things','Narrator: Shaddad ibn Aws (Muslim 1955a)',
 `• Narrator: Sayyiduna Shaddād ibn Aws (raḍiyAllāhu ʿanhu), kunya Abū Yaʿlā, nephew of the poet Sayyiduna Ḥassān ibn Thābit (raḍiyAllāhu ʿanhu). The hadith is in Ṣaḥīḥ Muslim. Al-Bukhari did not narrate it because, as Ibn Rajab explains, he narrated nothing from Abū al-Ashʿath al-Ṣanʿānī, a trustworthy Syrian narrator in the chain.
