@@ -319,6 +319,8 @@ function course(id){ try{ localStorage.setItem('yok.lastcourse',id); }catch(e){}
   if(ns) RD.push(['surahs','📖','Essential surahs',`${ns} surahs and verses`]);
   if(fc>0) RD.push(['cards','🃏','Flashcards',`${fc} cards`]);
   if(matnUnits(c).length) RD.push(['matns','📜','Learn your matns',`${matnUnits(c).length} groups, with meaning`]);
+  const GDX=(window.YOK.guideIdx&&YOK.guideIdx[c.id])||[];
+  if(GDX.length) RD.push(['gd','📚','Full study guides',`${GDX.length} guides, section by section`]);
   const FGL=((window.YOK.lessons&&YOK.lessons[c.id])||[]).filter(L=>/^hf_/.test(L.id));
   if(FGL.length) RD.push(['fg','🎓','Final exam guide',`${FGL.length} lessons: Part 1 and Hadiths 1 to 19`]);
   if(c.id!=='companions'&&!tz) RD.push(['exam','📝','How the final works','Format and tips']);
@@ -383,6 +385,14 @@ function course(id){ try{ localStorage.setItem('yok.lastcourse',id); }catch(e){}
   const resDoor=k=>{
     if(k==='notes') return notesDoor();
     if(k==='matns') return matnSheet(c);
+    if(k==='gd'){ const list=GDX.map(g=>`<button type="button" class="btn" data-gd="${g.id}" style="margin-bottom:10px">📚 <b>${escH(g.title)}</b> <small>${g.k} sections</small></button>`).join('');
+      openSheet('Full study guides',`<p class="mut" style="margin-top:0">Every class study guide, one section at a time. Open a guide, then swipe through its cards. These hold the full detail behind the short notes and quizzes. Where a teacher said something that is not in the textbook, it is labelled as a class view.</p>`+list,c.name);
+      const gclean=t=>String(t||'').replace(/\s*\((?:[^()]*?)(?:\b(?:Sep|Oct|Nov|Dec|Jan)[a-z]*\.? \d|[Cc]lass|[Ww]eek \d|[Ss]lides?|transcript)(?:[^()]*?)\)/g,'').replace(/\b(?:Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2}(?:, 2026)?/g,'').replace(/ {2,}/g,' ');
+      const gsrc=t=>String(t||'').split(/(?<=\.)\s+/).filter(x=>x&&!/[Cc]lass|[Ss]lides?|[Ww]eek|transcript|Sep|Oct|Nov|Dec/.test(x)).join(' ');
+      const openG=id=>{ const g=((YOK.guides&&YOK.guides[c.id])||[]).find(x=>x.id===id); if(!g) return; closeSheet(); window.__fresh=true;
+        const u=g.sections.map(x=>{ const bd=gclean(x.body); return {head:gclean(x.head),sub:'',full:bd,pts:splitPoints(bd),src:gsrc(g.src)}; }); const again=()=>deckPage(c,'gd-'+id,g.title,'Swipe or tap Next to go one point at a time, or switch to Full text.',u,again); again(); };
+      document.querySelectorAll('#sheet [data-gd]').forEach(b=>b.onclick=()=>{ const id=b.dataset.gd; if(YOK.guides&&YOK.guides[c.id]) return openG(id); b.disabled=true; b.querySelector('small').textContent='loading...'; const sc=document.createElement('script'); sc.src='data/guides_'+c.id+'.js?v='+Date.now(); sc.onload=()=>openG(id); sc.onerror=()=>{ b.disabled=false; b.querySelector('small').textContent='could not load; check your connection'; }; document.head.appendChild(sc); });
+      return; }
     if(k==='fg'){ const part=(t,list)=>`<h3 style="margin:14px 0 8px">${t}</h3>`+list.map(L=>`<button type="button" class="btn" data-fg="${L.id}" style="margin-bottom:10px">${L.ico||'📜'} <b>${escH(L.title)}</b> <small>${L.steps.length} steps · guided lesson</small></button>`).join('');
       openSheet('Final exam guide',`<p class="mut" style="margin-top:0">Built from the TA's study guide for the final. Part 1 is the scholars, terms and types of hadith. Part 2 gives, for each hadith, the narrator, source, matn with its key words, main topic, main lessons and how to apply it. Go in any order; open a lesson, then try the practice tests under Test yourself.</p>`+part('Part 1: the basics',FGL.filter(L=>/^hf_p1/.test(L.id)))+part('Part 2: Hadiths 1 to 19',FGL.filter(L=>/^hf_h/.test(L.id))),c.name);
       document.querySelectorAll('#sheet [data-fg]').forEach(b=>b.onclick=()=>{ closeSheet(); window.__fresh=true; lessonOpen(c,b.dataset.fg); }); return; }
