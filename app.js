@@ -281,8 +281,8 @@ function course(id){
   let tmap=null; const topicOf=i=>{ if(!DR) return null; if(!tmap){ tmap={}; const ex=DR.find(r=>r.d.exam)||DR[DR.length-1]; c.items.forEach(it=>{ const t=dnorm([it.q,(it.opts||[]).join(' '),it.answer].join(' ')); let bs=0,to=null; DR.forEach(r=>{ if(!r.re) return; const n=(t.match(r.re)||[]).length; if(n>bs){bs=n;to=r;} }); tmap[it.id]=(to||ex).d.id; }); } return tmap[i.id]; };
   const itemsFor=z=>{ const a=String(z).split('@'); const base=baseItems(a[0]); return a[1]?base.filter(i=>topicOf(i)===a[1]):base; };
   const startZ=(z,fresh)=>{ const b0=String(z).split('@')[0]; window.__fresh=!!fresh; session(c, itemsFor(z), b0==='all'||b0==='cards'||b0==='defs', ()=>course(id), 'Study', c.id+':'+z); };
-  const startBtns=z=>{ const p=pos[c.id+':'+z], prog=p&&p.n>0&&p.n<p.ids.length; return `<div class="qact">${prog?`<button type="button" class="btn p" data-sz="${z}">▶ Resume at question ${p.n+1} of ${p.ids.length}</button><button type="button" class="btn s" data-sz="${z}" data-f="1">Bismillah, start over</button>`:`<button type="button" class="btn p" data-sz="${z}" data-f="1">Bismillah, start</button>`}</div>`; };
-  const bindSz=()=>document.querySelectorAll('#sheet [data-sz]').forEach(b=>b.onclick=()=>{ closeSheet(); startZ(b.dataset.sz,!!b.dataset.f); });
+  const startBtns=z=>{ const p=pos[c.id+':'+z], prog=p&&p.n>0&&p.n<p.ids.length; return `<div class="qact">${prog?`<button type="button" class="btn p" data-sz="${z}">▶ Resume at question ${p.n+1} of ${p.ids.length}</button><button type="button" class="btn s" data-sz="${z}" data-f="1">Bismillah, start over</button>`:`<button type="button" class="btn p" data-sz="${z}" data-f="1">Bismillah, start</button>`}</div>`+(/^(know|defs|terms|surahs|cards)(@|$)/.test(String(z))?`<div class="qact"><button type="button" class="btn s" data-lad="${z}">🪜 Learn as a ladder</button></div>`:''); };
+  const bindSz=()=>{ document.querySelectorAll('#sheet [data-sz]').forEach(b=>b.onclick=()=>{ closeSheet(); startZ(b.dataset.sz,!!b.dataset.f); }); document.querySelectorAll('#sheet [data-lad]').forEach(b=>b.onclick=()=>{ const z=b.dataset.lad; closeSheet(); lessonOpen(c,autoLesson(c,z,itemsFor(z))); }); };
   const qLine=z=>{ if(z.id==='w') return 'Write your own answer first, then compare it with the model answer.'; if(z.id==='d') return 'Say the plain and the technical meaning, then compare.';
     let t=String(z.scope||'').replace(/\s*NOT (?:a|the) real[^.]*\.?/i,'').replace(/\s*Not (?:a|the) real[^.]*\.?/i,'').replace(/\s*\([^)]{40,}\)/g,'').trim();
     t=t.replace(/^Practice (?:from|on|for) (?:the )?/i,m=>m.replace(/Practice (?:from|on|for) (?:the )?/i,'')).replace(/^class review sheet:\s*/i,'');
@@ -602,7 +602,8 @@ function hon(t,g,st){
 }
 const HFOOT=`<div class="mut" style="font-size:.8rem;margin-top:6px">Hadith in Sahih al-Bukhari and Sahih Muslim are accepted as authentic by consensus. Grades for other collections are from sunnah.com, with the grader named.</div>`;
 const hasH=it=>/Bukhari|Muslim|Tirmidhi|Abu Dawud|Ibn Majah|Nasa|Ahmad|hadith/i.test([it.why,it.answer,it.q,it.src].join(' '));
-const escH = s => esc(hon(s));
+const AR_HON=t=>typeof t==='string'?t.replace(/\s*\(\s*رضي الله عنهما\s*\)/g,' (raḍiyAllāhu ʿanhumā)').replace(/\s*\(\s*رضي الله عنها\s*\)/g,' (raḍiyAllāhu ʿanhā)').replace(/\s*\(\s*رضي الله عنهم\s*\)/g,' (raḍiyAllāhu ʿanhum)').replace(/\s*\(\s*رضي الله عنه\s*\)/g,' (raḍiyAllāhu ʿanhu)'):t;
+const escH = s => esc(hon(AR_HON(s)));
 const escG = s => esc(hon(s,true));
 
 // ---------- quiz / drill / flashcard session ----------
@@ -883,23 +884,30 @@ if(authed()) home(); else gate();
 // ---------- Guided lessons: ladder + tabbed sheets ----------
 function lsState(){ try{ return JSON.parse(localStorage.getItem('yok.lessons.v1'))||{seen:{},again:{}}; }catch(e){ return {seen:{},again:{}}; } }
 function lsSave(st){ try{ localStorage.setItem('yok.lessons.v1',JSON.stringify(st)); }catch(e){} }
+function autoLesson(c,z,items){
+  const k=String(z).split('@')[0], nm={know:"Shaykah's Must Knows",defs:'Definitions',terms:'Key terms',surahs:'Essential surahs',cards:'Flashcards'}[k]||'Topic';
+  const bl=t=>{ let a=String(t||'').split(/\n+/).map(x=>x.replace(/^\s*[•\-]\s*/,'').trim()).filter(Boolean); if(a.length===1) a=a[0].split(/(?<=[.!?])\s+(?=[A-Z"(0-9])/).map(x=>x.trim()).filter(Boolean); return a; };
+  const steps=items.map((i,n)=>{ const w=bl(i.answer); return {n:n+1,t:String(i.q||''),ar:i.ar||'',one:w[0]||'',what:w,ex:bl(i.why),proof:[],defend:''}; });
+  const rc=steps.filter(x=>x.what.length).slice(0,3).map(x=>['What is: '+x.t+'?',x.what.join(' ')]);
+  return {id:'auto:'+c.id+':'+z,title:nm+(String(z).includes('@')?'':': all'),intro:'One item at a time. Open each step, read the meaning, then the reason it matters. Open them in any order.',labels:['Meaning','Why it matters'],steps,recap:rc,terms:[],src:'See the Sources tap on the course page.'};
+}
 function lessonOpen(c,id){
-  const L=((window.YOK.lessons&&YOK.lessons[c.id])||[]).find(x=>x.id===id); if(!L) return;
+  const L=(typeof id==='object')?id:((window.YOK.lessons&&YOK.lessons[c.id])||[]).find(x=>x.id===id); if(!L||!L.steps.length) return;
   openSheet(L.title,'<div id="lsb"></div>',c.name);
   const box=document.getElementById('lsb'); const lab=L.labels||['Meaning','Example','Proof'];
-  const ul=a=>'<ul>'+a.map(x=>'<li>'+escH(x)+'</li>').join('')+'</ul>';
+  const ul=a=>a.length?'<ul>'+a.map(x=>'<li>'+escH(x)+'</li>').join('')+'</ul>':'<p class="mut">Nothing more to add for this one.</p>';
   const top=()=>{ box.scrollIntoView&&0; const sh=document.querySelector('#sheet .sheet-body'); if(sh) sh.scrollTop=0; };
   const ladder=()=>{ const st=lsState(), seen=st.seen[L.id]||[], again=(st.again[L.id]||[]).length;
     box.innerHTML=`<p class="mut" style="margin-top:0">${escH(L.intro)}</p><div class="lsbar" aria-hidden="true"><i style="width:${Math.round(100*seen.length/L.steps.length)}%"></i></div><p class="mut" style="font-size:.85rem;margin:0 0 6px">${seen.length} of ${L.steps.length} opened. Your light only grows. Open the steps in any order.</p>`
      +L.steps.map((t,i)=>`<button type="button" class="lsstep ${seen.includes(i)?'done':''}" data-i="${i}" style="margin-left:${Math.min(i,6)*4}px;width:calc(100% - ${Math.min(i,6)*4}px)"><span class="num">${t.n}</span><span><b>${escH(t.t)}</b><br><small class="mut">${escH(t.one)}</small></span></button>`).join('')
-     +`<div class="card" style="margin-top:12px"><button type="button" class="btn" id="lsr">Check yourself</button> <button type="button" class="pillbtn" id="lst">Words to know</button>${again?`<p class="mut" style="margin:8px 0 0;font-size:.85rem">${again} question${again>1?'s':''} worth another look (suggested, never forced).</p>`:''}<details><summary class="mut" style="margin-top:10px;cursor:pointer">Sources</summary><p class="mut" style="font-size:.85rem">${escH(L.src||'')}</p></details></div>`;
-    box.querySelectorAll('.lsstep').forEach(b=>b.onclick=()=>step(+b.dataset.i,0)); document.getElementById('lsr').onclick=recap; document.getElementById('lst').onclick=terms; top(); };
+     +`<div class="card" style="margin-top:12px">${(L.recap||[]).length?'<button type="button" class="btn" id="lsr">Check yourself</button> ':''}${(L.terms||[]).length?'<button type="button" class="pillbtn" id="lst">Words to know</button>':''}${again?`<p class="mut" style="margin:8px 0 0;font-size:.85rem">${again} question${again>1?'s':''} worth another look (suggested, never forced).</p>`:''}<details><summary class="mut" style="margin-top:10px;cursor:pointer">Sources</summary><p class="mut" style="font-size:.85rem">${escH(L.src||'')}</p></details></div>`;
+    box.querySelectorAll('.lsstep').forEach(b=>b.onclick=()=>step(+b.dataset.i,0)); const r1=document.getElementById('lsr'), t1=document.getElementById('lst'); if(r1) r1.onclick=recap; if(t1) t1.onclick=terms; top(); };
   const back=()=>`<button type="button" class="pillbtn" id="lsback">← Back to ${escH(L.title)}</button>`;
   const step=(i,tab)=>{ const t=L.steps[i], st=lsState(); st.seen[L.id]=st.seen[L.id]||[]; if(!st.seen[L.id].includes(i)) st.seen[L.id].push(i); lsSave(st);
-    const panes=[ul(t.what),ul(t.ex),t.proof.map(p=>`<div class="lsq"><b>${escH(p[0])}</b>${escH(p[1])}</div>`).join('')+`<h3>${escH(L.guard||'How to guard')}</h3><p>${escH(t.defend)}</p>`];
-    box.innerHTML=back()+`<div class="lsar">${t.ar||''}</div><h3 style="margin-top:4px">Step ${t.n} of ${L.steps.length}: ${escH(t.t)}</h3><p><b>${escH(t.one)}</b></p><div class="lstabs" role="tablist">${lab.map((x,k)=>`<button type="button" class="lstab" role="tab" aria-selected="${k===tab}" data-k="${k}">${escH(x)}</button>`).join('')}</div><div class="card">${panes[tab]}</div><div style="display:flex;gap:8px;justify-content:space-between;margin-top:12px"><button type="button" class="btn" style="background:transparent;color:var(--acc);border:1px solid var(--acc)" id="lsp" ${i===0?'disabled':''}>Previous</button><button type="button" class="btn" id="lsn">${i===L.steps.length-1?'Check yourself':'Next'}</button></div>`;
+    const panes=[ul(t.what),ul(t.ex||[]),(t.proof||[]).map(p=>`<div class="lsq"><b>${escH(p[0])}</b>${escH(p[1])}</div>`).join('')+`<h3>${escH(L.guard||'How to guard')}</h3><p>${escH(t.defend)}</p>`];
+    box.innerHTML=back()+`<div class="lsar">${t.ar||''}</div><h3 style="margin-top:4px">Step ${t.n} of ${L.steps.length}: ${escH(t.t)}</h3><p><b>${escH(t.one)}</b></p><div class="lstabs" role="tablist">${lab.map((x,k)=>`<button type="button" class="lstab" role="tab" aria-selected="${k===tab}" data-k="${k}">${escH(x)}</button>`).join('')}</div><div class="card">${panes[tab]}</div><div style="display:flex;gap:8px;justify-content:space-between;margin-top:12px"><button type="button" class="btn" style="background:transparent;color:var(--acc);border:1px solid var(--acc)" id="lsp" ${i===0?'disabled':''}>Previous</button><button type="button" class="btn" id="lsn">${i===L.steps.length-1?((L.recap||[]).length?'Check yourself':'Done'):'Next'}</button></div>`;
     document.getElementById('lsback').onclick=ladder; box.querySelectorAll('.lstab').forEach(b=>b.onclick=()=>step(i,+b.dataset.k));
-    document.getElementById('lsp').onclick=()=>step(i-1,0); document.getElementById('lsn').onclick=()=>i===L.steps.length-1?recap():step(i+1,0); top(); };
+    document.getElementById('lsp').onclick=()=>step(i-1,0); document.getElementById('lsn').onclick=()=>i===L.steps.length-1?((L.recap||[]).length?recap():ladder()):step(i+1,0); top(); };
   const recap=()=>{ const st=lsState(); const ag=st.again[L.id]||[];
     box.innerHTML=back()+`<h3>Check yourself</h3><p class="mut">Think of your answer first, then tap to see it. Mark a question to look at again, or not. Nothing here is a score.</p>`+L.recap.map((r,k)=>`<details class="card" style="margin:8px 0"><summary><b>${escH(r[0])}</b></summary><p>${escH(r[1])}</p><button type="button" class="pillbtn" data-g="${k}">${ag.includes(k)?'Marked: worth another look':'Mark: worth another look'}</button></details>`).join('');
     document.getElementById('lsback').onclick=ladder;
