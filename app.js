@@ -51,23 +51,26 @@ function gate(msg){
 }
 // ---------- UI helpers ----------
 // ---- Back and resume: bottom bar, phone Back button, remembered scroll ----
-const trail=[], scrollMem={}; let navGoingBack=false, curTitle=null, curBack=null, navLeaving=false;
-function navAfterShell(title,back,tab){
+const trail=[], scrollMem={}; let navSfx='', navGoingBack=false, navWentBack=false, curTitle=null, curBack=null, navLeaving=false;
+function navAfterShell(title0,back,tab){ const title=title0+navSfx; navSfx='';
   if(curTitle!=null) scrollMem[curTitle]=window.__lastY||0;
-  const k=trail.lastIndexOf(title);
-  if(k>=0&&k<trail.length-1){ navGoingBack=true; trail.length=k+1; } else if(k<0) trail.push(title);
+  const isHome0=(tab==='home'&&!back);
+  if(isHome0){ trail.length=0; trail.push(title); navGoingBack=false; }
+  else if(navWentBack){ navGoingBack=true; if(trail.length>1) trail.pop(); if(trail[trail.length-1]!==title) trail.push(title); }
+  else if(trail[trail.length-1]!==title||true){ if(trail[trail.length-1]!==title) trail.push(title); else trail[trail.length-1]=title; }
+  navWentBack=false; if(trail.length>30) trail.shift();
   curTitle=title; curBack=back||null;
-  const isHome=(tab==='home'&&!back), prev=(trail.length>1&&trail[trail.length-2])||'Home';
+  const isHome=(tab==='home'&&!back), prev=((trail.length>1&&trail[trail.length-2])||'Home').replace(/\u0001s$/,'');
   let bar=document.getElementById('bbar'); if(!bar){ bar=document.createElement('div'); bar.id='bbar'; document.body.appendChild(bar); }
   let html='';
   if(isHome){ let lc=null; try{ lc=localStorage.getItem('yok.lastcourse'); }catch(e){} const c=lc&&COURSES.find(x=>x.id===lc); const ns=nextStep();
     if(ns&&/^Continue/.test(ns.label)) html=`<button type="button" class="bb p" id="bb-go">▶ Continue: ${esc(ns.title)}</button>`;
     else if(c) html=`<button type="button" class="bb p" id="bb-go">▶ Continue where you left off: ${esc(c.name)}</button>`;
     bar._go=ns&&/^Continue/.test(ns.label)?ns.go:(c?()=>course(c.id):null);
-  } else { html=(back?`<button type="button" class="bb" id="bb-back">← Back to ${esc(prev)}</button>`:'')+`<button type="button" class="bb" id="bb-home">🏠 Home</button>`; }
+  } else { html=back?`<button type="button" class="bb" id="bb-back">← Back to ${esc(prev)}</button>`:''; }
   bar.innerHTML=html; bar.hidden=!html; document.body.classList.toggle('hasbar',!!html);
   const g=document.getElementById('bb-go'); if(g) g.onclick=()=>bar._go&&bar._go();
-  const b=document.getElementById('bb-back'); if(b) b.onclick=back; const h=document.getElementById('bb-home'); if(h) h.onclick=()=>home();
+  const b=document.getElementById('bb-back'); if(b) b.onclick=()=>{ navWentBack=true; back(); }; const tb=document.getElementById('bk'); if(tb) tb.onclick=()=>{ navWentBack=true; back(); };
 }
 window.addEventListener('scroll',()=>{ window.__lastY=window.scrollY; },{passive:true});
 function leaveAsk(){ if(document.getElementById('leaveq')) return; const d=document.createElement('div'); d.id='leaveq'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true');
@@ -77,8 +80,13 @@ function leaveAsk(){ if(document.getElementById('leaveq')) return; const d=docum
 try{ history.pushState({yok:1},''); window.addEventListener('popstate',()=>{ if(navLeaving) return; history.pushState({yok:1},'');
   const lq=document.getElementById('leaveq'); if(lq){ lq.remove(); return; }
   if(document.getElementById('sheet')){ closeSheet(); return; }
-  if(curBack){ curBack(); return; }
+  if(curBack){ navWentBack=true; curBack(); return; }
   if(authed()) leaveAsk(); }); }catch(e){}
+// ---- Floating "Top" button for pages and sheets ----
+(function(){ const t=document.createElement('button'); t.type='button'; t.id='totop'; t.hidden=true; t.setAttribute('aria-label','Back to the top'); t.textContent='↑ Top'; document.body.appendChild(t);
+  const upd=()=>{ const sb=document.querySelector('#sheet .sheet-body'); const y=sb?sb.scrollTop:window.scrollY; t.hidden=y<500; };
+  t.onclick=()=>{ const sb=document.querySelector('#sheet .sheet-body'); let rm=false; try{ rm=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){} const o={top:0,behavior:rm?'auto':'smooth'}; if(sb) sb.scrollTo(o); else window.scrollTo(o); };
+  window.addEventListener('scroll',upd,{passive:true}); document.addEventListener('scroll',upd,true); setInterval(upd,700); })();
 function shell(title, body, back, tab){
   $app.innerHTML = `<div class="top">${back?`<button class="back" id="bk" aria-label="Back">‹</button>`:''}<div class="title">${esc(title)}</div></div>${body}`
     + `<div class="mut" style="text-align:center;font-size:.82rem;margin-top:18px">Private student study aid · not affiliated with Jannah Institute<br>Found a mistake or something not working? Message Ināyah Inābah on Telegram: <a href="https://t.me/inayahinabah786" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@inayahinabah786</a></div><div class="nav"><button data-n="home" class="${tab==='home'?'on':''}">🏠<br>Home</button><button data-n="drillall" class="${tab==='drillall'?'on':''}">🪔<br>Review${totalDrill()?` (${totalDrill()})`:''}</button><button data-n="about" class="${tab==='about'?'on':''}">ℹ️<br>About</button></div>`;
@@ -710,7 +718,7 @@ function bl(t){ t=String(t==null?'':t).replace(/^\s*[•\-–]\s+/,''); let f=/\
 function jumpFb(){ setTimeout(()=>{ const e=document.getElementById('fbk'); if(!e) return; let rm=false; try{ rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(x){} try{ e.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'}); }catch(x){ e.scrollIntoView(); } },60); }
 function splitFacts(t){ const parts=String(t||'').replace(/\n+/g,'\u0001').replace(/([.;])\s+(?=[A-Z"“'(])/g,'$1\u0001').split('\u0001').map(x=>x.trim()).filter(Boolean); const out=[]; parts.forEach(x=>{ if(out.length&&(x.length<40||/^["“']/.test(x)&&x.length<70)) out[out.length-1]+=' '+x; else out.push(x); }); return out; }
 function session(c, items, shuf, exit, mode, key){
-  const shell=(...a)=>{ baseShell(...a); wireNav(); };
+  const shell=(...a)=>{ navSfx='\u0001s'; baseShell(...a); wireNav(); };
   let list, n=0; const results={};
   function build(fresh){
     const p = key&&!fresh? pos[key]:null;
