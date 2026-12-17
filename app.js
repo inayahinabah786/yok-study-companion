@@ -37,6 +37,26 @@ function allItems(course){
   return out;
 }
 COURSES.forEach(c => c.items = allItems(c));
+
+// ---------- Matn tutor: units and practice items (English-only blanks, like the real quizzes) ----------
+const MT_STOP=new Set('about after again against allah because before being between could does from have into more most other should their there these they this those through under until very were what when where which while whom will with would your that than then them such only been both each also'.split(' '));
+function matnUnits(c){ const out=[]; ((c&&c.cards)||[]).forEach(k=>{ if(k.tag!=='Matn') return; const lines=[]; String(k.back||'').split('\n').forEach(l=>{ const m=l.match(/^Matn\s+(\d+)\s*:\s*(.+)$/); if(m) lines.push({n:+m[1],t:m[2].trim()}); }); if(lines.length) out.push({id:k.id,front:k.front,ar:k.ar||'',lines,why:k.why||'',src:k.src||''}); }); return out; }
+function mtCands(text){ const parts=text.split(/(\s+)/), idx=[]; parts.forEach((w,i)=>{ const core=w.replace(/[^\p{L}'’\-]/gu,''); if(core.length>=5&&!MT_STOP.has(core.toLowerCase())) idx.push(i); }); return {parts,idx}; }
+function mtBlank(text,level){ const {parts,idx}=mtCands(text); if(!idx.length) return {html:text,answers:[],text}; const take=Math.max(1,Math.round(idx.length*[0.3,0.55,0.8][Math.min(2,Math.max(0,level-1))])); const pick=new Set(); for(let k=0;k<take;k++) pick.add(idx[Math.floor(k*idx.length/take)]);
+  const answers=[]; const parts2=parts.map((w,i)=>{ if(!pick.has(i)) return {t:w}; const m=w.match(/^([^\p{L}]*)(.*?)([^\p{L}]*)$/u); answers.push(m[2]); return {pre:m[1],a:m[2],post:m[3]}; }); return {parts:parts2,answers,text}; }
+function buildMatnItems(){ const c=COURSES.find(x=>x.id==='aqeedah'); if(!c) return; const units=matnUnits(c); if(!units.length) return; const lines=[]; units.forEach(u=>u.lines.forEach(l=>lines.push({n:l.n,t:l.t,u}))); const items=[];
+  lines.forEach(l=>{ const {parts,idx}=mtCands(l.t); if(!idx.length) return; const k=idx.length>=5?2:1; const pick=[]; for(let j=0;j<k;j++) pick.push(idx[Math.floor((j+0.5)*idx.length/k)]); const ans=[]; const q=parts.map((w,i)=>{ if(pick.indexOf(i)<0) return w; const m=w.match(/^([^\p{L}]*)(.*?)([^\p{L}]*)$/u); ans.push(m[2]); return m[1]+'______'+m[3]; }).join('');
+    const a=ans.join(', '); items.push({id:`aqeedah.mtf.${l.n}`,t:'fill',q:`Matn ${l.n}: ${q}`+(ans.length>1?' (two blanks, separate with a comma)':''),answer:a,accept:[a],why:`Matn ${l.n}: ${l.t}`,src:l.u.src||'Aqeedah class guides',quiz:'Matn tutor: word for word',course:'aqeedah'}); });
+  const heads=units.map(u=>({u,topic:String(u.front).replace(/^Matn[^:]*:\s*/,'')}));
+  heads.forEach((h,hi)=>{ const own=h.u.lines[0]; const others=lines.filter(l=>l.u!==h.u&&l.t.length<150); if(others.length<3) return; const rot=[]; for(let j=1;rot.length<3&&j<others.length*2;j++){ const o=others[(hi*7+j*5)%others.length]; if(!rot.some(x=>x.u===o.u)) rot.push(o); } if(rot.length<3) return; const short=t=>t.length>140?t.slice(0,140).replace(/\s\S*$/,'')+'…':t; const opts=[short(own.t)].concat(rot.map(o=>short(o.t))); const order=[0,1,2,3].sort((a,b)=>((a*5+hi*3)%7)-((b*5+hi*3)%7)); const ans=order.indexOf(0);
+    items.push({id:`aqeedah.mtm.${hi+1}`,t:'mcq',q:`Which matn teaches this idea: ${h.topic}?`,opts:order.map(o=>opts[o]),ans:[ans],why:h.u.why||`Matn ${own.n}: ${own.t}`,src:h.u.src||'Aqeedah class guides',quiz:'Matn tutor: meaning',course:'aqeedah'}); });
+  const corpus=' '+cnorm(lines.map(l=>l.t).join(' ')+' '+c.items.filter(i=>i.quiz&&i.t!=='card').map(i=>(i.q||'')+' '+(i.opts||[]).join(' ')+' '+(i.answer||'')).join(' '))+' '; const terms=(c.cards||[]).filter(k=>k.tag==='Arabic term'&&k.front&&k.back&&cnorm(k.front).length>=4&&corpus.indexOf(' '+cnorm(k.front)+' ')>=0); const fs=t=>{ const x=String(t).replace(/\s+/g,' ').trim(); const m=x.match(/^.*?[.!?](?=\s|$)/); return (m?m[0]:x).slice(0,130); };
+  const pool=(c.cards||[]).filter(k=>k.tag==='Arabic term'&&k.front&&k.back); terms.forEach((k,ti)=>{ const others=pool.filter(o=>o.front!==k.front&&fs(o.back)!==fs(k.back)); if(others.length<3) return; const ds=[others[(ti*3)%others.length],others[(ti*3+1)%others.length],others[(ti*3+2)%others.length]]; const arAdd=k.ar?` (${k.ar})`:'';
+    const opts=[fs(k.back)].concat(ds.map(o=>fs(o.back))); const order=[0,1,2,3].sort((a,b)=>((a*3+ti)%5)-((b*3+ti)%5));
+    items.push({id:`aqeedah.mtk.${ti+1}`,t:'mcq',q:`What does "${k.front}"${arAdd} mean?`,opts:order.map(o=>opts[o]),ans:[order.indexOf(0)],why:`${k.front}: ${k.back}`,src:k.src||'Class terms',quiz:'Matn tutor: key words',course:'aqeedah'});
+    const cf=t=>String(t).replace(/\s*\([^)]*\)/g,'').trim(); const opts2=[cf(k.front)].concat(ds.map(o=>cf(o.front))); const ord2=[0,1,2,3].sort((a,b)=>((a*5+ti*2)%7)-((b*5+ti*2)%7));
+    items.push({id:`aqeedah.mtr.${ti+1}`,t:'mcq',q:`Which Arabic word means: ${fs(k.back)}`,opts:ord2.map(o=>opts2[o]),ans:[ord2.indexOf(0)],why:`${k.front}${arAdd}: ${k.back}`,src:k.src||'Class terms',quiz:'Matn tutor: key words',course:'aqeedah'}); });
+  c.items=c.items.concat(items); }
 const itemById = {}; COURSES.forEach(c => c.items.forEach(i => itemById[i.id]=i));
 // ---------- gate ----------
 async function sha(s){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
@@ -298,6 +318,7 @@ function course(id){ try{ localStorage.setItem('yok.lastcourse',id); }catch(e){}
   if(nt) RD.push(['terms','🔤','Key terms',`${nt} terms`]);
   if(ns) RD.push(['surahs','📖','Essential surahs',`${ns} surahs and verses`]);
   if(fc>0) RD.push(['cards','🃏','Flashcards',`${fc} cards`]);
+  if(matnUnits(c).length) RD.push(['matns','📜','Learn your matns',`${matnUnits(c).length} groups, with meaning`]);
   if(c.id!=='companions'&&!tz) RD.push(['exam','📝','How the final works','Format and tips']);
   RD.push(['refl','✍️',tz?'Reflection draft':'Bonus reflection','Saved on this device']);
   RD.push(['src','📚','Sources','Books and collections']);
@@ -310,15 +331,16 @@ function course(id){ try{ localStorage.setItem('yok.lastcourse',id); }catch(e){}
   TD.push(['drill','🪔','Worth another look',s.drill?`${s.drill} to revisit`:'Nothing yet']);
   TD.push(['prac','📝','Practice quizzes',`${pracOnly.length} ${pracOnly.length===1?'set':'sets'}`]);
   if(writ) TD.push(['w','✍️','Written answers',`${writ.qs.length} questions`]);
+  if(matnUnits(c).length) TD.push(['matn','📜','Matn tutor','Blanks, meaning, key words']);
   if(past.length) TD.push(['past','🗂','Past quizzes',`${past.length} ${past.length===1?'quiz':'quizzes'}`]);
   TD.push(['final',tz?'✍️':'🏁',tz?'Assignment practice':'Final exam practice','Definitions and a mix']);
   const test=`<p class="mut" style="margin-top:0">Check what you know. Nothing here is graded, and misses simply wait for a gentle second look.</p><div class="grid doorgrid">${TD.map(r=>doorTile('data-td',r[0],r[1],escH(r[2]),r[3])).join('')}</div>`;
   // ----- sheets -----
-  const baseItems=z=>{ if(z==='all') return c.items.slice(); if(z==='cards') return c.items.filter(i=>i.t==='card'&&!(i.tag||'').startsWith('⭐')&&i.tag!=='📖 Essential surahs'); if(z==='surahs') return c.items.filter(i=>i.t==='card'&&i.tag==='📖 Essential surahs'); if(z==='terms') return c.items.filter(i=>i.t==='card'&&i.tag==='Arabic term'); if(z==='defs') return c.items.filter(isDef); if(z==='know') return c.items.filter(i=>i.t==='card'&&(i.tag||'').startsWith('⭐')); return c.items.filter(i=>i.id.startsWith(`${c.id}.${z}.`)); };
+  const baseItems=z=>{ if(z==='all') return c.items.slice(); if(z==='cards') return c.items.filter(i=>i.t==='card'&&!(i.tag||'').startsWith('⭐')&&i.tag!=='📖 Essential surahs'); if(z==='surahs') return c.items.filter(i=>i.t==='card'&&i.tag==='📖 Essential surahs'); if(z==='terms') return c.items.filter(i=>i.t==='card'&&i.tag==='Arabic term'); if(z==='defs') return c.items.filter(isDef); if(z==='know') return c.items.filter(i=>i.t==='card'&&(i.tag||'').startsWith('⭐')); if(z==='mtx') return c.items.filter(i=>/^aqeedah\.mt[fmkr]\./.test(i.id)); if(z==='mtw') return c.items.filter(i=>/^aqeedah\.mt[kr]\./.test(i.id)); return c.items.filter(i=>i.id.startsWith(`${c.id}.${z}.`)); };
   // topic of each card/definition, by the same keywords the doors use (unmatched go to the exam door)
   let tmap=null; const topicOf=i=>{ if(!DR) return null; if(!tmap){ tmap={}; const ex=DR.find(r=>r.d.exam)||DR[DR.length-1]; c.items.forEach(it=>{ const t=dnorm([it.q,(it.opts||[]).join(' '),it.answer].join(' ')); let bs=0,to=null; DR.forEach(r=>{ if(!r.re) return; const n=(t.match(r.re)||[]).length; if(n>bs){bs=n;to=r;} }); tmap[it.id]=(to||ex).d.id; }); } return tmap[i.id]; };
   const itemsFor=z=>{ const a=String(z).split('@'); const base=baseItems(a[0]); return a[1]?base.filter(i=>topicOf(i)===a[1]):base; };
-  const startZ=(z,fresh)=>{ const b0=String(z).split('@')[0]; window.__fresh=!!fresh; session(c, itemsFor(z), b0==='all'||b0==='cards'||b0==='defs', ()=>course(id), 'Study', c.id+':'+z); };
+  const startZ=(z,fresh)=>{ const b0=String(z).split('@')[0]; window.__fresh=!!fresh; session(c, itemsFor(z), b0==='all'||b0==='cards'||b0==='defs'||b0==='mtx'||b0==='mtw', ()=>course(id), 'Study', c.id+':'+z); };
   const startBtns=z=>{ const p=pos[c.id+':'+z], prog=p&&p.n>0&&p.n<p.ids.length, lad=/^(know|defs|terms|surahs|cards)(@|$)/.test(String(z));
     const ln=t=>`<small class="mut" style="display:block;margin:2px 0 8px">${t}</small>`;
     const learn=lad?`<button type="button" class="btn p" data-lad="${z}">🪜 Learn it step by step</button>${ln('Short cards, one idea at a time, with the meaning of each word. Best the first time.')}`:'';
@@ -358,12 +380,15 @@ function course(id){ try{ localStorage.setItem('yok.lastcourse',id); }catch(e){}
     document.getElementById('rc').onclick=()=>{ const m=document.getElementById('rm'); rf.select(); try{ (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(rf.value):Promise.reject()).then(()=>m.textContent='Copied.',()=>{ try{document.execCommand('copy');m.textContent='Copied.';}catch(e){m.textContent='Select the text and copy it.';} }); }catch(e){ m.textContent='Select the text and copy it.'; } }; };
   const resDoor=k=>{
     if(k==='notes') return notesDoor();
+    if(k==='matns') return matnSheet(c);
     if(k==='src') return about();
     if(k==='exam') return openSheet('How the final exam works',examGuide().replace(/<summary>.*?<\/summary>/s,'').replace('<details','<details open'),c.name);
     if(k==='refl'){ openSheet(tz?'Reflection draft':'Bonus reflection draft',reflHTMLf(),c.name); return bindRefl(); }
     const r=RD.find(x=>x[0]===k); const cnt=r?r[3]:''; if(k==='cards'||k==='know'||k==='defs'||k==='terms') return topicSheet(k,r?r[2]:'Study',RDESC[k]||''); openStudy(k,r?r[2]:'Study',RDESC[k]||'',cnt); };
   const testDoor=k=>{
     if(k==='drill'){ if(s.drill) return drillList(c.id); return openSheet('Worth another look','<p class="mut" style="margin-top:0">When a question trips you up in a quiz, it waits here for a gentle second look. Nothing to review yet.</p>',c.name); }
+    if(k==='matn'){ const row=(z,t,d)=>`<div class="card qcard"><b>${t}</b><br><small class="mut">${d}</small>${startBtns(z)}</div>`;
+      openSheet('Matn tutor',`<p class="mut" style="margin-top:0">Practise the way the quizzes ask. Blanks are always English words, never Arabic. Nothing is graded; misses wait under Worth another look.</p>`+row('mtf','✍️ Word for word','Fill the missing English words of each matn, as the quiz does.')+row('mtm','💡 Meaning','Which matn teaches this idea?')+row('mtw','🔤 Key words','Arabic word to English meaning, and back again.')+row('mtx','🏁 Exam mix','All three, shuffled.'),c.name); return bindSz(); }
     if(k==='prac') return quizDoors('Practice quizzes',`Practice sets are built from class material. They are not the real quizzes, which can differ, and some real quizzes are open book. ${pnote}`,pracOnly);
     if(k==='w'){ openSheet(writ.title,`<p class="mut" style="margin-top:0">${escG(writ.scope||'')}</p>${startBtns('w')}`,c.name); return bindSz(); }
     if(k==='past') return quizDoors('Past quizzes','The quizzes we have already taken, with why each answer is right or wrong.',past);
@@ -933,6 +958,7 @@ function enhance(){
 }
 let vtimer; new MutationObserver(()=>{ if(vbusy) return; clearTimeout(vtimer); vtimer=setTimeout(enhance,30); }).observe($app,{childList:true,subtree:true});
 // ---------- start ----------
+try{ buildMatnItems(); }catch(e){}
 if(authed()) home(); else gate();
 
 // ---------- Guided lessons: ladder + tabbed sheets ----------
@@ -969,5 +995,36 @@ function lessonOpen(c,id){
     top(); };
   const terms=()=>{ box.innerHTML=back()+'<h3>Words to know</h3><ul>'+L.terms.map(x=>'<li><b>'+escH(x[0])+'</b>: '+escH(x[1])+'</li>').join('')+'</ul>'; document.getElementById('lsback').onclick=ladder; top(); };
   ladder();
+}
+
+// ---- Learn your matns (Resources) ----
+const MTK='yok.matn.v1';
+function mtState(){ try{ return JSON.parse(localStorage.getItem(MTK))||{seen:[],again:[]}; }catch(e){ return {seen:[],again:[]}; } }
+function mtSave(x){ try{ localStorage.setItem(MTK,JSON.stringify(x)); }catch(e){} }
+function mtMark(id,key){ const x=mtState(); x[key]=x[key]||[]; if(x[key].indexOf(id)<0) x[key].push(id); mtSave(x); }
+function matnSheet(c){ const us=matnUnits(c), st0=mtState();
+  openSheet('Learn your matns',`<p class="mut" style="margin-top:0">Pick a matn. Each has four short steps: read it, fill in missing words, say it from memory, then understand its meaning. The Arabic is for reading; practice blanks are in English.</p>`+us.map((u,k)=>`<button type="button" class="btn" data-mu="${k}" style="margin-bottom:10px">📖 <b>${escH(u.front)}</b>${st0.seen.indexOf(u.id)>=0?' <small class="mut">✓ read</small>':''}${st0.again.indexOf(u.id)>=0?' <small class="mut">○ worth another look</small>':''}</button>`).join('')+`<p class="mut"><small>Matns 1 to 43 are not added yet. They will appear once their wording is checked against the course book.</small></p>`,c.name);
+  document.querySelectorAll('#sheet [data-mu]').forEach(b=>b.onclick=()=>{ closeSheet(); matnLearn(c,us[+b.dataset.mu],0,1); }); }
+function matnLearn(c,u,tab,level){
+  mtMark(u.id,'seen');
+  const tabs=['Read','Fill in','Recall','Meaning'];
+  const tabsHtml=`<div class="lstabs" role="tablist">${tabs.map((t,k)=>`<button type="button" role="tab" class="lstab ${k===tab?'on':''}" data-t="${k}" aria-selected="${k===tab}">${k+1} ${t}</button>`).join('')}</div>`;
+  const lineHtml=l=>`<div class="card" style="margin:8px 0"><small class="mut">Matn ${l.n}</small><div>${escH(l.t)}</div></div>`;
+  let body='';
+  if(tab===0) body=(u.ar?`<div class="card lsar" lang="ar" dir="rtl" style="font-size:1.35rem;line-height:2">${esc(u.ar)}</div>`:'')+u.lines.map(lineHtml).join('')+`<p class="mut">Read it slowly, aloud if you can. Then go to Fill in.</p>`;
+  if(tab===1){ body=`<p class="mut" style="margin-top:0">Type the missing English words. Blank level ${level} of 3.</p>`+u.lines.map((l,li)=>{ const b=mtBlank(l.t,level); return `<div class="card" style="margin:8px 0"><small class="mut">Matn ${l.n}</small><div style="line-height:2.3">${(b.parts||[{t:l.t}]).map(x=>x.a!=null?`${esc(x.pre)}<input type="text" class="mtb" data-a="${esc(x.a)}" size="${Math.max(4,x.a.length+1)}" autocomplete="off" autocapitalize="none" aria-label="Missing word" style="width:auto;min-width:4.5em;display:inline-block;padding:2px 6px">${esc(x.post)}`:escH(x.t)).join('')}</div></div>`; }).join('')+`<div class="qact cmp"><button type="button" class="btn p" id="mt-ck">Check</button><button type="button" class="btn s" id="mt-more">More blanks</button><button type="button" class="btn s" id="mt-less">Fewer blanks</button></div><div id="mt-fb"></div>`; }
+  if(tab===2) body=`<p class="mut" style="margin-top:0">Say the matn from memory, then type it (in English) to check the key words.</p><textarea id="mt-ta" rows="5" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line)" placeholder="Type the matn in your own memory"></textarea><div class="qact cmp"><button type="button" class="btn p" id="mt-rc">Check</button></div><div id="mt-fb"></div>`;
+  if(tab===3){ const txt=u.lines.map(l=>l.t).join(' '); const glos=[]; const seen={}; (YOK.courses||[]).forEach(cc=>(cc.cards||[]).forEach(k=>{ if(k.tag!=='Arabic term') return; const key=cnorm(k.front); if(key.length<4||seen[key]) return; seen[key]=1; if((' '+cnorm(txt)+' ').indexOf(' '+key+' ')>=0) glos.push(k); }));
+    body=`<h3 style="margin:0 0 6px">What it means</h3>${bl(u.why||'Meaning notes for this matn are not added yet.')}`+(glos.length?`<div class="explain"><b>Words in this matn</b><ul>${glos.slice(0,5).map(k=>`<li><b>${escH(k.front)}</b>: ${escG(String(k.back).split('\n')[0].replace(/^(Linguistic|Linguistically):\s*/i,''))}</li>`).join('')}</ul></div>`:'')+(u.src?`<details class="card"><summary><b>Sources</b></summary><p>${escG(u.src)}</p></details>`:''); }
+  const nxt=tab<3?`<button type="button" class="btn p" id="mt-n">Next: ${tabs[tab+1]} →</button>`:`<button type="button" class="btn p" id="mt-done">Alhamdulillah, done: back to Resources</button>`;
+  shell(u.front, `<div class="lsbar" aria-hidden="true"><i style="width:${(tab+1)*25}%"></i></div>`+tabsHtml+body+`<div style="height:10px"></div>`+nxt, ()=>course(c.id), null);
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>matnLearn(c,u,+b.dataset.t,level));
+  const n=document.getElementById('mt-n'); if(n) n.onclick=()=>matnLearn(c,u,tab+1,level);
+  const d=document.getElementById('mt-done'); if(d) d.onclick=()=>course(c.id);
+  const mo=document.getElementById('mt-more'); if(mo) mo.onclick=()=>matnLearn(c,u,1,Math.min(3,level+1));
+  const le=document.getElementById('mt-less'); if(le) le.onclick=()=>matnLearn(c,u,1,Math.max(1,level-1));
+  const ck=document.getElementById('mt-ck'); if(ck) ck.onclick=()=>{ const nz=x=>String(x).toLowerCase().replace(/[^\p{L}\p{N}]/gu,''); let miss=0,tot=0; document.querySelectorAll('.mtb').forEach(i=>{ tot++; const ok=nz(i.value)===nz(i.dataset.a); i.style.borderColor=ok?'#3a8a5a':'#c0504d'; if(!ok){ miss++; i.value=i.dataset.a; i.disabled=true; } });
+    const fb=document.getElementById('mt-fb'); if(miss){ mtMark(u.id,'again'); } fb.innerHTML=`<div class="explain" id="fbk"><b>${miss?`${tot-miss} of ${tot} right.`:'Alhamdulillah, all right.'}</b> ${miss?'The words you missed are filled in for you, and this matn is saved under "worth another look". Try again whenever you like.':'Tap More blanks to make it a little harder.'}</div>`; jumpFb(); };
+  const rc=document.getElementById('mt-rc'); if(rc) rc.onclick=()=>{ const val=document.getElementById('mt-ta').value; const ans=u.lines.map(l=>l.t).join(' '); const r=checkAnswer(ans,val); if(!r.ok) mtMark(u.id,'again'); document.getElementById('mt-fb').innerHTML=kpHTML(r,val)+`<div class="explain" id="fbk"><b>The matn</b>${u.lines.map(lineHtml).join('')}<small class="mut">This checks key words only. It is not a marker.</small></div>`; jumpFb(); };
 }
 })();
