@@ -50,13 +50,43 @@ function gate(msg){
   const b = document.getElementById('go'); if(b){ b.onclick=go; document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')go();}); }
 }
 // ---------- UI helpers ----------
+// ---- Back and resume: bottom bar, phone Back button, remembered scroll ----
+const trail=[], scrollMem={}; let navGoingBack=false, curTitle=null, curBack=null, navLeaving=false;
+function navAfterShell(title,back,tab){
+  if(curTitle!=null) scrollMem[curTitle]=window.__lastY||0;
+  const k=trail.lastIndexOf(title);
+  if(k>=0&&k<trail.length-1){ navGoingBack=true; trail.length=k+1; } else if(k<0) trail.push(title);
+  curTitle=title; curBack=back||null;
+  const isHome=(tab==='home'&&!back), prev=(trail.length>1&&trail[trail.length-2])||'Home';
+  let bar=document.getElementById('bbar'); if(!bar){ bar=document.createElement('div'); bar.id='bbar'; document.body.appendChild(bar); }
+  let html='';
+  if(isHome){ let lc=null; try{ lc=localStorage.getItem('yok.lastcourse'); }catch(e){} const c=lc&&COURSES.find(x=>x.id===lc); const ns=nextStep();
+    if(ns&&/^Continue/.test(ns.label)) html=`<button type="button" class="bb p" id="bb-go">▶ Continue: ${esc(ns.title)}</button>`;
+    else if(c) html=`<button type="button" class="bb p" id="bb-go">▶ Continue where you left off: ${esc(c.name)}</button>`;
+    bar._go=ns&&/^Continue/.test(ns.label)?ns.go:(c?()=>course(c.id):null);
+  } else { html=(back?`<button type="button" class="bb" id="bb-back">← Back to ${esc(prev)}</button>`:'')+`<button type="button" class="bb" id="bb-home">🏠 Home</button>`; }
+  bar.innerHTML=html; bar.hidden=!html; document.body.classList.toggle('hasbar',!!html);
+  const g=document.getElementById('bb-go'); if(g) g.onclick=()=>bar._go&&bar._go();
+  const b=document.getElementById('bb-back'); if(b) b.onclick=back; const h=document.getElementById('bb-home'); if(h) h.onclick=()=>home();
+}
+window.addEventListener('scroll',()=>{ window.__lastY=window.scrollY; },{passive:true});
+function leaveAsk(){ if(document.getElementById('leaveq')) return; const d=document.createElement('div'); d.id='leaveq'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true');
+  d.innerHTML='<div class="sheet-bg"></div><div class="sheet-body" style="max-height:none"><h2 style="margin-top:0">Leave the app?</h2><p>You are on the Home screen. Your place is saved, so you can come back any time.</p><button type="button" class="btn p" id="lv-stay">Stay</button><button type="button" class="btn s" id="lv-go">Leave</button></div>';
+  document.body.appendChild(d); document.getElementById('lv-stay').focus(); document.getElementById('lv-stay').onclick=()=>d.remove(); d.querySelector('.sheet-bg').onclick=()=>d.remove();
+  document.getElementById('lv-go').onclick=()=>{ navLeaving=true; d.remove(); history.back(); }; }
+try{ history.pushState({yok:1},''); window.addEventListener('popstate',()=>{ if(navLeaving) return; history.pushState({yok:1},'');
+  const lq=document.getElementById('leaveq'); if(lq){ lq.remove(); return; }
+  if(document.getElementById('sheet')){ closeSheet(); return; }
+  if(curBack){ curBack(); return; }
+  if(authed()) leaveAsk(); }); }catch(e){}
 function shell(title, body, back, tab){
   $app.innerHTML = `<div class="top">${back?`<button class="back" id="bk" aria-label="Back">‹</button>`:''}<div class="title">${esc(title)}</div></div>${body}`
     + `<div class="mut" style="text-align:center;font-size:.82rem;margin-top:18px">Private student study aid · not affiliated with Jannah Institute<br>Found a mistake or something not working? Message Ināyah Inābah on Telegram: <a href="https://t.me/inayahinabah786" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@inayahinabah786</a></div><div class="nav"><button data-n="home" class="${tab==='home'?'on':''}">🏠<br>Home</button><button data-n="drillall" class="${tab==='drillall'?'on':''}">🪔<br>Review${totalDrill()?` (${totalDrill()})`:''}</button><button data-n="about" class="${tab==='about'?'on':''}">ℹ️<br>About</button></div>`;
   if(back) document.getElementById('bk').onclick = back;
+  navAfterShell(title,back,tab);
   $app.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>({home,drillall:()=>drillList(null),about})[b.dataset.n]());
   rtlPass();
-  window.scrollTo(0,0);
+  window.scrollTo(0,navGoingBack?(scrollMem[title]||0):0); navGoingBack=false;
 }
 // Right-align Arabic text blocks (leaf elements that are mostly Arabic script).
 function rtlPass(){
@@ -220,7 +250,7 @@ function openDoor(c,r){
 const dtitle=t=>t;
 function zLabel(c,lz){ const nm={all:'Mix everything',cards:'Flashcards',know:"Shaykah's Must Knows",defs:'Definitions',terms:'Key terms',surahs:'Essential surahs'}; const a=String(lz).split('@'); let t=nm[a[0]]||a[0];
   if(a[1]){ const DR0=c.id!=='companions'?doorsFor(c):null; const r=DR0&&DR0.find(x=>x.d.id===a[1]); if(r) t+=': '+r.d.t; } return t; }
-function course(id){
+function course(id){ try{ localStorage.setItem('yok.lastcourse',id); }catch(e){}
   const c = COURSES.find(x=>x.id===id), s=courseStats(c);
   const resumeTxt=z=>{ const p=pos[c.id+':'+z]; return p&&p.n>0&&p.n<p.ids.length? `<br><span class="badge">▶ resume at question ${p.n+1} of ${p.ids.length}</span>`:''; };
   let b = c.blurb?`<p class="mut">${esc(c.blurb)}</p>`:'';

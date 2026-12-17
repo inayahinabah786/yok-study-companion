@@ -151,3 +151,11 @@ button.hlink:focus-visible{outline:3px solid var(--focus,#c9a23b);outline-offset
 .lsq{border-left:3px solid var(--coral);background:var(--acc2);padding:8px 10px;margin:6px 0;border-radius:6px}.lsq b{display:block;font-size:.85rem}
 .lsar{font-size:1.4rem;direction:rtl;color:var(--coral)}
 [hidden]{display:none!important}
+
+#bbar{position:fixed;left:0;right:0;bottom:62px;z-index:20;display:flex;gap:8px;justify-content:center;padding:6px 10px}
+.bb{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:inherit;font-size:.92rem;min-height:44px;box-shadow:0 2px 8px rgba(0,0,0,.12);cursor:pointer}
+.bb.p{background:#3A5A88;color:#fff;border-color:#3A5A88}
+.bb:focus-visible{outline:3px solid #F2B84B;outline-offset:2px}
+body.hasbar #app{padding-bottom:150px}
+body.sheet-open #bbar,#sheet~#bbar{display:none}
+.sheet-body>.pillbtn:first-child{position:sticky;top:-16px;z-index:3;box-shadow:0 2px 6px rgba(0,0,0,.15)}
