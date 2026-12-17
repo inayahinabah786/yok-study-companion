@@ -150,3 +150,4 @@ button.hlink:focus-visible{outline:3px solid var(--focus,#c9a23b);outline-offset
 .lstabs{display:flex;gap:6px;margin:10px 0}.lstab{flex:1;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font:inherit;cursor:pointer;color:inherit}.lstab[aria-selected=true]{background:var(--acc);color:#fff}
 .lsq{border-left:3px solid var(--coral);background:var(--acc2);padding:8px 10px;margin:6px 0;border-radius:6px}.lsq b{display:block;font-size:.85rem}
 .lsar{font-size:1.4rem;direction:rtl;color:var(--coral)}
+[hidden]{display:none!important}
