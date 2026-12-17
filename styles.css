@@ -159,3 +159,4 @@ button.hlink:focus-visible{outline:3px solid var(--focus,#c9a23b);outline-offset
 body.hasbar #app{padding-bottom:150px}
 body.sheet-open #bbar,#sheet~#bbar{display:none}
 .sheet-body>.pillbtn:first-child{position:sticky;top:-16px;z-index:3;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.qact.cmp .btn{width:auto;min-height:40px;padding:8px 16px;font-size:.95rem}
