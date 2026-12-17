@@ -142,13 +142,11 @@ button.hlink{background:none;border:0;border-bottom:1.5px dotted currentColor;co
 button.hlink:focus-visible{outline:3px solid var(--focus,#c9a23b);outline-offset:2px}
 .hadithbox{background:#fff;border:1px solid #e6dccb;border-radius:12px;padding:12px 14px;margin:8px 0;font-size:1.02rem;line-height:1.6}
 
-/* Make the hidden attribute win over .btn/.card display rules (fixes Companion filter pills and search) */
-[hidden]{display:none !important}
-
-/* Practice quiz cards: short title, bullets, one source line */
-.qct{display:block;text-align:left}
-.qct .qn{display:block;margin:2px 0 6px;padding:0;text-indent:0}
-.qcov{display:block;margin:0 0 6px}
-.qb{display:block;position:relative;padding-left:16px;margin:2px 0;font-size:.92em;line-height:1.4;font-weight:400}
-.qb::before{content:"\2022";position:absolute;left:3px}
-.qsrc{display:block;font-size:.8em}
+/* Guided lessons: ladder and tabbed sheets */
+.lsbar{height:8px;background:var(--blush);border-radius:9px;overflow:hidden;margin:8px 0 4px}.lsbar i{display:block;height:100%;background:var(--coral);transition:width .4s}
+.lsstep{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;font:inherit;cursor:pointer;color:inherit}
+.lsstep .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700}.lsstep.done .num{background:var(--coral);color:#22344F}
+.lsstep:focus-visible,.lstab:focus-visible{outline:3px solid #1a5fb4;outline-offset:2px}
+.lstabs{display:flex;gap:6px;margin:10px 0}.lstab{flex:1;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font:inherit;cursor:pointer;color:inherit}.lstab[aria-selected=true]{background:var(--acc);color:#fff}
+.lsq{border-left:3px solid var(--coral);background:var(--acc2);padding:8px 10px;margin:6px 0;border-radius:6px}.lsq b{display:block;font-size:.85rem}
+.lsar{font-size:1.4rem;direction:rtl;color:var(--coral)}

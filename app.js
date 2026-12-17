@@ -291,8 +291,7 @@ function course(id){
   const qFull=z=>{ if(z.id==='w'||z.id==='d') return ''; const t=String(z.scope||'').replace(/\s*NOT (?:a|the) real[^.]*\.?/i,'').trim(); const nz=x=>x.toLowerCase().replace(/[^a-z0-9]/g,''); return t&&nz(t)!==nz(qLine(z))?`<details class="morewrap"><summary>What it covers</summary><p style="margin:6px 0">${escH(t)}</p></details>`:''; };
   const zRow=(z)=>`<div class="card qcard"><b>${escH(z.title)}</b> <small>${z.qs.length} questions</small><br><small>${escH(qLine(z))}</small>${qFull(z)}${(!isPrac(z)&&z.note)?`<br><span class="badge warn">${escG(z.note)}</span>`:''}${startBtns(z.id)}</div>`;
   const zTopic=z=>{ if(!DR) return null; const n={}; z.qs.forEach((q,k)=>{ const it=c.items.find(i=>i.id===`${c.id}.${z.id}.${k}`)||c.items.find(i=>i.id.startsWith(`${c.id}.${z.id}.`)&&i.q===q.q); const t=it&&topicOf(it); if(t) n[t]=(n[t]||0)+1; }); let b=null,bn=0; for(const k in n) if(n[k]>bn){b=k;bn=n[k];} return b; };
-  const qCardText=z=>{ const m=(YOK.quizCards||{})[c.id+'|'+z.title]; if(!m) return `<span><b>${escH(z.title)}</b><small> ${z.qs.length} questions</small><br><small class="mut">${escH(qLine(z))}</small></span>`; return `<span class="qct"><b>${escG(m.title)}</b><small class="qn">${z.qs.length} questions</small><span class="qcov">${m.covers.map(x=>`<span class="qb">${escG(x)}</span>`).join('')}</span><small class="mut qsrc">${escG(m.src)}</small></span>`; };
-  const zRowC=z=>{ const p=pos[c.id+':'+z.id], prog=p&&p.n>0&&p.n<p.ids.length; return `<div class="qrowc"><button type="button" class="btn qrow" data-sz="${z.id}" ${prog?'':'data-f="1"'}>${qCardText(z)}<span class="go">${prog?'▶ Resume '+(p.n+1)+'/'+p.ids.length:'Start ›'}</span></button>${prog?`<button type="button" class="lnk" data-sz="${z.id}" data-f="1">Start over</button>`:''}</div>`; };
+  const zRowC=z=>{ const p=pos[c.id+':'+z.id], prog=p&&p.n>0&&p.n<p.ids.length; return `<div class="qrowc"><button type="button" class="btn qrow" data-sz="${z.id}" ${prog?'':'data-f="1"'}><span><b>${escH(z.title)}</b><small> ${z.qs.length} questions</small><br><small class="mut">${escH(qLine(z))}</small></span><span class="go">${prog?'▶ Resume '+(p.n+1)+'/'+p.ids.length:'Start ›'}</span></button>${prog?`<button type="button" class="lnk" data-sz="${z.id}" data-f="1">Start over</button>`:''}</div>`; };
   const quizDoors=(title,intro,list,extra)=>{ extra=extra||''; const groups={}; list.forEach(z=>{ const t=zTopic(z)||'_'; (groups[t]=groups[t]||[]).push(z); });
     const keys=Object.keys(groups); if(list.length<=4||keys.length<2){ openSheet(title,`<p class="mut" style="margin-top:0">${intro}</p>${list.map(zRowC).join('')||'<p class="mut">None yet.</p>'}${extra}`,c.name); return bindSz(); }
     const rows=keys.map(k=>{ const d=k==='_'?null:DR.find(r=>r.d.id===k); return `<button type="button" class="btn" data-qd="${k}" style="margin-bottom:10px">${d?d.d.ico:'📓'} <b>${d?escH(d.d.t):'More quizzes'}</b> <small>${groups[k].length} ${groups[k].length===1?'quiz':'quizzes'}</small></button>`; }).join('');
@@ -305,9 +304,10 @@ function course(id){
     openSheet(title,`<p class="mut" style="margin-top:0">${desc} Choose a topic.</p>`+g.map(x=>`<div class="card qcard"><b>${x.d.ico} ${escH(x.d.t)}</b> <small>${x.n} ${x.n===1?unit[0]:unit[1]}</small>${startBtns(k+'@'+x.d.id)}</div>`).join('')+`<div class="card qcard"><b>🔀 Everything, shuffled</b> <small>${items.length} ${unit[1]}</small>${startBtns(k)}</div>`,c.name); bindSz(); };
   const notesDoor=()=>{ if(!DR) return notesPage(c);
     const used={}; const rows=DR.filter(r=>r.d.notes.length).map(r=>{ r.d.notes.forEach(k=>used[k]=1); const np=doorUnits(c,r).reduce((a,u)=>a+u.pts.length,0); return `<button type="button" class="btn" data-nd="${r.d.id}" style="margin-bottom:10px">${r.d.ico} <b>${escH(r.d.t)}</b> <small>${np} points</small></button>`; });
+    ((window.YOK.lessons&&YOK.lessons[c.id])||[]).slice().reverse().forEach(L=>rows.unshift(`<button type="button" class="btn" data-nd="ls:${L.id}" style="margin-bottom:10px">${L.ico||'🪜'} <b>${escH(L.title)}</b> <small>${L.steps.length} steps · guided lesson</small></button>`));
     const rest=(c.notes||[]).filter((n,k)=>!used[k]); if(rest.length) rows.push(`<button type="button" class="btn" data-nd="__rest" style="margin-bottom:10px">📓 <b>More class notes</b> <small>${rest.reduce((a,n)=>a+splitPoints(n.body).length,0)} points</small></button>`);
-    openSheet('Class notes',`<p class="mut" style="margin-top:0">Choose a topic. Each opens one point at a time.</p>`+rows.join(''),c.name);
-    document.querySelectorAll('#sheet [data-nd]').forEach(b=>b.onclick=()=>{ closeSheet(); window.__fresh=true; const id0=b.dataset.nd;
+    openSheet('Class notes',`<p class="mut" style="margin-top:0">Choose a topic. Guided lessons (🪜) open a ladder with Meaning, Example and Proof for each step; the rest open one point at a time.</p>`+rows.join(''),c.name);
+    document.querySelectorAll('#sheet [data-nd]').forEach(b=>b.onclick=()=>{ closeSheet(); window.__fresh=true; const id0=b.dataset.nd; if(id0.slice(0,3)==='ls:') return lessonOpen(c,id0.slice(3));
       if(id0==='__rest'){ const u=rest.map(n=>({head:n.title,sub:n.sub,full:n.body,pts:splitPoints(n.body),src:n.src})); const again=()=>deckPage(c,'notes-more','More class notes','Swipe or tap Next to go one point at a time, or switch to Full text.',u,again); return again(); }
       const r=DR.find(x=>x.d.id===id0), u=doorUnits(c,r); const again=()=>deckPage(c,'door-'+r.d.id,r.d.t,'Swipe or tap Next to go one point at a time, or switch to Full text.',u,again); again(); }); };
   const openStudy=(z,title,desc,count)=>{ openSheet(title,`<p class="mut" style="margin-top:0">${desc} <small>(${count})</small></p>${startBtns(z)}`,c.name); bindSz(); };
@@ -520,49 +520,27 @@ const SCH_GLOSS=[[/\b(?:al-)?Usmani\b/,/Taqi/,'Mufti Muhammad Taqi Usmani','auth
  [/\b(?:al-)?Suyuti\b/,/Jalal|Imam/,'Imam Jalal al-Din al-Suyuti','author of al-Itqan fi ʿUlum al-Qurʾan'],
  [/\b(?:al-)?Zarqani\b/,/Abd|ʿAbd|Muhammad/,'Muhammad ʿAbd al-ʿAzim al-Zarqani','author of Manahil al-ʿIrfan fi ʿUlum al-Qurʾan']];
 const SCH=[
- {re:/\bQadhi\b/g,pre:/(Yasir|Shaykh|Sheikh|Sh\.) $/,first:'Shaykh Yasir Qadhi',later:'Shaykh Qadhi',book:"An Introduction to the Sciences of the Qur'aan"},
- {re:/\b(?:al-)?Usmani\b/g,pre:/(Taqi|Mufti) $/,first:'Mufti Muhammad Taqi Usmani',later:'Mufti Usmani',book:"An Approach to the Qur'anic Sciences"},
- {re:/\b(?:al-)?Suyuti\b/g,pre:/(Imam|Din) $/,first:'Imam Jalal al-Din al-Suyuti',later:'Imam al-Suyuti',dead:1,book:'al-Itqan fi ʿUlum al-Qurʾan'},
- {re:/\b(?:al-)?Zarqani\b/g,pre:/(Azim|Shaykh) $/,first:'Shaykh Muhammad ʿAbd al-ʿAzim al-Zarqani',later:'Shaykh al-Zarqani',dead:1,book:'Manahil al-ʿIrfan fi ʿUlum al-Qurʾan'},
- {re:/(?:\b(?:Sayyid|Syed) )?\bSabiq\b/g,pre:/Shaykh $/,first:'Shaykh Sayyid Sabiq',later:'Shaykh Sabiq',dead:1,book:'Fiqh al-Sunnah'},
- {re:/\b(?:al-)?Fawzan\b/g,pre:/(Salih|Shaykh|Sheikh|Sh\.|Dr\.) $/,first:'Shaykh Salih al-Fawzan',later:'Shaykh al-Fawzan',book:'A Commentary on the Creed of Imam al-Tahawi'},
- {re:/\bIbn Rajab\b/g,pre:/(Imam|Hafiz|Zayn al-Din) $/,first:'Imam Zayn al-Din Ibn Rajab al-Hanbali',later:'Imam Ibn Rajab',dead:1,book:null},
- {re:/\b(?:al-|an-)?Nawawi\b/g,pre:/(Imam|Yahya|Sharaf|Shaykh) $/,first:'Imam Yahya ibn Sharaf al-Nawawi',later:'Imam al-Nawawi',dead:1,book:null},
- {re:/\bIbn (?:al-)?Qayyim\b/g,pre:/(Imam|Shams al-Din) $/,first:'Imam Ibn al-Qayyim al-Jawziyyah',later:'Imam Ibn al-Qayyim',dead:1,book:null},
- {re:/\bIbn Qudamah(?: al-Maqdisi)?\b/g,pre:/(Imam|Muwaffaq al-Din|Najm al-Din) $/,first:'Imam Najm al-Din Ibn Qudamah al-Maqdisi',later:'Imam Ibn Qudamah',dead:1,book:null},
- {re:/\b(?:al-)?Tahawi\b/g,pre:/(Imam|Jaʿfar|Ja'far) $/,first:'Imam Abu Jaʿfar al-Tahawi',later:'Imam al-Tahawi',dead:1,book:null},
- {re:/\bIbn Taymiyyah\b/g,pre:/(Islam|Imam) $/,first:'Shaykh al-Islam Ibn Taymiyyah',later:'Shaykh al-Islam Ibn Taymiyyah',dead:1,book:null},
- {re:/\bIbn Hajar\b(?! al-)/g,pre:/(Hafiz|Imam) $/,first:'Hafiz Ibn Hajar al-ʿAsqalani',later:'Hafiz Ibn Hajar',dead:1,book:null},
- {re:/\bIbn Kathir\b/g,pre:/(Imam|Hafiz) $/,skip:/Bazzi|Qunbul|Qalun|Warsh|Nafi|Hafs|Shuʿbah|Khalaf/,first:'Imam Ibn Kathir',later:'Imam Ibn Kathir',dead:1,book:null},
- {re:/\bIbn al-Jazari\b/g,pre:/(Imam|Din) $/,first:'Imam Shams al-Din Ibn al-Jazari',later:'Imam Ibn al-Jazari',dead:1,book:null},
- {re:/\b(?:al-)?Albani\b/g,pre:/(Shaykh|Sheikh|Din) $/,first:'Shaykh Muhammad Nasir al-Din al-Albani',later:'Shaykh al-Albani',dead:1,book:null},
- {re:/\b(?:Ibn Jarir )?(?:al-)?Tabari\b/g,pre:/(Imam|Jarir) $/,first:'Imam Ibn Jarir al-Tabari',later:'Imam al-Tabari',dead:1,book:null},
- {re:/\b(?:Al|al)-Ghazali\b/g,pre:/(Imam|Hamid) $/,first:'Imam Abu Hamid al-Ghazali',later:'Imam al-Ghazali',dead:1,book:null},
- {re:/\bAbu Hanifa\b/g,pre:/(Imam) $/,first:'Imam Abu Hanifa',later:'Imam Abu Hanifa',dead:1,book:null},
- {re:/\bIbn al-Athir\b/g,pre:/(Imam|Din) $/,first:'Imam ʿIzz al-Din Ibn al-Athir',later:'Imam Ibn al-Athir',dead:1,book:null}];
-const SCH_RE=SCH.map(S=>new RegExp(S.re.source+"(?:['’]s)?",'g'));
-const RAH=/^\s*\(\s*(?:raḥimahu|rahimahu)/i;
-// Apply the author-title list to one string. st = per-author first-mention flags; all = text used to see whether the book is already named.
-function schApply(v,st,all){
-  SCH.forEach((S,k)=>{ const re=SCH_RE[k]; re.lastIndex=0;
-    v=v.replace(re,(m,off,str)=>{
-      if(S.skip&&S.skip.test(str)) return m;
-      let core=m, poss=''; const pm=m.match(/['’]s$/); if(pm){ poss=pm[0]; core=m.slice(0,-2); }
-      const pre=str.slice(Math.max(0,off-14),off), after=str.slice(off+m.length);
-      const wasFirst=st[k].first; st[k].first=false;
-      let r=core, bk='';
-      if(!S.pre.test(pre)){ r=wasFirst?S.first:S.later;
-        if(wasFirst&&S.book&&all.indexOf(S.book.slice(0,18))<0) bk=/^,?\s*(ch\.|chapter|pp?\.|ch\b)/i.test(after)? ', '+S.book+(/^,/.test(after)?'':',') : ' ('+S.book+')'; }
-      let h=''; if(S.dead&&!RAH.test(after)&&!/Creed of Imam $/.test(pre)) h=' ('+(wasFirst?'raḥimahullāh, may Allah have mercy on him':'raḥimahullāh')+')';
-      return r+h+poss+bk; }); });
-  return v;
-}
+ {re:/\bQadhi\b/g,pre:/(Yasir|Shaykh|Sheikh|Sh\.) $/,first:'Shaykh Yasir Qadhi',later:'Shaykh Yasir Qadhi',book:"An Introduction to the Sciences of the Qur'aan"},
+ {re:/\b(?:al-)?Usmani\b/g,pre:/(Taqi|Mufti) $/,first:'Mufti Muhammad Taqi Usmani',later:'Mufti Taqi Usmani',book:"An Approach to the Qur'anic Sciences"},
+ {re:/\b(?:al-)?Suyuti\b/g,pre:/(Imam|Din) $/,first:'Imam Jalal al-Din al-Suyuti',later:'Imam al-Suyuti',book:'al-Itqan fi ʿUlum al-Qurʾan'},
+ {re:/\b(?:al-)?Zarqani\b/g,pre:/(Azim|Muhammad) $/,first:'Muhammad ʿAbd al-ʿAzim al-Zarqani',later:'al-Zarqani',book:'Manahil al-ʿIrfan fi ʿUlum al-Qurʾan'},
+  {re:/\bSabiq\b/g,pre:/(Sayyid|Syed) $/,first:'Sayyid Sabiq',later:'Sayyid Sabiq',book:'Fiqh al-Sunnah'},
+  {re:/\b(?:al-)?Fawzan\b/g,pre:/(Salih|Shaykh|Sheikh|Sh\.|Dr\.) $/,first:'Shaykh Salih al-Fawzan',later:'Shaykh al-Fawzan',book:'A Commentary on the Creed of Imam al-Tahawi'},
+  {re:/\bIbn Rajab\b/g,pre:/(Imam|Hafiz|Zayn al-Din) $/,first:'Imam Zayn al-Din Ibn Rajab al-Hanbali',later:'Imam Ibn Rajab',book:null},
+  {re:/\b(?:al-|an-)?Nawawi\b/g,pre:/(Imam|Yahya|Sharaf|Shaykh) $/,first:'Imam Yahya ibn Sharaf al-Nawawi',later:'Imam al-Nawawi',book:null},
+  {re:/\bIbn (?:al-)?Qayyim\b/g,pre:/(Imam|Shams al-Din) $/,first:'Imam Ibn al-Qayyim al-Jawziyyah',later:'Imam Ibn al-Qayyim',book:null},
+  {re:/\bIbn Qudamah\b/g,pre:/(Imam|Muwaffaq al-Din) $/,first:'Imam Ibn Qudamah al-Maqdisi',later:'Imam Ibn Qudamah',book:null}];
 function fullNames(root){
-  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const p=n.parentElement; if(!p||p.closest('script,style,textarea,input,[data-nofn]')) return NodeFilter.FILTER_REJECT; return /Usmani|Qadhi|Suyuti|Zarqani|Sabiq|Fawzan|Ibn Rajab|Nawawi|Qayyim|Qudamah|Tahawi|Taymiyyah|Ibn Hajar|Ibn Kathir|Jazari|Albani|Tabari|Ghazali|Abu Hanifa|Ibn al-Athir/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const p=n.parentElement; if(!p||p.closest('script,style,textarea,input,[data-nofn]')) return NodeFilter.FILTER_REJECT; return /Usmani|Qadhi|Suyuti|Zarqani|Sabiq|Fawzan|Ibn Rajab|Nawawi|Qayyim|Qudamah/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
   const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
   if(!nodes.length) return; const all=root.textContent||'';
   const st=SCH.map(()=>({first:true}));
-  nodes.forEach(n=>{ const v=n.nodeValue, w=schApply(v,st,all); if(w!==v) n.nodeValue=w; });
+  nodes.forEach(n=>{ let v=n.nodeValue, ch=false;
+    SCH.forEach((S,k)=>{ v=v.replace(S.re,(m,off,str)=>{ const pre=str.slice(Math.max(0,off-14),off); if(S.pre.test(pre)){ st[k].first=false; return m; }
+      let r=st[k].first?S.first:S.later; const after=str.slice(off+m.length);
+      if(st[k].first&&S.book&&all.indexOf(S.book.slice(0,18))<0) r += /^,?\s*(ch\.|chapter|pp?\.|ch\b)/i.test(after)? ', '+S.book+(/^,/.test(after)?'':',') : ' ('+S.book+')';
+      st[k].first=false; ch=true; return r; }); });
+    if(ch) n.nodeValue=v; });
 }
 window.__fullNames=fullNames;
 function salWrap(root){
@@ -616,7 +594,10 @@ function hon(t,g,st){
   }
   out+=t.slice(last);
   out=out.replace(/\b(?:Sh\.|Sheikh|Shaykh) Yasir Qadhi\b/g,'Qadhi');
-  out=schApply(out,SCH.map(()=>({first:true})),out);
+  SCH.forEach(S=>{ let first=true; out=out.replace(S.re,(m,off,str)=>{ const pre=str.slice(Math.max(0,off-14),off); if(S.pre.test(pre)) { first=false; return m; }
+    const after=str.slice(off+m.length); let r=first?S.first:S.later;
+    if(first){ first=false; if(S.book&&str.indexOf(S.book.slice(0,18))<0){ r += /^,?\s*(ch\.|chapter|pp?\.|ch\b)/i.test(after)? ', '+S.book+(/^,/.test(after)?'':',') : ' ('+S.book+')'; } }
+    return r; }); });
   return out;
 }
 const HFOOT=`<div class="mut" style="font-size:.8rem;margin-top:6px">Hadith in Sahih al-Bukhari and Sahih Muslim are accepted as authentic by consensus. Grades for other collections are from sunnah.com, with the grader named.</div>`;
@@ -898,4 +879,33 @@ function enhance(){
 let vtimer; new MutationObserver(()=>{ if(vbusy) return; clearTimeout(vtimer); vtimer=setTimeout(enhance,30); }).observe($app,{childList:true,subtree:true});
 // ---------- start ----------
 if(authed()) home(); else gate();
+
+// ---------- Guided lessons: ladder + tabbed sheets ----------
+function lsState(){ try{ return JSON.parse(localStorage.getItem('yok.lessons.v1'))||{seen:{},again:{}}; }catch(e){ return {seen:{},again:{}}; } }
+function lsSave(st){ try{ localStorage.setItem('yok.lessons.v1',JSON.stringify(st)); }catch(e){} }
+function lessonOpen(c,id){
+  const L=((window.YOK.lessons&&YOK.lessons[c.id])||[]).find(x=>x.id===id); if(!L) return;
+  openSheet(L.title,'<div id="lsb"></div>',c.name);
+  const box=document.getElementById('lsb'); const lab=L.labels||['Meaning','Example','Proof'];
+  const ul=a=>'<ul>'+a.map(x=>'<li>'+escH(x)+'</li>').join('')+'</ul>';
+  const top=()=>{ box.scrollIntoView&&0; const sh=document.querySelector('#sheet .sheet-body'); if(sh) sh.scrollTop=0; };
+  const ladder=()=>{ const st=lsState(), seen=st.seen[L.id]||[], again=(st.again[L.id]||[]).length;
+    box.innerHTML=`<p class="mut" style="margin-top:0">${escH(L.intro)}</p><div class="lsbar" aria-hidden="true"><i style="width:${Math.round(100*seen.length/L.steps.length)}%"></i></div><p class="mut" style="font-size:.85rem;margin:0 0 6px">${seen.length} of ${L.steps.length} opened. Your light only grows. Open the steps in any order.</p>`
+     +L.steps.map((t,i)=>`<button type="button" class="lsstep ${seen.includes(i)?'done':''}" data-i="${i}" style="margin-left:${Math.min(i,6)*4}px;width:calc(100% - ${Math.min(i,6)*4}px)"><span class="num">${t.n}</span><span><b>${escH(t.t)}</b><br><small class="mut">${escH(t.one)}</small></span></button>`).join('')
+     +`<div class="card" style="margin-top:12px"><button type="button" class="btn" id="lsr">Check yourself</button> <button type="button" class="pillbtn" id="lst">Words to know</button>${again?`<p class="mut" style="margin:8px 0 0;font-size:.85rem">${again} question${again>1?'s':''} worth another look (suggested, never forced).</p>`:''}<details><summary class="mut" style="margin-top:10px;cursor:pointer">Sources</summary><p class="mut" style="font-size:.85rem">${escH(L.src||'')}</p></details></div>`;
+    box.querySelectorAll('.lsstep').forEach(b=>b.onclick=()=>step(+b.dataset.i,0)); document.getElementById('lsr').onclick=recap; document.getElementById('lst').onclick=terms; top(); };
+  const back=()=>`<button type="button" class="pillbtn" id="lsback">← Back to ${escH(L.title)}</button>`;
+  const step=(i,tab)=>{ const t=L.steps[i], st=lsState(); st.seen[L.id]=st.seen[L.id]||[]; if(!st.seen[L.id].includes(i)) st.seen[L.id].push(i); lsSave(st);
+    const panes=[ul(t.what),ul(t.ex),t.proof.map(p=>`<div class="lsq"><b>${escH(p[0])}</b>${escH(p[1])}</div>`).join('')+`<h3>${escH(L.guard||'How to guard')}</h3><p>${escH(t.defend)}</p>`];
+    box.innerHTML=back()+`<div class="lsar">${t.ar||''}</div><h3 style="margin-top:4px">Step ${t.n} of ${L.steps.length}: ${escH(t.t)}</h3><p><b>${escH(t.one)}</b></p><div class="lstabs" role="tablist">${lab.map((x,k)=>`<button type="button" class="lstab" role="tab" aria-selected="${k===tab}" data-k="${k}">${escH(x)}</button>`).join('')}</div><div class="card">${panes[tab]}</div><div style="display:flex;gap:8px;justify-content:space-between;margin-top:12px"><button type="button" class="btn" style="background:transparent;color:var(--acc);border:1px solid var(--acc)" id="lsp" ${i===0?'disabled':''}>Previous</button><button type="button" class="btn" id="lsn">${i===L.steps.length-1?'Check yourself':'Next'}</button></div>`;
+    document.getElementById('lsback').onclick=ladder; box.querySelectorAll('.lstab').forEach(b=>b.onclick=()=>step(i,+b.dataset.k));
+    document.getElementById('lsp').onclick=()=>step(i-1,0); document.getElementById('lsn').onclick=()=>i===L.steps.length-1?recap():step(i+1,0); top(); };
+  const recap=()=>{ const st=lsState(); const ag=st.again[L.id]||[];
+    box.innerHTML=back()+`<h3>Check yourself</h3><p class="mut">Think of your answer first, then tap to see it. Mark a question to look at again, or not. Nothing here is a score.</p>`+L.recap.map((r,k)=>`<details class="card" style="margin:8px 0"><summary><b>${escH(r[0])}</b></summary><p>${escH(r[1])}</p><button type="button" class="pillbtn" data-g="${k}">${ag.includes(k)?'Marked: worth another look':'Mark: worth another look'}</button></details>`).join('');
+    document.getElementById('lsback').onclick=ladder;
+    box.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ const s2=lsState(); const a=s2.again[L.id]=s2.again[L.id]||[]; const k=+b.dataset.g; const ix=a.indexOf(k); if(ix<0){ a.push(k); b.textContent='Marked: worth another look'; } else { a.splice(ix,1); b.textContent='Mark: worth another look'; } lsSave(s2); });
+    top(); };
+  const terms=()=>{ box.innerHTML=back()+'<h3>Words to know</h3><ul>'+L.terms.map(x=>'<li><b>'+escH(x[0])+'</b>: '+escH(x[1])+'</li>').join('')+'</ul>'; document.getElementById('lsback').onclick=ladder; top(); };
+  ladder();
+}
 })();
