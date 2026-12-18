@@ -83,10 +83,7 @@ function navAfterShell(title0,back,tab){ const title=title0+navSfx; navSfx='';
   const isHome=(tab==='home'&&!back), prev=((trail.length>1&&trail[trail.length-2])||'Home').replace(/\u0001s$/,'');
   let bar=document.getElementById('bbar'); if(!bar){ bar=document.createElement('div'); bar.id='bbar'; document.body.appendChild(bar); }
   let html='';
-  if(isHome){ let lc=null; try{ lc=localStorage.getItem('yok.lastcourse'); }catch(e){} const c=lc&&COURSES.find(x=>x.id===lc); const ns=nextStep();
-    if(ns&&/^Continue/.test(ns.label)) html=`<button type="button" class="bb p" id="bb-go">▶ Continue: ${esc(ns.title)}</button>`;
-    else if(c) html=`<button type="button" class="bb p" id="bb-go">▶ Continue where you left off: ${esc(c.name)}</button>`;
-    bar._go=ns&&/^Continue/.test(ns.label)?ns.go:(c?()=>course(c.id):null);
+  if(isHome){ html=''; bar._go=null; /* Home already shows the Your next step card */
   } else { html=back?`<button type="button" class="bb" id="bb-back">← Back to ${esc(prev)}</button>`:''; }
   bar.innerHTML=html; bar.hidden=!html; document.body.classList.toggle('hasbar',!!html);
   const g=document.getElementById('bb-go'); if(g) g.onclick=()=>bar._go&&bar._go();
