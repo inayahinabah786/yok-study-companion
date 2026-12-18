@@ -1,5 +1,5 @@
 // Aqeedah: Matn 1 to 43 and Matn 91 to 119 (al-Tahawiyyah) as study cards for "Learn your matns".
-// English wording is al-Fawzan's Commentary numbering and translation (table of contents). Arabic wording is from the commentaries of Ibn Abi al-Izz and others (checked on Qaf); where no checked Arabic was found the card has none.
+// English wording is al-Fawzan's Commentary numbering and translation (table of contents). Arabic wording is from Ibn Abi al-Izz's Sharh al-ʿAqidah al-Tahawiyyah (Qaf: vol. 1 pp. 240-261, 274, 320; vol. 2 pp. 346-372) and others; where no checked Arabic was found the card has none.
 (function(){
 const G1='Aqeedah class (Matn 1-4)', G2='Aqeedah class (Matn 5-39)', G3='Aqeedah class (Matn 40-43)', G4='Aqeedah class (Matn 90-110)', G5='Aqeedah class (Matn 111-119)';
 const C=(id,front,back,why,src,ar)=>({id:'mt'+id,tag:'Matn',front,back,why:why||'',src:src||'',ar});
@@ -63,11 +63,11 @@ C('104','Matn 104-106: the Tablet, the Pen and what was written',
 C('107','Matn 107-110: His knowledge and decree cannot be changed',
  `Matn 107: Allah's slaves must know that He already knows everything that will happen in His creation.\nMatn 108: He decreed it with mastery and in a way that cannot be altered.\nMatn 109: None from His creation on either the heavens or the earth can undo it, overturn it, remove it, change it, take from it, or add to it.\nMatn 110: This is one of the tenets of faith and a principle of knowledge [of Allah];`,
  'Textbook pg. 113-115. Allah\'s knowledge came first, then He decreed with a firm, binding decree (the first levels of Qadar: knowledge and writing). Belief in Qadar is a pillar of faith, as in the Hadith of Jibrīl (Bukhari 50, Muslim 10). It is not an excuse to sit still: provision does not fall while you wait.',
- G4,'وَعَلَى الْعَبْدِ أَنْ يَعْلَمَ أَنَّ اللَّهَ قَدْ سَبَقَ عِلْمُهُ فِي كُلِّ كَائِنٍ مِنْ خَلْقِهِ، فَقَدَّرَ ذَلِكَ تَقْدِيرًا مُحْكَمًا مُبْرَمًا، لَيْسَ فِيهِ نَاقِضٌ، وَلَا مُعَقِّبٌ وَلَا مُزِيلٌ وَلَا مُغَيِّرٌ وَلَا مُحَوِّلٌ وَلَا نَاقِصٌ وَلَا زَائِدٌ مِنْ خَلْقِهِ فِي سَمَاوَاتِهِ وَأَرْضِهِ'),
+ G4,'وَعَلَى الْعَبْدِ أَنْ يَعْلَمَ أَنَّ اللَّهَ قَدْ سَبَقَ عِلْمُهُ فِي كُلِّ كَائِنٍ مِنْ خَلْقِهِ، فَقَدَّرَ ذَلِكَ تَقْدِيرًا مُحْكَمًا مُبْرَمًا، لَيْسَ فِيهِ نَاقِضٌ، وَلَا مُعَقِّبٌ وَلَا مُزِيلٌ وَلَا مُغَيِّرٌ وَلَا مُحَوِّلٌ وَلَا نَاقِصٌ وَلَا زَائِدٌ مِنْ خَلْقِهِ فِي سَمَاوَاتِهِ وَأَرْضِهِ، وَذَلِكَ مِنْ عَقْدِ الْإِيمَانِ وَأُصُولِ الْمَعْرِفَةِ'),
 C('111','Matn 111: Qadar is part of Tawḥīd and Rubūbiyyah',
  `Matn 111: And it is part of acknowledging the tawḥīd (Oneness) and rubūbiyyah (Lordship) of Allah; as the Most High says in His Book: "...and [He] has created each thing and determined it with [precise] determination." [Qur'an 25:2] Allah also says: "And ever is the command of Allah a destiny decreed." [Qur'an 33:38]`,
  'Textbook pg. 116. Faith in Qadar belongs to Tawḥīd al-Rubūbiyyah because it concerns Allah\'s actions; whoever rejects predetermination does not believe in Rubūbiyyah. Also 54:49, 57:22 and 64:11. Āyat al-Kursī (2:255) shows its scope: al-Ḥayy al-Qayyūm, knowledge of what is before and behind them (space and time), nothing escapes His preservation. In the Hadith of Jibrīl Qadar is listed under īmān (Muslim 8). Do your part, then hand the result to Allah.',
- G5),
+ G5,'وَالِاعْتِرَافِ بِتَوْحِيدِ اللَّهِ تَعَالَى وَرُبُوبِيَّتِهِ، كَمَا قَالَ تَعَالَى فِي كِتَابِهِ: ﴿وَخَلَقَ كُلَّ شَيْءٍ فَقَدَّرَهُ تَقْدِيرًا﴾. وَقَالَ تَعَالَى: ﴿وَكَانَ أَمْرُ اللَّهِ قَدَرًا مَقْدُورًا﴾'),
 C('112','Matn 112-115: woe to those who dispute with the decree',
  `Matn 112: So woe to those who dispute with Allah's decree;\nMatn 113: And who study it with a sick heart;\nMatn 114: They have sought to uncover an undiscoverable matter with their vain and delusory attempts at examining the unseen;\nMatn 115: Instead becoming sinful and liars due to what they say.`,
  'Textbook pg. 117-118. The heart becomes sick through shubuhāt (misconceptions) and shahawāt (desires). The worst doubts are about Qadar. Do not dig into the ghayb; focus on what Allah revealed and what is in your power: effort, duʿāʾ and commitment.',
@@ -75,6 +75,6 @@ C('112','Matn 112-115: woe to those who dispute with the decree',
 C('116','Matn 116-119: the Throne and the Footstool',
  `Matn 116: The ʿArsh (Throne) and the Kursī (Footstool) are true.\nMatn 117: He is not in need of the Throne or that which is beneath it.\nMatn 118: He encompasses all things and is above them.\nMatn 119: Yet His creatures are unable to encompass Him.`,
  'Textbook pg. 118-121. The Throne and the Footstool are real created things; the Footstool is beneath the Throne and is not Allah\'s knowledge; the Throne is the highest creation. Matn 117: Allah is Self-Sufficient (3:97, 35:15); rising above the Throne is not out of need. Being above something does not mean needing it, as the sky is above the earth without needing it. Imam Malik: the rising (istiwāʾ) is known, the how is unknown. Matn 119: 20:110.',
- G5,'وَهُوَ مُسْتَغْنٍ عَنِ الْعَرْشِ وَمَا دُونَهُ، مُحِيطٌ بِكُلِّ شَيْءٍ وَفَوْقَهُ، وَقَدْ أَعْجَزَ عَنِ الْإِحَاطَةِ خَلْقَهُ')
+ G5,'وَالْعَرْشُ وَالْكُرْسِيُّ حَقٌّ، وَهُوَ مُسْتَغْنٍ عَنِ الْعَرْشِ وَمَا دُونَهُ، مُحِيطٌ بِكُلِّ شَيْءٍ وَفَوْقَهُ، وَقَدْ أَعْجَزَ عَنِ الْإِحَاطَةِ خَلْقَهُ')
 ]);
 })();
