@@ -80,7 +80,7 @@ function navAfterShell(title0,back,tab){ const title=title0+navSfx; navSfx='';
   else if(trail[trail.length-1]!==title||true){ if(trail[trail.length-1]!==title) trail.push(title); else trail[trail.length-1]=title; }
   navWentBack=false; if(trail.length>30) trail.shift();
   curTitle=title; curBack=back||null;
-  const isHome=(tab==='home'&&!back), prev=((trail.length>1&&trail[trail.length-2])||'Home').replace(/\u0001s$/,'');
+  const isHome=(tab==='home'&&!back), prev=((back&&back.label)||(trail.length>1&&trail[trail.length-2])||'Home').replace(/\u0001s$/,'');
   let bar=document.getElementById('bbar'); if(!bar){ bar=document.createElement('div'); bar.id='bbar'; document.body.appendChild(bar); }
   let html='';
   if(isHome){ html=''; bar._go=null; /* Home already shows the Your next step card */
@@ -200,6 +200,8 @@ function lampSVG(pct,size,id){
   <g clip-path="url(#lc${id})"><rect class="lfill" x="10" y="${y}" width="60" height="60" fill="url(#lg${id})" opacity="${op}"/></g>
   <path d="M30 80h20l3 8H27z" fill="#BCD0E6" stroke="#3A5A88" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
 }
+let lastRe=null;
+function backList(c){ const r=lastRe; const f=()=>{ course(c.id); if(r) r.fn(); }; if(r) f.label=r.label; return f; }
 function openSheet(title,html,backLabel){
   closeSheet();
   const d=document.createElement('div'); d.id='sheet'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label',title);
@@ -310,12 +312,12 @@ function course(id){ try{ localStorage.setItem('yok.lastcourse',id); }catch(e){}
   const doorTile=(attr,k,ico,t,sub)=>`<button type="button" class="btn doortile" ${attr}="${k}"><span class="dico" aria-hidden="true">${ico}</span><b>${t}</b><small>${sub}</small></button>`;
   const RD=[];
   if((c.notes||[]).length) RD.push(['notes','📓','Class notes',`${c.notes.length} topics`]);
+  if(matnUnits(c).length) RD.push(['matns','📜','Learn your matns',`${matnUnits(c).length} groups, with meaning`]);
   if(kn) RD.push(['know','⭐',"Shaykah's Must Knows",`${kn} items`]);
   if(nd) RD.push(['defs','📘','Definitions',`${nd} items`]);
   if(nt) RD.push(['terms','🔤','Key terms',`${nt} terms`]);
   if(ns) RD.push(['surahs','📖','Essential surahs',`${ns} surahs and verses`]);
   if(fc>0) RD.push(['cards','🃏','Flashcards',`${fc} cards`]);
-  if(matnUnits(c).length) RD.push(['matns','📜','Learn your matns',`${matnUnits(c).length} groups, with meaning`]);
   const GDX=(window.YOK.guideIdx&&YOK.guideIdx[c.id])||[];
   if(GDX.length) RD.push(['gd','📚','Full study guides',`${GDX.length} guides, section by section`]);
   const FGL=((window.YOK.lessons&&YOK.lessons[c.id])||[]).filter(L=>/^hf_/.test(L.id));
@@ -381,6 +383,7 @@ function course(id){ try{ localStorage.setItem('yok.lastcourse',id); }catch(e){}
   const bindRefl=()=>{ const rf=document.getElementById('rf'); if(!rf) return; rf.oninput=()=>{ try{localStorage.setItem(RK,rf.value);}catch(e){} };
     document.getElementById('rc').onclick=()=>{ const m=document.getElementById('rm'); rf.select(); try{ (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(rf.value):Promise.reject()).then(()=>m.textContent='Copied.',()=>{ try{document.execCommand('copy');m.textContent='Copied.';}catch(e){m.textContent='Select the text and copy it.';} }); }catch(e){ m.textContent='Select the text and copy it.'; } }; };
   const resDoor=k=>{
+    { const ent=RD.find(x=>x[0]===k); lastRe={fn:()=>resDoor(k),label:ent?ent[2]:'the list'}; }
     if(k==='notes') return notesDoor();
     if(k==='matns') return matnSheet(c);
     if(k==='gd'){ const list=GDX.map(g=>`<button type="button" class="btn" data-gd="${g.id}" style="margin-bottom:10px">📚 <b>${escH(g.title)}</b> <small>${g.k} sections</small></button>`).join('');
@@ -429,7 +432,7 @@ function course(id){ try{ localStorage.setItem('yok.lastcourse',id); }catch(e){}
     if(z==='notes') return notesPage(c);
     startZ(z,!!x.dataset.f);
   });
-  $app.querySelectorAll('[data-door]').forEach(x=>x.onclick=()=>openDoor(c,DR[+x.dataset.door]));
+  $app.querySelectorAll('[data-door]').forEach(x=>x.onclick=()=>{ const r0=DR[+x.dataset.door]; lastRe={fn:()=>openDoor(c,r0),label:dtitle(r0.d.t)}; openDoor(c,r0); });
   const drb=document.getElementById('dr'); if(drb) drb.onclick=()=>drillList(c.id);
   $app.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>{ const k=x.dataset.tab; window.__ct[c.id]=k; $app.querySelectorAll('[data-tab]').forEach(y=>{ const on=y.dataset.tab===k; y.classList.toggle('on',on); y.setAttribute('aria-selected',on); }); ['learn','res','test'].forEach(p=>{ document.getElementById('panel-'+p).hidden=p!==k; }); });
   $app.querySelectorAll('[data-rd]').forEach(x=>x.onclick=()=>resDoor(x.dataset.rd));
@@ -487,7 +490,7 @@ function deckPage(c, kind, title, intro, units, rerender){
       show();
     },0);
   }
-  shell(title, body, ()=>course(c.id), 'home');
+  shell(title, body, backList(c), 'home');
   $app.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{ setViewPref(x.dataset.v); rerender(); });
 }
 function notesPage(c){
@@ -1016,7 +1019,7 @@ function mtState(){ try{ return JSON.parse(localStorage.getItem(MTK))||{seen:[],
 function mtSave(x){ try{ localStorage.setItem(MTK,JSON.stringify(x)); }catch(e){} }
 function mtMark(id,key){ const x=mtState(); x[key]=x[key]||[]; if(x[key].indexOf(id)<0) x[key].push(id); mtSave(x); }
 function matnSheet(c){ const us=matnUnits(c), st0=mtState();
-  openSheet('Learn your matns',`<p class="mut" style="margin-top:0">Pick a matn. Each has four short steps: read it, fill in missing words, say it from memory, then understand its meaning. The Arabic is for reading; practice blanks are in English.</p>`+us.map((u,k)=>`<button type="button" class="btn" data-mu="${k}" style="margin-bottom:10px">📖 <b>${escH(u.front)}</b>${st0.seen.indexOf(u.id)>=0?' <small class="mut">✓ read</small>':''}${st0.again.indexOf(u.id)>=0?' <small class="mut">○ worth another look</small>':''}</button>`).join('')+`<p class="mut"><small>Matns 1 to 43 are not added yet. They will appear once their wording is checked against the course book.</small></p>`,c.name);
+  openSheet('Learn your matns',`<p class="mut" style="margin-top:0">Pick a matn. Each has four short steps: read it, fill in missing words, say it from memory, then understand its meaning. The Arabic is for reading; practice blanks are in English.</p>`+us.map((u,k)=>`<button type="button" class="btn" data-mu="${k}" style="margin-bottom:10px">📖 <b>${escH(u.front)}</b>${st0.seen.indexOf(u.id)>=0?' <small class="mut">✓ read</small>':''}${st0.again.indexOf(u.id)>=0?' <small class="mut">○ worth another look</small>':''}</button>`).join(''),c.name);
   document.querySelectorAll('#sheet [data-mu]').forEach(b=>b.onclick=()=>{ closeSheet(); matnLearn(c,us[+b.dataset.mu],0,1); }); }
 function matnLearn(c,u,tab,level){
   mtMark(u.id,'seen');
@@ -1029,11 +1032,11 @@ function matnLearn(c,u,tab,level){
   if(tab===2) body=`<p class="mut" style="margin-top:0">Say the matn from memory, then type it (in English) to check the key words.</p><textarea id="mt-ta" rows="5" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line)" placeholder="Type the matn in your own memory"></textarea><div class="qact cmp"><button type="button" class="btn p" id="mt-rc">Check</button></div><div id="mt-fb"></div>`;
   if(tab===3){ const txt=u.lines.map(l=>l.t).join(' '); const glos=[]; const seen={}; (YOK.courses||[]).forEach(cc=>(cc.cards||[]).forEach(k=>{ if(k.tag!=='Arabic term') return; const key=cnorm(k.front); if(key.length<4||seen[key]) return; seen[key]=1; if((' '+cnorm(txt)+' ').indexOf(' '+key+' ')>=0) glos.push(k); }));
     body=`<h3 style="margin:0 0 6px">What it means</h3>${bl(u.why||'Meaning notes for this matn are not added yet.')}`+(glos.length?`<div class="explain"><b>Words in this matn</b><ul>${glos.slice(0,5).map(k=>`<li><b>${escH(k.front)}</b>: ${escG(String(k.back).split('\n')[0].replace(/^(Linguistic|Linguistically):\s*/i,''))}</li>`).join('')}</ul></div>`:'')+(u.src?`<details class="card"><summary><b>Sources</b></summary><p>${escG(u.src)}</p></details>`:''); }
-  const nxt=tab<3?`<button type="button" class="btn p" id="mt-n">Next: ${tabs[tab+1]} →</button>`:`<button type="button" class="btn p" id="mt-done">Alhamdulillah, done: back to Resources</button>`;
-  shell(u.front, `<div class="lsbar" aria-hidden="true"><i style="width:${(tab+1)*25}%"></i></div>`+tabsHtml+body+`<div style="height:10px"></div>`+nxt, ()=>course(c.id), null);
+  const nxt=tab<3?`<button type="button" class="btn p" id="mt-n">Next: ${tabs[tab+1]} →</button>`:`<button type="button" class="btn p" id="mt-done">Alhamdulillah, done: back to the matn list</button>`;
+  shell(u.front, `<div class="lsbar" aria-hidden="true"><i style="width:${(tab+1)*25}%"></i></div>`+tabsHtml+body+`<div style="height:10px"></div>`+nxt, backList(c), null);
   document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>matnLearn(c,u,+b.dataset.t,level));
   const n=document.getElementById('mt-n'); if(n) n.onclick=()=>matnLearn(c,u,tab+1,level);
-  const d=document.getElementById('mt-done'); if(d) d.onclick=()=>course(c.id);
+  const d=document.getElementById('mt-done'); if(d) d.onclick=()=>backList(c)();
   const mo=document.getElementById('mt-more'); if(mo) mo.onclick=()=>matnLearn(c,u,1,Math.min(3,level+1));
   const le=document.getElementById('mt-less'); if(le) le.onclick=()=>matnLearn(c,u,1,Math.max(1,level-1));
   const ck=document.getElementById('mt-ck'); if(ck) ck.onclick=()=>{ const nz=x=>String(x).toLowerCase().replace(/[^\p{L}\p{N}]/gu,''); let miss=0,tot=0; document.querySelectorAll('.mtb').forEach(i=>{ tot++; const ok=nz(i.value)===nz(i.dataset.a); i.style.borderColor=ok?'#3a8a5a':'#c0504d'; if(!ok){ miss++; i.value=i.dataset.a; i.disabled=true; } });
