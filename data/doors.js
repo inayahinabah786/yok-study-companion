@@ -46,6 +46,7 @@ quran:[
  {id:'d4',ico:'📜',t:"Compilation of the Qur'an",notes:[4,12],kw:'compil|collect|zayd|abu bakr|uthman|umar|yamamah|mushaf|stage|codex|scribe|hafsah|manuscript|memoriz|written down|wrote|write|codices|pages|copies|burn'},
  {id:'d5',ico:'✍️',t:'Script, printing, verses, surahs and the Basmalah',notes:[6],kw:'script|printing|printed|dots|diacritic|rasm|verse|ayah|surah|basmalah|bismillah|order of|length|tiwal|mathani|mufassal|mi.un|sab.'},
  {id:'d6',ico:'🔤',t:'The seven aḥruf and the qirāʾāt',notes:[5,7,9,10,14],kw:'ahruf|harf|seven|qiraat|qira.at|reciter|hafs|warsh|asim|nafi|tawatur|ten recitations|variant|dialect|shadh'},
+ {id:'d9',ico:'🧩',t:'Muḥkam, mutashābih and the terms of interpretation',notes:[],kw:'muhkam|mutashabih|majaz|haqiqi|amm and khass|mutlaq|mantuq|mafhum|attributes of allah|3:7|all-seeing'},
  {id:'d7',ico:'📖',t:"Essential surahs for Qur'anic Sciences",notes:[8],surah:1},
  {id:'d8',ico:'🎯',t:'Exam practice',notes:[13,15],exam:1}
 ],
