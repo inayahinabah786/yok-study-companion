@@ -150,7 +150,7 @@ addQuiz('tazkiyah',Q('tgp','Tazkiyah gap-fill: recall','Practice for understandi
 M("Which describes inabah?",["Continually turning back to Allah","A single act of repentance","A kind of fasting","A kind of du'a for rain"],[0],"Tawbah is the single act; inabah is the ongoing return, the believer's permanent state.",{1:"This describes tawbah.",2:"Not related.",3:"Not related."},'Class, Dec 10'),
 M("According to class, what is first when you have wronged a person?",["Apologise to Allah first, then to the person","Apologise only to the person","Ignore it","Tell others"],[0],"\"Number one is Allah.\"",{1:"Allah first.",2:"Not advised.",3:"Not advised."},'Class, Nov 12'),
 M("The two things the insightful person looks at after a sin are:",["The promise and threat, and the command and prohibition","His mood and his friends","His wealth and his health","Nothing"],[0],"This is the answer given in class on Nov 5.",{1:"Not the answer.",2:"Not the answer.",3:"Not the answer."},'Class, Nov 5'),
-TF("Sayyid al-Istighfar is narrated in Sahih al-Bukhari 6306.",true,"Narrated by Shaddad ibn Aws; Sahih.","It is narrated there, so False is wrong.",'sunnah.com'),
+TF("Sayyid al-Istighfar was narrated by Sayyidunā Shaddād ibn Aws (raḍiyAllāhu ʿanhu).",true,"Narrated by Sayyidunā Shaddād ibn Aws (raḍiyAllāhu ʿanhu), in Sahih al-Bukhari 6306; Sahih.","It was narrated by him, so False is wrong.",'sunnah.com'),
 M("Which Qur'an verse did the class use for 'the one who takes his own desire as his god'?",["25:43","24:21","66:8","16:53"],[0],"25:43.",{1:"Different verse.",2:"Different verse.",3:"Different verse."},'Class, Dec 10')
 ]));
 })();

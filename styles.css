@@ -164,3 +164,5 @@ body.sheet-open #bbar,#sheet~#bbar{display:none}
 body.sheet-open #totop{bottom:20px}
 #totop:focus-visible{outline:3px solid #F2B84B;outline-offset:2px}
 .top{position:sticky;top:0;z-index:15;background:var(--bg)}
+/* Dark theme: finish (du'a) card and hadith boxes keep readable text */
+@media(prefers-color-scheme:dark){.celeb{background:var(--card);color:var(--ink)}.celeb .mut{color:var(--mut)}.hadithbox{background:var(--card);border-color:var(--line);color:var(--ink)}}
