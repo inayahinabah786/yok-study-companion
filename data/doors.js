@@ -17,13 +17,13 @@ fiqh:[
  {id:'d11',ico:'🎯',t:'Exam practice',notes:[11,20],exam:1}
 ],
 aqeedah:[
- {id:'d1',ico:'📚',t:'Foundations of ʿaqīdah and how to study the Matn',notes:[0,11],kw:'aqidah|aqeedah|creed|tahawi|tahawiyyah|ahl al-sunnah|sunnah and the jama|sharia|matn 1\\b|matn [1-9]\\b|matn [1-3][0-9]\\b|salaf|study'},
- {id:'d2',ico:'✨',t:"Allah's attributes and eternal life",notes:[1,12],kw:'attribute|asma|sifat|tawhid|rububiyyah|uluhiyyah|ever-living|eternal|likeness|tashbih|tatil|negation|likening|matn 5[2-6]|matn 7[2-4]|matn 7[5-6]|oneness|uniqueness|directions|names|perceived|never die|point of creation|origination|muhyi|ordained all things|nothing like him|without fear'},
- {id:'d3',ico:'⚖️',t:'Qadar (the decree): extremes and the middle path',notes:[2,14],kw:'qadar|decree|qadariyyah|jabriyyah|predestin|free will|matn 8[5-9]|matn 90|fortunate|wretched|knowledge before|endings'},
- {id:'d4',ico:'🌍',t:'The Prophet ﷺ and the universality of his message',notes:[3,10,15],kw:'prophet|messenger|universal|nabi|rasul|khatam|seal|farewell|heraclius|fitrah|all of mankind|all people|race|sent to|claim to prophecy|whims'},
- {id:'d5',ico:'📜',t:"The Qur'an, and seeing Allah in the Hereafter",notes:[4],kw:"quran|word of allah|created|speech|seeing allah|vision|matn 4[4-9]|matn 5[01]|matn 57|matn 5[89]|matn 6|matn 69|matn 7[01]|beatific|mihnah|word of a human|nazirah"},
- {id:'d6',ico:'🌌',t:'Transcendence, the Isrāʾ and Miʿrāj',notes:[5],kw:"isra|miraj|mi'raj|night journey|ascension|transcend|above|buraq|matn 7[7-9]|matn 8[01]"},
- {id:'d7',ico:'🌊',t:'The Pool, intercession, sins and the covenant',notes:[6,13],kw:'pool|hawd|intercession|shafaah|covenant|mithaq|sin|fire|major sin|matn 8[2-4]|abode|enter paradise'},
+ {id:'d1',mt:'Matn 1-4',ico:'📚',t:'Foundations of ʿaqīdah and how to study the Matn',notes:[0,11],kw:'aqidah|aqeedah|creed|tahawi|tahawiyyah|ahl al-sunnah|sunnah and the jama|sharia|matn 1\\b|matn [1-9]\\b|matn [1-3][0-9]\\b|salaf|study'},
+ {id:'d2',mt:'Matn 5-39, 52-56, 72-74',ico:'✨',t:"Allah's attributes and eternal life",notes:[1,12],kw:'attribute|asma|sifat|tawhid|rububiyyah|uluhiyyah|ever-living|eternal|likeness|tashbih|tatil|negation|likening|matn 5[2-6]|matn 7[2-4]|matn 7[5-6]|oneness|uniqueness|directions|names|perceived|never die|point of creation|origination|muhyi|ordained all things|nothing like him|without fear'},
+ {id:'d3',mt:'Matn 85-115',ico:'⚖️',t:'Qadar (the decree): extremes and the middle path',notes:[2,14],kw:'qadar|decree|qadariyyah|jabriyyah|predestin|free will|matn 8[5-9]|matn 90|fortunate|wretched|knowledge before|endings'},
+ {id:'d4',mt:'Matn 40-43',ico:'🌍',t:'The Prophet ﷺ and the universality of his message',notes:[3,10,15],kw:'prophet|messenger|universal|nabi|rasul|khatam|seal|farewell|heraclius|fitrah|all of mankind|all people|race|sent to|claim to prophecy|whims'},
+ {id:'d5',mt:'Matn 44-71',ico:'📜',t:"The Qur'an, and seeing Allah in the Hereafter",notes:[4],kw:"quran|word of allah|created|speech|seeing allah|vision|matn 4[4-9]|matn 5[01]|matn 57|matn 5[89]|matn 6|matn 69|matn 7[01]|beatific|mihnah|word of a human|nazirah"},
+ {id:'d6',mt:'Matn 75-81',ico:'🌌',t:'Transcendence, the Isrāʾ and Miʿrāj',notes:[5],kw:"isra|miraj|mi'raj|night journey|ascension|transcend|above|buraq|matn 7[7-9]|matn 8[01]"},
+ {id:'d7',mt:'Matn 82-84',ico:'🌊',t:'The Pool, intercession, sins and the covenant',notes:[6,13],kw:'pool|hawd|intercession|shafaah|covenant|mithaq|sin|fire|major sin|matn 8[2-4]|abode|enter paradise'},
  {id:'d8',ico:'📖',t:'Essential surahs for Aqeedah',notes:[9],surah:1},
  {id:'d9',ico:'🎯',t:'Exam practice',notes:[7,8],exam:1}
 ],
