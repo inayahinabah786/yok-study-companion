@@ -66,7 +66,7 @@ C('89','Matn 89-90: the fortunate and the wretched; the hidden Qadar',
 ]);
 
 // ---- Practice sets ----
-const q3=Q('q3p','Quiz 3 practice (Matn 44-62)','Practice from the class review sheet: the Qur\'an as Allah\'s speech, seeing Allah, and the start of submission. NOT the real Quiz 3.',[
+const q3=Q('q3p','Quiz 3 practice (Matn 44-62)','Practice from the class review sheet: the Qur\'an as Allah\'s speech, seeing Allah, and the start of submission. The real Quiz 3 is closed book. NOT the real Quiz 3.',[
 FB('Matn 45: It began as a word from Him, in a manner that ______; and He sent it down to His Messenger as ______. (two blanks, separate with a comma)','we do not know, Revelation','Matn 45 (pg. 63). The meaning of Allah\'s speech is known; the manner is unknown to us.',Q3S,NOTE,['we do not know, revelation','we do not know, wahy','we do not know, revelation (wahy)']),
 FB('Matn 48: It is not ______ like the speech of human beings.','created','Matn 48 (pg. 65): the Qur\'an is uncreated; saying it is created denies Allah\'s attribute of speech.',Q3S,NOTE),
 FB('Matn 49: Whoever hears it and says that it is the speech of man has ______.','disbelieved','Matn 49 (pg. 66).',Q3S,NOTE),
