@@ -780,7 +780,8 @@ function kpHTML(r,val){
 }
 function bl(t){ t=String(t==null?'':t).replace(/^\s*[•\-–]\s+/,''); let f=/\n/.test(t.trim())?t.split(/\n+/).map(x=>x.trim()).filter(Boolean):splitFacts(t); const o=[]; f.forEach(x=>{ if(x.length>200&&x.indexOf('; ')>0){ x.split(/;\s+/).forEach(y=>{ if(y) o.push(y); }); } else o.push(x); });
   if(o.length<2&&t.length<170) return escG(t); return '<ul class="bl">'+o.map(x=>`<li>${escG(x.replace(/^[•\-–]\s+/,''))}</li>`).join('')+'</ul>'; }
-function jumpFb(){ setTimeout(()=>{ const e=document.getElementById('fbk'); if(!e) return; let rm=false; try{ rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(x){} try{ e.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'}); }catch(x){ e.scrollIntoView(); } },60); }
+function ansBlock(label,ans,why){ return `<div class="ansl"><b>${label}</b> ${bl(ans)}</div>${why?`<div class="whyl"><b>Why</b>${bl(why)}</div>`:''}`; }
+function jumpFb(){ const go=()=>{ const e=document.getElementById('fbk'); if(!e) return; try{ if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); }catch(x){} let rm=false; try{ rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(x){} try{ e.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'}); }catch(x){ e.scrollIntoView(); } }; setTimeout(go,60); setTimeout(go,420); }
 function splitFacts(t){ const parts=String(t||'').replace(/\n+/g,'\u0001').replace(/([.;])\s+(?=[A-Z"“'(])/g,'$1\u0001').split('\u0001').map(x=>x.trim()).filter(Boolean); const out=[]; parts.forEach(x=>{ if(out.length&&(x.length<40||/^["“']/.test(x)&&x.length<70)) out[out.length-1]+=' '+x; else out.push(x); }); return out; }
 function session(c, items, shuf, exit, mode, key){
   const shell=(...a)=>{ navSfx='\u0001s'; baseShell(...a); wireNav(); };
@@ -836,7 +837,7 @@ function session(c, items, shuf, exit, mode, key){
       h += `</div>`;
       if(!locked && multi) h += `<div style="height:10px"></div><button class="btn p" id="ck">Check answer</button>`;
       if(locked){ const ok = [...sel].sort().join()===it.ans.slice().sort().join();
-        h += `<div class="explain" id="fbk"><b>${ok?'✓ Correct':'✗ Not quite'}</b><br>${bl(it.why)}</div>${(()=>{ const w=wordsIn(it); return w.length?`<div class="explain"><b>Words in this question</b><ul>${w.map(g=>`<li><b>${escH(g.term)}</b>: ${escH(g.def)}</li>`).join('')}</ul></div>`:''; })()}${matnBox(it.post,'The matn (from the text)')}${foot(it)}<button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button>`; }
+        h += `<div class="explain" id="fbk"><b>${ok?'✓ Correct':'✗ Not quite'}</b><div class="ansl">${bl(it.why)}</div></div><button class="btn p nxbig" id="nx">${n+1>=list.length?'Finish':'Next question ›'}</button>${(()=>{ const w=wordsIn(it); return w.length?`<div class="explain"><b>Words in this question</b><ul>${w.map(g=>`<li><b>${escH(g.term)}</b>: ${escH(g.def)}</li>`).join('')}</ul></div>`:''; })()}${matnBox(it.post,'The matn (from the text)')}${foot(it)}`; }
       shell(c?c.name:'Drill', h, exit, null);
       $app.querySelectorAll('#ops .btn').forEach(b=>b.onclick=()=>{ if(locked) return; const i=+b.dataset.i;
         if(multi){ sel.has(i)?sel.delete(i):sel.add(i); draw(); } else { sel.add(i); lock(); } });
@@ -854,8 +855,9 @@ function session(c, items, shuf, exit, mode, key){
       let h = head+tag+matnBox(it.pre,'The matn (from the text)')+`<div class="q">${escH(it.q)}</div>`;
       if(!checked) h += `<input type="text" id="fi" placeholder="Type your answer" autocomplete="off" autocapitalize="none" value="${esc(val)}"><div style="height:10px"></div><button class="btn p" id="ck">Check</button><div style="height:8px"></div><button class="btn s" id="sk">I don't know: show me</button>`;
       else {
-        h += `<div class="explain" id="fbk"><b>${ok?'✓ Correct':'✗ Not quite'}</b>${val?` &nbsp;You wrote: <i>${esc(val)}</i>`:''}<br><b>Answer:</b>${bl(it.answer)}${it.why?bl(it.why):''}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}`;
-        h += ok? `<button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button>` : `<div class="row"><button class="btn s" id="ov">I was actually right</button><button class="btn p" id="nx">${n+1>=list.length?'Finish':'Next'}</button></div>`;
+        h += `<div class="explain" id="fbk"><b>${ok?'✓ Correct':'✗ Not quite'}</b>${val?` &nbsp;You wrote: <i>${esc(val)}</i>`:''}${ansBlock('Answer:',it.answer,it.why)}</div>`;
+        h += ok? `<button class="btn p nxbig" id="nx">${n+1>=list.length?'Finish':'Next question ›'}</button>` : `<div class="row"><button class="btn s nxbig" id="ov">I was actually right</button><button class="btn p nxbig" id="nx">${n+1>=list.length?'Finish':'Next question ›'}</button></div>`;
+        h += `${matnBox(it.post,'The matn (from the text)')}${foot(it)}`;
       }
       shell(c?c.name:'Drill', h, exit, null);
       const fi=document.getElementById('fi'); if(fi){ fi.focus(); fi.addEventListener('keydown',e=>{ if(e.key==='Enter') go(); }); }
@@ -873,9 +875,11 @@ function session(c, items, shuf, exit, mode, key){
     const draw=()=>{
       let h = head+tag+matnBox(it.pre,'The matn (from the text)')+`<div class="q">${escH(it.q)}</div>`;
       if(!shown) h += `<label class="mut" for="ta" style="display:block;margin:6px 0">Write your answer in your own words, then check it.</label><textarea id="ta" rows="5" class="ans" placeholder="Type your answer here">${esc(val)}</textarea>${msg?`<p class="mut" role="status">${msg}</p>`:''}<div style="height:8px"></div><button class="btn p" id="ck">Check my answer</button><div style="height:8px"></div><button class="btn s" id="rv">I'll say it aloud instead: show the answer</button>`;
-      else { h += `<div class="explain" id="fbk">${res?kpHTML(res,val)+'<b>Model answer:</b>':'<b>Answer:</b>'}${bl(it.answer)}${it.why?bl(it.why):''}</div>${matnBox(it.post,'The matn (from the text)')}${foot(it)}`;
-        if(res) h += `<p class="mut"><small>This is a simple key-point check on your device, not a marker. It looks for the main terms, so please judge your own answer too.</small></p><div class="row">${res.ok?'':'<button class="btn s" id="yes">I actually had it</button>'}<button class="btn p" id="no">${res.ok?'Next':'Next, review later'}</button></div>`;
-        else h += `<p class="mut">Be honest: did you have it?</p><div class="row"><button class="btn s" id="no">✗ Missed it</button><button class="btn s" id="yes">✓ Got it</button></div>`; }
+      else { h += `<div class="explain" id="fbk">${res?kpHTML(res,val)+ansBlock('Model answer:',it.answer,it.why):ansBlock('Answer:',it.answer,it.why)}</div>`;
+        if(res) h += `<div class="row">${res.ok?'':'<button class="btn s nxbig" id="yes">I actually had it</button>'}<button class="btn p nxbig" id="no">${res.ok?'Next question ›':'Next, review later ›'}</button></div>`;
+        else h += `<p class="mut" style="margin-bottom:6px">Be honest: did you have it?</p><div class="row"><button class="btn s nxbig" id="no">✗ Missed it</button><button class="btn s nxbig" id="yes">✓ Got it</button></div>`;
+        h += `${matnBox(it.post,'The matn (from the text)')}${foot(it)}`;
+        if(res) h += `<p class="mut"><small>This is a simple key-point check on your device, not a marker. It looks for the main terms, so please judge your own answer too.</small></p>`; }
       shell(c?c.name:'Drill', h, exit, null);
       const ck=document.getElementById('ck'); if(ck) ck.onclick=()=>{ val=document.getElementById('ta').value; if(val.trim().length<3){ msg='Write a little first, or choose to say it aloud.'; return draw(); } res=checkAnswer(it.answer,val); shown=true; draw(); };
       const rv=document.getElementById('rv'); if(rv) rv.onclick=()=>{ val=(document.getElementById('ta')||{}).value||''; res=null; shown=true; draw(); };
