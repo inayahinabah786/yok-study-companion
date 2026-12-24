@@ -14,7 +14,7 @@ const D={
   [/^Mushabbihah$/,"Those who liken Allah to His creation (tashbīh).\nCorrect position: affirm His Names and Attributes without likening and without denying (42:11)."]
  ],
  fiqh:[
-  [/^istikhārah$/,"Literally: seeking the best outcome (khayr) from Allah in a decision.\nOnly between two permissible options, major or minor; never for obligations or sins.\nTwo voluntary rakʿahs at any permitted time, then the duʿāʾ naming the matter (Bukhari 1162).\nThe sign is ease or obstruction with peace of heart, not dreams."],
+  [/^istikhārah$/,"Literally: seeking the best outcome (khayr) from Allah in a decision.\nOnly between two permissible options, major or minor; never for obligations or sins.\nTwo voluntary rakʿahs at any permitted time, then the duʿāʾ naming the matter (Bukhari 1166).\nThe sign is ease or obstruction with peace of heart, not dreams."],
   [/^istishārah$/,"Seeking counsel from wise, trustworthy, experienced people before istikhārah.\nDo your due diligence and weigh the pros and cons.\nThen leave the final decision to Allah through istikhārah."]
  ],
  hadith:[

@@ -196,7 +196,7 @@ N('f08','Classes 17-19 · Night prayers and prayers of purpose','Qiyam, tahajjud
 TARAWIH: rest-giving congregational night prayer in Ramadan; sunnah mu'akkadah for men and women. The Prophet led it 3 nights then stopped. 'Umar gathered them behind Ubayy ibn Ka'b. 8 (the Prophet) or 20 (the time of 'Umar) are both valid.
 
 DUHA: 2 rak'ahs minimum, 4 or 8 usual. Starts about 15 to 20 minutes after sunrise and ends before the zenith. It stands for the 360 joints (Muslim 720). Ishraq = early duha; awwabin = duha when the sand is hot.
-ISTIKHARAH: seeking the best (khayr) from Allah between two permissible options. Never for obligations or sins. Istisharah (consulting people) comes first. The sign is ease or obstacle with peace of heart, not a dream. The du'a is before or after the taslim (Bukhari 1162).
+ISTIKHARAH: seeking the best (khayr) from Allah between two permissible options. Never for obligations or sins. Istisharah (consulting people) comes first. The sign is ease or obstacle with peace of heart, not a dream. The du'a is before or after the taslim (Bukhari 1166).
 SALAT AL-HAJAH (the prayer of need): two rak'ahs prayed to ask Allah ﷻ for a specific need.
 SALAT AT-TASBIH: 4 rak'ahs with 75 tasbihat per rak'ah (15, then 10 in six places), 300 in total. Frequency: daily, weekly, monthly, yearly or once in a lifetime. Ahmad weak; Hanafi encourages. Never mu'akkadah; do not pray it in congregation.
 TAWBAH: immediate obligation; the prayer of tawbah is only recommended. Three conditions: stop the sin, regret it, firm resolve not to return. A fourth for human rights: return the rights or seek forgiveness.`,

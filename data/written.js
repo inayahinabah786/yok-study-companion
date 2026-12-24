@@ -106,7 +106,7 @@ add("fiqh",[
 [
 "Describe how a person decides between two permissible options using istisharah and istikharah, and how the result is read.",
 4,
-"First consult trustworthy, knowledgeable people and weigh the pros and cons (istisharah), then pray two voluntary rak'ahs and say the du'a of istikharah, naming the matter (Bukhari 1162), before or after the taslim. It is only for two permissible options, never for obligations or sins. The result is read through ease or obstacles with peace of heart; a dream is not an authentic sign and one need not wait for one.",
+"First consult trustworthy, knowledgeable people and weigh the pros and cons (istisharah), then pray two voluntary rak'ahs and say the du'a of istikharah, naming the matter (Bukhari 1166), before or after the taslim. It is only for two permissible options, never for obligations or sins. The result is read through ease or obstacles with peace of heart; a dream is not an authentic sign and one need not wait for one.",
 "Finals handout (fiqh-practice-questions.md), Part F model answer"
 ],
 [
