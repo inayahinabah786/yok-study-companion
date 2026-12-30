@@ -144,7 +144,7 @@ const EXAMS={quran:'Sun, Jan 31',hadith:'Tue, Feb 2',fiqh:'Thu, Feb 4',aqeedah:'
 function isDef(i){ return (i.t==='card'&&i.tag==='Definition')||(i.t==='recall'&&(i.id.includes('.d.')||(!i.id.includes('.w.')&&/\bdefine\b|^definition/i.test(i.q||'')))); }
 function examGuide(){
   return `<details class="card" style="border-color:var(--acc)"><summary><b>📝 How the final exam works</b> <span class="mut">(tap to open)</span></summary>
-  <p class="mut" style="font-size:.85rem">From Sr. Lamise's Student Hub talk (Dec 7) and the YOK Admin exam reminder.</p>
+  <p class="mut" style="font-size:.85rem">From the Student Hub talk (Dec 7).</p>
   <ul style="padding-left:1.2em">
   <li><b>Same format as your quizzes, just longer</b>: true/false, fill in the blank, multiple choice, matching, definitions, and a few short answers (not many).</li>
   <li><b>Most questions are worth 2 to 3 marks</b>; a short answer can be worth up to 5. Each final is out of 100.</li>
