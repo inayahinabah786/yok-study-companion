@@ -804,11 +804,22 @@ function session(c, items, shuf, exit, mode, key){
     document.getElementById('sk2').onclick=()=>{ n++; show(); };
     document.getElementById('so').onclick=()=>{ for(const k in results) delete results[k]; clearPos(); build(true); show(); };
   }
+  // Long quiz notes (flags, scope, what is not checked) show once on an opening page, not above every question.
+  const longNote=t=>String(t||'').length>=120;
+  function noteParts(t){ t=String(t||'').trim(); const m=t.match(/^([\s\S]*?)\bFlags:\s*([\s\S]*)$/); if(m){ const fl=m[2].split(/\s*\(\d+\)\s+/).map(x=>x.trim()).filter(Boolean); return {lead:m[1].trim(), flags:fl, num:true}; } return {lead:'', flags:splitFacts(t), num:false}; }
+  function intro(){
+    const seen={}, ns=[]; list.forEach(it=>{ if(longNote(it.quizNote)&&!seen[it.quiz]){ seen[it.quiz]=1; ns.push({quiz:it.quiz,note:it.quizNote}); } });
+    if(!ns.length) return false;
+    const cards=ns.map(x=>{ const P=noteParts(x.note); const tagL=P.num?'ol':'ul'; return `<div class="card introcard nocite"><b>${escH(x.quiz)}</b>${P.lead?`<p style="margin:8px 0 4px"><b>${esc(P.lead)}</b></p>`:''}${P.flags.length?`<${tagL} class="bl">${P.flags.map(f=>`<li>${esc(f.charAt(0).toUpperCase()+f.slice(1))}</li>`).join('')}</${tagL}>`:''}</div>`; }).join('');
+    shell(c?c.name:'Drill', `<div class="hero2"><h1>Before you start</h1><p class="mut" style="margin:0">Please read these notes once. They will not appear again while you answer the questions.</p></div>${cards}<button type="button" class="btn p" id="introgo">Start the questions (${list.length}) ›</button>`, exit, null);
+    document.getElementById('introgo').onclick=()=>show();
+    return true;
+  }
   function show(){
     if(n>=list.length) return done();
     persist();
     const it=list[n], head = `<div class="mut qhead">${mode==='Drill'?'Worth another look':'Study'} · ${n+1} of ${list.length}${c?'':` · ${esc(COURSES.find(x=>x.id===it.course).name)}`}<div class="bar" style="margin-top:4px"><i style="width:${pct(n,list.length)}%"></i></div></div>`+navBar();
-    const tag = `<span class="badge">${esc(it.quiz)}</span>${it.quizNote?`<span class="badge warn">${esc(it.quizNote)}</span>`:''}`;
+    const tag = `<span class="badge">${esc(it.quiz)}</span>${(it.quizNote&&!longNote(it.quizNote))?`<span class="badge warn">${esc(it.quizNote)}</span>`:''}`;
     if(it.t==='card') return card(it, head);
     if(it.t==='fill') return fill(it, head, tag);
     if(it.t==='recall') return recall(it, head, tag);
@@ -916,7 +927,7 @@ function session(c, items, shuf, exit, mode, key){
     const ex=document.getElementById('ex'); if(ex) ex.onclick=exit;
     const nxs=document.getElementById('nxs'); if(nxs) nxs.onclick=()=>session(c, missed, true, exit, 'Drill');
   }
-  show();
+  if(!(n===0&&intro())) show();
 }
 
 // ---------- verse citations: add the surah name and quote the verse(s) ----------
@@ -956,7 +967,7 @@ function enhance(){
   if(vbusy||!window.YOK.surahName) return; vbusy=true;
   try{
     const walker=document.createTreeWalker($app,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
-      const p=n.parentElement; if(!p||p.closest('.verse,script,style,textarea,input,.vref')) return NodeFilter.FILTER_REJECT;
+      const p=n.parentElement; if(!p||p.closest('.verse,script,style,textarea,input,.vref,.nocite')) return NodeFilter.FILTER_REJECT;
       return /\d:\d/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
     const nodes=[]; let n; while(n=walker.nextNode()) nodes.push(n);
     const perBlock=new Map();
