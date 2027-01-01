@@ -587,13 +587,17 @@ function drillList(cid){
 function calendarPage(){
   const K=YOK.calendar||{}, today=new Date().toISOString().slice(0,10);
   const live=a=>(a||[]).filter(i=>!i.date||i.date>=today);
-  const qz=(K.quizzes||[]).map(q=>`<div class="card"><span class="badge">${esc(q.course||'')}</span> <b>${esc(q.title)}</b><br><span>${esc(q.when)}</span></div>`).join('')||'<div class="card"><span class="mut">No quiz or assignment due dates are posted on the portal yet. New ones appear under Assignments and Quizzes on each course page, and they will be added here.</span></div>';
+  const quizzes=K.quizzes||[], sessions=live(K.sessions), exams=live(K.exams);
   const join=K.meet?`<a class="btn p" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="${esc(K.meet)}" target="_blank" rel="noopener">Join on Google Meet</a>`:'<div class="mut" style="font-size:.88rem;margin-top:8px">The Google Meet link is in the study group chat.</div>';
-  const ss=live(K.sessions).map(x=>`<div class="card"><span class="badge">Tentative</span> <b>${esc(x.title)}</b><br><span>${esc(x.when)}</span><ul>${x.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${x.note?`<div class="mut" style="font-size:.88rem">${esc(x.note)}</div>`:''}${join}</div>`).join('')||'<div class="card mut">No study sessions are planned right now.</div>';
-  const ex=live(K.exams).map(i=>`<div class="card"><span class="badge">${esc(i.kind)}</span> <b>${esc(i.title)}</b><br><span>${esc(i.when)}</span><br><span class="mut">${esc(i.what)}</span></div>`).join('');
-  shell('Calendar', `<div class="card"><p class="mut" style="font-size:.88rem;margin:0">Last checked ${esc(K.checked)}. The portal always comes first.</p></div>
-  <h2>Assignments and quizzes</h2>${qz}<h2>Study sessions</h2>${ss}<h2>Exams and deadlines</h2>${ex}
-  <div class="card"><h3>Good to know</h3><ul>${(K.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`, home, 'cal');
+  const DOORS={
+   qz:{ico:'📝',t:'Assignments and quizzes',sub:quizzes.length?quizzes.length+' coming up':'None posted yet',body:()=>quizzes.length?quizzes.map(q=>`<div class="card"><span class="badge">${esc(q.course||'')}</span> <b>${esc(q.title)}</b><br><span>${esc(q.when)}</span></div>`).join(''):'<div class="card"><span class="mut">No quiz or assignment due dates are posted on the portal yet. New ones appear under Assignments and Quizzes on each course page, and they will be added here.</span></div>'},
+   ss:{ico:'👭',t:'Study sessions',sub:sessions.length+' planned',body:()=>sessions.map(x=>`<div class="card"><span class="badge">Tentative</span> <b>${esc(x.title)}</b><br><span>${esc(x.when)}</span><ul>${x.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${x.note?`<div class="mut" style="font-size:.88rem">${esc(x.note)}</div>`:''}${join}</div>`).join('')||'<div class="card mut">No study sessions are planned right now.</div>'},
+   ex:{ico:'🎓',t:'Exams and deadlines',sub:exams.length+' dates',body:()=>exams.map(i=>`<div class="card"><span class="badge">${esc(i.kind)}</span> <b>${esc(i.title)}</b><br><span>${esc(i.when)}</span><br><span class="mut">${esc(i.what)}</span></div>`).join('')||'<div class="card mut">Nothing coming up.</div>'},
+   gk:{ico:'💡',t:'Good to know',sub:'Time zones and more',body:()=>`<div class="card"><ul>${(K.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`}
+  };
+  const tiles=Object.keys(DOORS).map(k=>{const d=DOORS[k];return `<button type="button" class="btn doortile" data-cal="${k}"><span class="dico" aria-hidden="true">${d.ico}</span><b>${esc(d.t)}</b><small>${esc(d.sub)}</small></button>`;}).join('');
+  shell('Calendar', `<p class="mut" style="margin-top:0">What do you need to find? Open a door. Last checked ${esc(K.checked)}, and the portal always comes first.</p><div class="grid doorgrid">${tiles}</div>`, home, 'cal');
+  $app.querySelectorAll('[data-cal]').forEach(b=>b.onclick=()=>{ const d=DOORS[b.dataset.cal]; openSheet(d.t,d.body(),'Calendar'); });
 }
 function about(){
   shell('About & sources', `<div class="card" style="border-color:var(--acc)"><b>Not an official resource</b><br><span class="mut">This is a private study aid made by a student for personal use. It is <b>not affiliated with, endorsed by, or an official resource of Jannah Institute</b>. It is shared only with students registered in the Year of Knowledge program. Please share it only with registered YOK sisters, for example in the YOK Telegram group. Always check the official class materials and your teachers.</span></div><div class="card"><h3>How it works</h3><p class="mut" style="font-size:.88rem;margin-top:0">${esc(C.appName)}. Content updated ${esc(C.contentUpdated)}.</p><ul>
