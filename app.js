@@ -587,7 +587,7 @@ function drillList(cid){
 function calendarPage(){
   const K=YOK.calendar||{items:[],weekly:[],notes:[]}, today=new Date().toISOString().slice(0,10);
   const fmt=d=>{ const x=new Date(d+'T12:00:00'); return x.toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'}); };
-  const rows=K.items.filter(i=>(i.end||i.date)>=today).map(i=>`<div class="card"><b>${esc(i.kind)}: ${esc(i.title)}</b><br><span>${esc(fmt(i.date))}${i.end?' to '+esc(fmt(i.end)):''}</span><br><span class="mut">${esc(i.what)}</span></div>`).join('')||'<div class="card mut">Nothing is coming up.</div>';
+  const rows=K.items.filter(i=>(i.end||i.date)>=today).map(i=>`<div class="card"><span class="badge">${esc(i.kind)}</span> <b>${esc(i.title)}</b><br><span>${esc(fmt(i.date))}${i.end?' to '+esc(fmt(i.end)):''}</span><br><span class="mut">${esc(i.what)}</span></div>`).join('')||'<div class="card mut">Nothing is coming up.</div>';
   const wk=K.weekly.map(w=>`<tr><td>${esc(w[0])}</td><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`).join('');
   shell('Calendar', `<div class="card"><h3>Coming up</h3><p class="mut" style="font-size:.88rem;margin-top:0">Last checked ${esc(K.checked)}. The portal always comes first.</p></div>${rows}
   <div class="card"><h3>Weekly class times</h3><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th scope="col">Course</th><th scope="col">Day</th><th scope="col">Time (CT)</th></tr></thead><tbody>${wk}</tbody></table></div>
