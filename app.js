@@ -251,7 +251,7 @@ function home(){
   const intro=heroHidden()?'':`<div class="card introbox"><b>Welcome, Dear Sister 🌿</b><p style="margin:.3em 0">Take it one small step at a time. There is no rush and no pressure.</p><div class="qact"><button class="btn s" id="rm">How this app works</button><button class="btn s" id="hh">Hide this note</button></div></div>`;
   const dr_html=dr.length?`<div class="card"><h2 style="margin-top:0">🪔 Worth another look</h2><p class="mut" style="margin-top:0">A few questions you may want to revisit. No rush, and they clear as you get them right.</p>${dr.map(x=>`<button class="btn" data-dr="${x.c.id}">${esc(x.c.name)} <small>${x.n} to revisit</small></button>`).join('')}</div>`:'';
   shell('', `<a class="skip" href="#main">Skip to courses</a>
-  <div class="hero2"><div class="lampwrap">${lampSVG(lit,92,'h')}</div><h1>${esc(C.appName)}</h1><p style="margin:0 0 6px;font-weight:700;font-size:1.2rem;letter-spacing:.04em;color:var(--acc)">YOK 26/27</p><p class="mut" style="margin:0">Your calm space to learn, review and grow in light.</p><div class="mut" style="font-size:.9rem;margin-top:4px">The more you learn, the more your light grows.<br>${lit>0?`Your lamp is ${lit}% full.`:'Your lamp is ready to be lit.'}</div></div>
+  <div class="hero2"><div class="lampwrap">${lampSVG(lit,92,'h')}</div><h1>${esc(C.appName)}</h1><p style="margin:0 0 6px;font-weight:700;font-size:1.2rem;letter-spacing:.04em;color:var(--acc)">YOK 26/27</p><p class="mut" style="margin:0">A free study companion for YOK sisters: quiz yourself, learn why each answer is right, and review at your own pace.</p><div class="mut" style="font-size:.9rem;margin-top:4px">The more you learn, the more your light grows.<br>${lit>0?`Your lamp is ${lit}% full.`:'Your lamp is ready to be lit.'}</div></div>
   <button class="next" id="nx"><small>Your next step</small><b>${esc(ns.label)}</b><span>${esc(ns.title)}</span></button>
   ${installCard()}
   ${duaCard()}
@@ -312,7 +312,7 @@ function course(id){ try{ localStorage.setItem('yok.lastcourse',id); }catch(e){}
   b += duaCard();
   if(c.id!=='companions'){
     const today=new Date().toISOString().slice(0,10), up=((YOK.upcoming||{})[c.id]||[]).filter(u=>!u.date||u.date>=today);
-    const fin=EXAMS[c.id]?`<li>📝 <b>Final exam</b>: ${EXAMS[c.id]}, 9:00 to 11:00 AM CT (alternative time 6 PM CT)</li>`:(c.id==='tazkiyah'?`<li>📝 <b>No final exam</b>: assessed through assignments</li>`:'');
+    const hasFinal=up.some(u=>/final exam/i.test(u.title)); const fin=hasFinal?'':EXAMS[c.id]?`<li>📝 <b>Final exam</b>: ${EXAMS[c.id]}, 9:00 to 11:00 AM CT (alternative time 6 PM CT)</li>`:(c.id==='tazkiyah'?`<li>📝 <b>No final exam</b>: assessed through assignments</li>`:'');
     b += `<div class="card comingup"><div class="nh">📅 Coming up</div><ul>${up.length?up.map(u=>`<li><b>${esc(u.title)}</b> · ${esc(u.when)}${u.scope?`<br><span class="mut">${esc(u.scope)}</span>`:''}</li>`).join(''):`<li>Quiz or assignment: <span class="mut">not announced yet</span></li>`}${fin}</ul></div>`;
   }
   if(c.notice) b += `<div class="notice" role="note"><div class="nh"><span class="ni">🎯</span> ${esc(c.notice.h)}</div><ul>${c.notice.t.map(x=>`<li>${escH(x)}</li>`).join('')}</ul></div>`;
