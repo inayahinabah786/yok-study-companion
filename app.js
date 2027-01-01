@@ -73,7 +73,7 @@ async function sha(s){ const b = await crypto.subtle.digest('SHA-256', new TextE
 function authed(){ try{ return C.passwordHash && localStorage.getItem(AUTH) === C.passwordHash; }catch(e){ return false; } }
 function gate(msg){
   $app.innerHTML = `<div style="padding-top:8vh;text-align:center"><svg class="logo" viewBox="0 0 120 100" role="img" aria-label="Balance scale"><g fill="none" stroke="#3A5A88" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M60 14v66M30 22l60-6"/><path d="M14 56l16-34 16 34M14 56a16 8 0 0 0 32 0z" fill="#BCD0E6"/><path d="M74 52l16-36 16 36M74 52a16 8 0 0 0 32 0z" fill="#BCD0E6"/><path d="M44 86h32M50 80h20"/></g><circle cx="30" cy="54" r="4" fill="#D98A86"/><circle cx="60" cy="14" r="3" fill="#3A5A88"/></svg><h1>${esc(C.appName)}</h1><p class="mut"><b style="display:inline-block;font-size:1.25rem;letter-spacing:.04em;color:#ffffff;margin-bottom:2px">YOK 26/27</b><br>Year of Knowledge · ${esc(C.termLabel)}<br>For YOK students only</p><hr class="rule">
-  <div class="card">${C.passwordHash? `<div style="display:flex;gap:8px;align-items:stretch"><input id="pw" type="password" placeholder="Enter class password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" style="flex:1;min-width:0"><button type="button" class="btn s" id="eye" aria-label="Show password" aria-pressed="false" style="width:auto;padding:0 14px">👁 Show</button></div><div style="height:10px"></div><button class="btn p" id="go">Open</button><p id="err" class="mut" style="color:var(--bad)">${esc(msg||'')}</p>` : `<p><b>Password not set yet.</b></p><p class="mut">The app owner needs to add a password hash in <code>data/config.js</code> (see README).</p>`}</div>
+  <div class="card">${C.passwordHash? `<div style="display:flex;gap:8px;align-items:stretch"><input id="pw" type="password" placeholder="Enter class password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" style="flex:1;min-width:0"><button type="button" class="btn s" id="eye" aria-label="Show password" aria-pressed="false" style="width:auto;padding:0 14px">👁 Show</button></div><div style="height:10px"></div><button class="btn p" id="go">Open the app</button><p id="err" class="mut" style="color:var(--bad)">${esc(msg||'')}</p>` : `<p><b>Password not set yet.</b></p><p class="mut">The app owner needs to add a password hash in <code>data/config.js</code> (see README).</p>`}</div>
   <p class="mut" style="font-size:.88rem">This is a private study aid made by a student for personal use. It is <b>not affiliated with, endorsed by, or an official resource of Jannah Institute</b>. It is shared only with students registered in the Year of Knowledge program. Please share it only with registered YOK sisters, for example in the YOK Telegram group.</p><p class="mut" style="font-size:.78rem">The password is a light gate to keep casual visitors out, not strong security.</p></div>`;
   const go = async()=>{ const h = await sha(C.salt+':'+document.getElementById('pw').value.trim().toLowerCase()); if(h===C.passwordHash){ try{localStorage.setItem(AUTH,h);}catch(e){} home(); } else gate('Wrong password. Try again.'); };
   const eye=document.getElementById('eye'); if(eye) eye.onclick=()=>{ const i=document.getElementById('pw'), show=i.type==='password'; i.type=show?'text':'password'; eye.textContent=show?'🙈 Hide':'👁 Show'; eye.setAttribute('aria-pressed',show); eye.setAttribute('aria-label',show?'Hide password':'Show password'); i.focus(); };
@@ -234,7 +234,7 @@ function introText(){ return `<p>Your private space to quiz yourself on what we'
 function home(){
   const all=COURSES.flatMap(c=>c.items), lit=lightPct(all), ns=nextStep();
   const dr=COURSES.map(c=>({c,n:c.items.filter(i=>inDrill(i.id)).length})).filter(x=>x.n);
-  const intro=heroHidden()?'':`<div class="card introbox"><b>Welcome, Dear Sister 🌿</b><p style="margin:.3em 0">Take it one small step at a time. There is no rush and no pressure.</p><div class="qact"><button class="btn s" id="rm">Read more</button><button class="btn s" id="hh">Got it, hide this</button></div></div>`;
+  const intro=heroHidden()?'':`<div class="card introbox"><b>Welcome, Dear Sister 🌿</b><p style="margin:.3em 0">Take it one small step at a time. There is no rush and no pressure.</p><div class="qact"><button class="btn s" id="rm">How this app works</button><button class="btn s" id="hh">Hide this note</button></div></div>`;
   const dr_html=dr.length?`<div class="card"><h2 style="margin-top:0">🪔 Worth another look</h2><p class="mut" style="margin-top:0">A few questions you may want to revisit. No rush, and they clear as you get them right.</p>${dr.map(x=>`<button class="btn" data-dr="${x.c.id}">${esc(x.c.name)} <small>${x.n} to revisit</small></button>`).join('')}</div>`:'';
   shell('', `<a class="skip" href="#main">Skip to courses</a>
   <div class="hero2"><div class="lampwrap">${lampSVG(lit,92,'h')}</div><h1>${esc(C.appName)}</h1><p style="margin:0 0 6px;font-weight:700;font-size:1.2rem;letter-spacing:.04em;color:#ffffff">YOK 26/27</p><p class="mut" style="margin:0">Your calm space to learn, review and grow in light.</p><div class="mut" style="font-size:.9rem;margin-top:4px">The more you learn, the more your light grows.<br>${lit>0?`Your lamp is ${lit}% full.`:'Your lamp is ready to be lit.'}</div></div>
@@ -243,7 +243,7 @@ function home(){
   ${intro}${heroHidden()?`<p class="mut"><a href="#" id="hs">Show the welcome note</a></p>`:''}
   ${dr_html}
   <h2 id="main">Choose a door</h2><p class="mut" style="margin-top:0">Each door opens a course. Go in any order you like.</p><div class="grid doorgrid">`+
-    COURSES.map(c=>{ const s=courseStats(c); const lp=lightPct(c.items); return `<button class="btn courseb doortile" data-c="${c.id}"><span class="cl">${lampSVG(lp,34,'c'+c.id)}</span><span><b>${c.icon||''} ${esc(c.name)}</b> <small>${esc(c.sub||'')}</small><span class="bar" style="display:block;margin:8px 0 4px"><i style="width:${lp}%"></i></span><small>${lp>0?`Light ${lp}% · ${s.done} of ${s.total} tried`:'Open the door to begin'}</small></span></button>`; }).join('')+`</div>`
+    COURSES.map(c=>{ const s=courseStats(c); const lp=lightPct(c.items); return `<button class="btn courseb doortile" data-c="${c.id}"><span class="cl">${lampSVG(lp,34,'c'+c.id)}</span><span><b>${c.icon||''} ${esc(c.name)}</b> <small>${esc(c.sub||'')}</small><span class="bar" style="display:block;margin:8px 0 4px"><i style="width:${lp}%"></i></span><small>${lp>0?`Light ${lp}% · ${s.done} of ${s.total} tried`:'Not started yet. Tap to begin'}</small></span></button>`; }).join('')+`</div>`
   +`${examGuide()}`, null, 'home');
   $app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>course(b.dataset.c));
   $app.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>drillList(b.dataset.dr));
@@ -312,7 +312,7 @@ function course(id){ try{ localStorage.setItem('yok.lastcourse',id); }catch(e){}
   const nb=(z,t,sub,extra)=>`<button class="btn" data-z="${z}" style="border-color:var(--acc)"><b>${t}</b> <small>${sub}</small>${extra||''}</button>`;
   // ----- Learn tab -----
   let learn='';
-  if(DR) learn += `<h2 id="doors">Choose a door</h2><p class="mut" style="margin-top:0">Each door is one topic. Open any door, in any order, then choose how to study it.</p><div class="grid doorgrid">${DR.map((r,k)=>{ const all=r.cards.concat(r.qs), lp=lightPct(all), np=doorUnits(c,r).reduce((a,u)=>a+u.pts.length,0); return `<button type="button" class="btn doortile" data-door="${k}"><span class="dico" aria-hidden="true">${r.d.ico}</span><b>${escH(r.d.t)}</b><span class="bar" style="display:block;margin:8px auto 4px"><i style="width:${lp}%"></i></span><small>${lp>0?`Light ${lp}%`:'Tap to open'}</small></button>`; }).join('')}</div>`;;
+  if(DR) learn += `<h2 id="doors">Choose a door</h2><p class="mut" style="margin-top:0">Each door is one topic. Open any door, in any order, then choose how to study it.</p><div class="grid doorgrid">${DR.map((r,k)=>{ const all=r.cards.concat(r.qs), lp=lightPct(all), np=doorUnits(c,r).reduce((a,u)=>a+u.pts.length,0); return `<button type="button" class="btn doortile" data-door="${k}"><span class="dico" aria-hidden="true">${r.d.ico}</span><b>${escH(r.d.t)}</b><span class="bar" style="display:block;margin:8px auto 4px"><i style="width:${lp}%"></i></span><small>${lp>0?`Light ${lp}%`:'Not started yet. Tap to open'}</small></button>`; }).join('')}</div>`;;
   if(c.id==='companions') learn=companionsLearn(c);
   if(!learn) learn='<p class="mut">Nothing here yet. It grows as the classes move on.</p>';
   // ----- Resources tab: doors -----
@@ -501,7 +501,7 @@ function deckPage(c, kind, title, intro, units, rerender){
         el.innerHTML=`<div class="mut" style="text-align:center">Card ${i+1} of ${cards.length}</div><div class="bar" style="margin:6px 0 10px"><i style="width:${Math.round((i+1)/cards.length*100)}%"></i></div>
         <div class="card deckcard"><div class="mut" style="font-size:.85rem;text-transform:uppercase;letter-spacing:.04em">${escH(k.u.head)} · point ${k.pi+1} of ${k.n}</div>
         <div style="font-size:1.05rem;margin-top:8px">${bl(k.p)}</div>${srcBox(k.u.src)}</div>
-        <div class="qact"><button class="btn s" id="dk-b" ${i===0?'disabled':''}>← Back</button><button class="btn p" id="dk-n" ${i===cards.length-1?'disabled':''}>Next →</button></div>
+        <div class="qact"><button class="btn s" id="dk-b" ${i===0?'disabled':''}>← Back</button><button class="btn p" id="dk-n" ${i===cards.length-1?'disabled':''}>Next card →</button></div>
         <div class="qact"><button class="btn s" id="dk-s" ${k.ui===0&&i===0?'disabled':''}>⇤ Previous topic</button><button class="btn s" id="dk-t">${cards.some(x=>x.ui>k.ui)?'Next topic ⇥':'Done: back to '+escH(c.name)}</button></div>${i===cards.length-1?celebrate('Alhamdulillah, you reached the end')+`<button type="button" class="next" id="dk-end"><span style="opacity:.9;font-size:.85rem">Your next step</span><br><b>Back to ${escH(c.name)}</b></button>`:''}`;
         const de=document.getElementById('dk-end'); if(de) de.onclick=()=>course(c.id);
         document.getElementById('dk-b').onclick=()=>{ if(i>0){i--;show();} };
@@ -576,7 +576,7 @@ function drillList(cid){
   const cs = cid? COURSES.filter(c=>c.id===cid):COURSES;
   const items = cs.flatMap(c=>c.items.filter(i=>inDrill(i.id))).sort((a,b)=>st(b.id).w-st(a.id).w);
   const nm=cid? COURSES.find(c=>c.id===cid).name:'all your courses';
-  let b=`<div class="hero2"><div class="lampwrap">${lampSVG(lightPct(cs.flatMap(c=>c.items)),70,'dl')}</div><h1>Worth another look</h1><p class="mut" style="margin:0">${items.length?`These questions tripped you up in ${esc(nm)}. They wait here, gently, until they feel familiar.`:'Nothing is waiting right now. When a question trips you up, it will wait here for a gentle second look.'}</p></div>`;
+  let b=`<div class="hero2"><div class="lampwrap">${lampSVG(lightPct(cs.flatMap(c=>c.items)),70,'dl')}</div><h1>Worth another look</h1><p class="mut" style="margin:0">${items.length?`These questions are worth a second look in ${esc(nm)}. They wait here, gently, until they feel familiar.`:'Nothing is waiting right now. When a question is worth a second look, it will wait here for you.'}</p></div>`;
   if(items.length){
     b+=`<button type="button" class="next" id="st"><span style="opacity:.9;font-size:.85rem">Your next step</span><br><b>Look again at ${items.length} ${items.length===1?'question':'questions'}</b></button>`;
     b+=`<details class="card"><summary><b>See the questions</b> <span class="mut">(tap to open)</span></summary>`+items.slice(0,40).map(i=>`<div class="card"><span class="badge">${esc(COURSES.find(c=>c.id===i.course).name)}</span><div>${escH(i.q)}</div></div>`).join('')+`</details>`;
@@ -596,12 +596,17 @@ function calendarPage(){
   <div class="card"><h3>Good to know</h3><ul>${(K.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`, home, 'cal');
 }
 function about(){
-  shell('About & sources', `<div class="card" style="border-color:var(--acc)"><b>Not an official resource</b><br><span class="mut">This is a private study aid made by a student for personal use. It is <b>not affiliated with, endorsed by, or an official resource of Jannah Institute</b>. It is shared only with students registered in the Year of Knowledge program. Please share it only with registered YOK sisters, for example in the YOK Telegram group. Always check the official class materials and your teachers.</span></div><div class="card"><h3>How it works</h3><p class="mut" style="font-size:.88rem;margin-top:0">${esc(C.appName)}. Content updated ${esc(C.contentUpdated)}.</p><ul>
+  shell('About & sources', `<div class="card" id="faq"><h3 style="margin-top:0">Questions you may have</h3><ul>
+  <li><b>Is it free?</b> Yes. It is free, with no ads and no account to make.</li>
+  <li><b>Is my progress private?</b> Yes. Your answers, notes and lamp are saved on this device only. They are not shared or synced.</li>
+  <li><b>Does it replace class?</b> No. It is a study aid. Class and your teachers come first.</li>
+  <li><b>What if something looks wrong?</b> Please tell Ināyah on Telegram (see the box at the end of this page). Every answer names its source, so you can check it.</li>
+  <li><b>Who is it for?</b> Sisters registered in the Year of Knowledge program, including those who are new to these subjects.</li></ul></div><div class="card" style="border-color:var(--acc)"><b>Not an official resource</b><br><span class="mut">This is a private study aid made by a student for personal use. It is <b>not affiliated with, endorsed by, or an official resource of Jannah Institute</b>. It is shared only with students registered in the Year of Knowledge program. Please share it only with registered YOK sisters, for example in the YOK Telegram group. Always check the official class materials and your teachers.</span></div><div class="card"><h3>How it works</h3><p class="mut" style="font-size:.88rem;margin-top:0">${esc(C.appName)}. Content updated ${esc(C.contentUpdated)}.</p><ul>
   <li><b>Choose a course, then a door.</b> Each course has three tabs: <b>Learn</b> (one door for every topic, then <i>Learn it</i>, <i>Flashcards</i> or <i>Quiz me</i>), <b>Resources</b> (class notes, Must Knows, definitions, essential surahs) and <b>Test yourself</b> (practice quizzes, past quizzes and final exam practice).</li>
   <li><b>Study:</b> every answer explains why the right option is right and why each wrong option is wrong.</li>
   <li><b>Worth another look:</b> questions you miss are saved on this device only (not shared, not synced) and come back gently until you get them right ${C.masteryStreak} times in a row.</li>
   <li><b>Your lamp:</b> the more you learn, the more your light grows. It only ever grows.</li>
-  <li><b>Always current:</b> new quizzes, Must Knows and notes are added in step with the classes. If you installed the app on your phone, close it completely (swipe it away) and open it again to receive the latest version.</li></ul></div>
+  <li><b>Get the latest version:</b> new quizzes, Must Knows and notes are added in step with the classes. On your phone, (1) swipe the app away to close it completely, then (2) open it again. You now have the latest version.</li></ul></div>
   <div class="card" data-nofn="1"><h3>Our sources</h3><p class="mut" style="font-size:.88rem;margin-top:0">Books and collections only. Every answer says where it comes from.</p>
   <ul><li><b>Fiqh:</b> <i>Fiqh al-Sunnah</i> by Sayyid Sabiq.</li>
   <li><b>Qur'anic Sciences:</b> <i>An Approach to the Qur'anic Sciences</i> by Mufti Muhammad Taqi Usmani; <i>An Introduction to the Sciences of the Qur'aan</i> by Shaykh Yasir Qadhi; <i>al-Itqan fi ʿUlum al-Qurʾan</i> by Imam Jalal al-Din al-Suyuti; <i>Manahil al-ʿIrfan fi ʿUlum al-Qurʾan</i> by Muhammad ʿAbd al-ʿAzim al-Zarqani.</li>
@@ -857,9 +862,9 @@ function session(c, items, shuf, exit, mode, key){
         const mark = locked? (isR? (sel.has(i)?'✓ ':'✓ (you missed this) '): (sel.has(i)?'✗ ':'')) : '';
         h += `<button class="${cls}" data-i="${i}"><span class="k">${L[i]})</span><span>${mark}${escH(o)}${why?`<span class="why">Why not: ${escH(why)}</span>`:''}</span></button>`; });
       h += `</div>`;
-      if(!locked && multi) h += `<div style="height:10px"></div><button class="btn p" id="ck">Check answer</button>`;
+      if(!locked && multi) h += `<div style="height:10px"></div><button class="btn p" id="ck">Check my answer</button>`;
       if(locked){ const ok = [...sel].sort().join()===it.ans.slice().sort().join();
-        h += `<div class="explain" id="fbk"><b>${ok?'✓ Correct':'✗ Not quite'}</b><div class="ansl">${bl(it.why)}</div></div><button class="btn p nxbig" id="nx">${n+1>=list.length?'Finish':'Next question ›'}</button>${(()=>{ const w=wordsIn(it); return w.length?`<div class="explain"><b>Words in this question</b><ul>${w.map(g=>`<li><b>${escH(g.term)}</b>: ${escH(g.def)}</li>`).join('')}</ul></div>`:''; })()}${matnBox(it.post,'The matn (from the text)')}${foot(it)}`; }
+        h += `<div class="explain" id="fbk"><b>${ok?'✓ Correct':'✗ Not quite'}</b><div class="ansl">${bl(it.why)}</div></div><button class="btn p nxbig" id="nx">${n+1>=list.length?'Finish and see my results':'Next question ›'}</button>${(()=>{ const w=wordsIn(it); return w.length?`<div class="explain"><b>Words in this question</b><ul>${w.map(g=>`<li><b>${escH(g.term)}</b>: ${escH(g.def)}</li>`).join('')}</ul></div>`:''; })()}${matnBox(it.post,'The matn (from the text)')}${foot(it)}`; }
       shell(c?c.name:'Drill', h, exit, null);
       $app.querySelectorAll('#ops .btn').forEach(b=>b.onclick=()=>{ if(locked) return; const i=+b.dataset.i;
         if(multi){ sel.has(i)?sel.delete(i):sel.add(i); draw(); } else { sel.add(i); lock(); } });
@@ -875,10 +880,10 @@ function session(c, items, shuf, exit, mode, key){
     const norm=x=>String(x).toLowerCase().replace(/[^\p{L}\p{N} ]/gu,'').replace(/\s+/g,' ').trim();
     const draw=()=>{
       let h = head+tag+matnBox(it.pre,'The matn (from the text)')+`<div class="q">${escH(it.q)}</div>`;
-      if(!checked) h += `<input type="text" id="fi" placeholder="Type your answer" autocomplete="off" autocapitalize="none" value="${esc(val)}"><div style="height:10px"></div><button class="btn p" id="ck">Check</button><div style="height:8px"></div><button class="btn s" id="sk">I don't know: show me</button>`;
+      if(!checked) h += `<input type="text" id="fi" placeholder="Type your answer" autocomplete="off" autocapitalize="none" value="${esc(val)}"><div style="height:10px"></div><button class="btn p" id="ck">Check my answer</button><div style="height:8px"></div><button class="btn s" id="sk">I don't know: show me</button>`;
       else {
         h += `<div class="explain" id="fbk"><b>${ok?'✓ Correct':'✗ Not quite'}</b>${val?` &nbsp;You wrote: <i>${esc(val)}</i>`:''}${ansBlock('Answer:',it.answer,it.why)}</div>`;
-        h += ok? `<button class="btn p nxbig" id="nx">${n+1>=list.length?'Finish':'Next question ›'}</button>` : `<div class="row"><button class="btn s nxbig" id="ov">I was actually right</button><button class="btn p nxbig" id="nx">${n+1>=list.length?'Finish':'Next question ›'}</button></div>`;
+        h += ok? `<button class="btn p nxbig" id="nx">${n+1>=list.length?'Finish and see my results':'Next question ›'}</button>` : `<div class="row"><button class="btn s nxbig" id="ov">I was actually right</button><button class="btn p nxbig" id="nx">${n+1>=list.length?'Finish and see my results':'Next question ›'}</button></div>`;
         h += `${matnBox(it.post,'The matn (from the text)')}${foot(it)}`;
       }
       shell(c?c.name:'Drill', h, exit, null);
