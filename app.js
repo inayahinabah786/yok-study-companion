@@ -236,11 +236,11 @@ let deferredInstall=null; window.addEventListener('beforeinstallprompt',e=>{ e.p
 window.addEventListener('appinstalled',()=>{ deferredInstall=null; const c=document.getElementById('inst'); if(c) c.remove(); });
 function isInstalled(){ return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true; }
 function installCard(gateMode){ let off=false; try{ off=localStorage.getItem('yok.installoff')==='1'; }catch(e){}
-  if(isInstalled()||off||!/^https?:$/.test(location.protocol)) return '';
+  if(isInstalled()||(off&&!gateMode)||!/^https?:$/.test(location.protocol)) return '';
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
   const body=deferredInstall? `<button class="btn p" id="inst-go">Put this app on my phone</button>`
     : ios? `<ol style="margin:.4em 0 .6em;padding-left:1.3em"><li>Tap the <b>Share</b> button (the square with an arrow) at the bottom of Safari.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The app now opens like any other app.</li></ol>`
-    : `<ol style="margin:.4em 0 .6em;padding-left:1.3em"><li>Open your browser's menu (the three dots).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>. The app now opens like any other app.</li></ol>`;
+    : `<ol style="margin:.4em 0 .6em;padding-left:1.3em"><li>If you opened this link inside another app (such as Telegram or WhatsApp), tap the three dots and choose <b>Open in Chrome</b> first.</li><li>In Chrome, open the menu (the three dots).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>. The app now opens like any other app.</li></ol>`;
   if(gateMode) return `<details class="card" id="inst"><summary><b>📱 Put this app on your phone</b> <span class="mut">(tap to see how)</span></summary><p class="mut" style="margin:.5em 0 .3em">One tap to open it next time. Free, and it takes a few seconds.</p>${body}</details>`;
   return `<div class="card" id="inst" style="border-color:var(--acc)"><b>📱 Keep this on your phone</b><p class="mut" style="margin:.3em 0 .6em">One tap to open it, with no link to hunt for. It is free and takes a few seconds.</p>${body}<div class="qact"><button class="btn s" id="inst-no">Not now</button></div></div>`; }
 function wireInstall(){ const g=document.getElementById('inst-go'); if(g) g.onclick=async()=>{ if(!deferredInstall) return; deferredInstall.prompt(); try{ await deferredInstall.userChoice; }catch(e){} deferredInstall=null; const c=document.getElementById('inst'); if(c) c.remove(); };
