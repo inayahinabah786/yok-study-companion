@@ -94,7 +94,7 @@ function navAfterShell(title0,back,tab){ const title=title0+navSfx; navSfx='';
   let bar=document.getElementById('bbar'); if(!bar){ bar=document.createElement('div'); bar.id='bbar'; document.body.appendChild(bar); }
   let html='';
   if(isHome){ html=''; bar._go=null; /* Home already shows the Your next step card */
-  } else { html=back?`<button type="button" class="bb" id="bb-back">← Back to ${esc(prev)}</button>`:''; }
+  } else { html=''; /* Option B: no floating pill; the ‹ arrow in the page header goes back */ }
   bar.innerHTML=html; bar.hidden=!html; document.body.classList.toggle('hasbar',!!html);
   const g=document.getElementById('bb-go'); if(g) g.onclick=()=>bar._go&&bar._go();
   const b=document.getElementById('bb-back'); if(b) b.onclick=()=>{ navWentBack=true; back(); }; const tb=document.getElementById('bk'); if(tb) tb.onclick=()=>{ navWentBack=true; back(); };
@@ -268,7 +268,7 @@ function home(){
   const hh=document.getElementById('hh'); if(hh) hh.onclick=()=>{ try{localStorage.setItem(HERO,'1');}catch(e){} home(); };
   const hs=document.getElementById('hs'); if(hs) hs.onclick=e=>{ e.preventDefault(); try{localStorage.removeItem(HERO);}catch(x){} home(); };
 }
-(function(){ const bt=document.createElement('button'); bt.id='toTop'; bt.setAttribute('aria-label','Scroll to top'); bt.textContent='↑'; bt.style.display='none'; bt.onclick=()=>{ try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);} }; document.body.appendChild(bt); window.addEventListener('scroll',()=>{ bt.style.display=(window.scrollY>300)?'block':'none'; },{passive:true}); })();
+// (second scroll-up button removed: the '↑ Top' pill is the only one)
 // ---- Doors by topic ----
 const dnorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[ʿʾ’'`]/g,'');
 function doorsFor(c){
@@ -337,7 +337,7 @@ function course(id){ try{ localStorage.setItem('yok.lastcourse',id); }catch(e){}
   const reflHTMLf=()=>{ try{rv=localStorage.getItem(RK)||'';}catch(e){} return `<div class="card"><p class="mut" style="font-size:.88rem;margin-top:0">${c.id==='tazkiyah'?'Tazkiyah has no final. Use this space to gather your own reflections on how the course is changing you, for your assignments. Saved on this device only. For the exam subjects, the last question on every exam:':'The last question on every exam:'} "In 3-5 sentences, please explain how the subject this semester has inspired change in your life." Write it in your own words now, then copy and paste it into your own document ahead of time. Saved on this device only.</p><textarea id="rf" rows="5" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)">${esc(rv)}</textarea><div style="height:8px"></div><button class="btn s" id="rc">Copy</button> <span class="mut" id="rm"></span></div>`; };
   const doorTile=(attr,k,ico,t,sub)=>`<button type="button" class="btn doortile" ${attr}="${k}"><span class="dico" aria-hidden="true">${ico}</span><b>${t}</b><small>${sub}</small></button>`;
   const RD=[];
-  if((c.notes||[]).length) RD.push(['notes','📓','Class notes',`${c.notes.length} topics`]);
+  if((c.notes||[]).length) RD.push(['notes','📓','Class notes',`${c.notes.length} ${c.notes.length===1?'topic':'topics'}`]);
   if(matnUnits(c).length) RD.push(['matns','📜','Learn your matns',`${matnUnits(c).length} groups, with meaning`]);
   if(kn) RD.push(['know','⭐',"Shaykah's Must Knows",`${kn} items`]);
   if(nd) RD.push(['defs','📘','Definitions',`${nd} items`]);
@@ -637,7 +637,7 @@ function about(){
   <li><b>Hadith collections:</b> Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jamiʿ al-Tirmidhi, Sunan Ibn Majah, Sunan al-Nasa'i, Muwatta' Malik and Musnad Ahmad.</li>
   <li><b>Checking tools:</b> Quran.com (Sahih International), Sunnah.com, Qaf, Turath.io and IslamQA for fatwas, plus the course slides, lecture notes and finals handouts.</li>
   <li><b>Titles:</b> Sayyiduna (our master) is used for male Companions and Sayyidatuna for female Companions, with raḍiyAllāhu ʿanhu / ʿanhā, and ﷺ after the Prophet.</li></ul></div>
-  <div class="card"><h3>How we check</h3><ul><li>Where class and a textbook differ, the app shows what was taught in class and marks the textbook view separately, because the class stressed it.</li>
+<div class="card"><h3>How we check</h3><ul><li>Where class and a textbook differ, the app shows what was taught in class and marks the textbook view separately, because the class stressed it.</li>
   <li>Qur'an verses were checked against Quran.com (Sahih International).</li>
   <li>Hadith in Sahih al-Bukhari and Sahih Muslim are accepted as authentic by consensus. Grades for other collections are from sunnah.com, with the grader named: al-Albani (Abu Dawud); Darussalam (Tirmidhi, Ibn Majah, Nasa'i).</li>
   <li>Where a quiz answer key was not released, the answer is derived from the class handout and is badged as such.</li></ul></div>
