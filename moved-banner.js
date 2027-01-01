@@ -22,7 +22,7 @@
         '<li>Remove the old icon: press and hold it, then choose Remove.</li>'+
       '</ol>'+
       '<p style="margin:0 0 10px">Your saved progress stays in this old copy, so you can keep both until you are ready. This old address may stop working later.</p>'+
-      '<button type="button" id="moved-close" style="min-height:44px;min-width:44px;padding:8px 18px;font:700 18px/1.2 inherit;background:#16233f;color:#ffffff;border:2px solid #16233f;border-radius:8px;cursor:pointer">Hide this for now</button>';
+      '<button type="button" id="moved-close" style="min-height:44px;min-width:44px;padding:8px 18px;font-weight:700;font-size:18px;font-family:inherit;background:#16233f;color:#ffffff;border:2px solid #16233f;border-radius:8px;cursor:pointer">Hide this for now</button>';
     document.body.insertBefore(d,document.body.firstChild);
     document.getElementById('moved-close').addEventListener('click',function(){d.remove();});
   }
