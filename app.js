@@ -312,7 +312,7 @@ function course(id){ try{ localStorage.setItem('yok.lastcourse',id); }catch(e){}
   b += duaCard();
   if(c.id!=='companions'){
     const today=new Date().toISOString().slice(0,10), up=((YOK.upcoming||{})[c.id]||[]).filter(u=>!u.date||u.date>=today);
-    const fin=EXAMS[c.id]?`<li>📝 <b>Final exam</b>: ${EXAMS[c.id]}, 9:00 to 11:00 AM CT (alternative time 6 PM CT)</li>`:(c.id==='tazkiyah'?`<li>📝 <b>No final exam</b>: assessed through assignments</li>`:'');
+    const hasFinal=up.some(u=>/final exam/i.test(u.title)); const fin=hasFinal?'':EXAMS[c.id]?`<li>📝 <b>Final exam</b>: ${EXAMS[c.id]}, 9:00 to 11:00 AM CT (alternative time 6 PM CT)</li>`:(c.id==='tazkiyah'?`<li>📝 <b>No final exam</b>: assessed through assignments</li>`:'');
     b += `<div class="card comingup"><div class="nh">📅 Coming up</div><ul>${up.length?up.map(u=>`<li><b>${esc(u.title)}</b> · ${esc(u.when)}${u.scope?`<br><span class="mut">${esc(u.scope)}</span>`:''}</li>`).join(''):`<li>Quiz or assignment: <span class="mut">not announced yet</span></li>`}${fin}</ul></div>`;
   }
   if(c.notice) b += `<div class="notice" role="note"><div class="nh"><span class="ni">🎯</span> ${esc(c.notice.h)}</div><ul>${c.notice.t.map(x=>`<li>${escH(x)}</li>`).join('')}</ul></div>`;
