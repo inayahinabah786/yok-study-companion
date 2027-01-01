@@ -231,6 +231,19 @@ function nextStep(){
 function introText(){ return `<p>Your private space to quiz yourself on what we've covered, learn <i>why</i> each answer is right or wrong, and revisit what you'd like to review.</p>
   <ul style="padding-left:1.2em"><li><b>Pick any course</b> and any section, in any order. Go back whenever you wish.</li><li><b>📖 Study</b>: after each answer you see why the right option is right and why every wrong option is wrong.</li><li><b>🪔 Review</b>: questions you'd like another look at are gathered gently here, and they clear as you get them right (${C.masteryStreak} times in a row).</li><li><b>Tazkiyah</b> has no quizzes or final: it uses notes, cards and reflection.</li></ul>
   <p class="mut" style="font-size:.88rem">Sources, updates and the not-affiliated note are under About.</p>`; }
+// ---------- install card ----------
+let deferredInstall=null; window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredInstall=e; const c=document.getElementById('inst'); if(c) c.outerHTML=installCard(); wireInstall(); });
+window.addEventListener('appinstalled',()=>{ deferredInstall=null; const c=document.getElementById('inst'); if(c) c.remove(); });
+function isInstalled(){ return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true; }
+function installCard(){ let off=false; try{ off=localStorage.getItem('yok.installoff')==='1'; }catch(e){}
+  if(isInstalled()||off||!/^https?:$/.test(location.protocol)) return '';
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  const body=deferredInstall? `<button class="btn p" id="inst-go">Put this app on my phone</button>`
+    : ios? `<ol style="margin:.4em 0 .6em;padding-left:1.3em"><li>Tap the <b>Share</b> button (the square with an arrow) at the bottom of Safari.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The app now opens like any other app.</li></ol>`
+    : `<ol style="margin:.4em 0 .6em;padding-left:1.3em"><li>Open your browser's menu (the three dots).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>. The app now opens like any other app.</li></ol>`;
+  return `<div class="card" id="inst" style="border-color:var(--acc)"><b>📱 Keep this on your phone</b><p class="mut" style="margin:.3em 0 .6em">One tap to open it, with no link to hunt for. It is free and takes a few seconds.</p>${body}<div class="qact"><button class="btn s" id="inst-no">Not now</button></div></div>`; }
+function wireInstall(){ const g=document.getElementById('inst-go'); if(g) g.onclick=async()=>{ if(!deferredInstall) return; deferredInstall.prompt(); try{ await deferredInstall.userChoice; }catch(e){} deferredInstall=null; const c=document.getElementById('inst'); if(c) c.remove(); };
+  const n=document.getElementById('inst-no'); if(n) n.onclick=()=>{ try{ localStorage.setItem('yok.installoff','1'); }catch(e){} const c=document.getElementById('inst'); if(c) c.remove(); }; }
 function home(){
   const all=COURSES.flatMap(c=>c.items), lit=lightPct(all), ns=nextStep();
   const dr=COURSES.map(c=>({c,n:c.items.filter(i=>inDrill(i.id)).length})).filter(x=>x.n);
@@ -239,6 +252,7 @@ function home(){
   shell('', `<a class="skip" href="#main">Skip to courses</a>
   <div class="hero2"><div class="lampwrap">${lampSVG(lit,92,'h')}</div><h1>${esc(C.appName)}</h1><p style="margin:0 0 6px;font-weight:700;font-size:1.2rem;letter-spacing:.04em;color:#ffffff">YOK 26/27</p><p class="mut" style="margin:0">Your calm space to learn, review and grow in light.</p><div class="mut" style="font-size:.9rem;margin-top:4px">The more you learn, the more your light grows.<br>${lit>0?`Your lamp is ${lit}% full.`:'Your lamp is ready to be lit.'}</div></div>
   <button class="next" id="nx"><small>Your next step</small><b>${esc(ns.label)}</b><span>${esc(ns.title)}</span></button>
+  ${installCard()}
   ${duaCard()}
   ${intro}${heroHidden()?`<p class="mut"><a href="#" id="hs">Show the welcome note</a></p>`:''}
   ${dr_html}
@@ -248,6 +262,7 @@ function home(){
   $app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>course(b.dataset.c));
   $app.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>drillList(b.dataset.dr));
   document.getElementById('nx').onclick=ns.go;
+  wireInstall();
   const rm=document.getElementById('rm'); if(rm) rm.onclick=()=>openSheet('About this app',introText(),'Home');
   const hh=document.getElementById('hh'); if(hh) hh.onclick=()=>{ try{localStorage.setItem(HERO,'1');}catch(e){} home(); };
   const hs=document.getElementById('hs'); if(hs) hs.onclick=e=>{ e.preventDefault(); try{localStorage.removeItem(HERO);}catch(x){} home(); };
