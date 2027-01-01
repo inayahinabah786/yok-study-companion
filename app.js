@@ -585,13 +585,15 @@ function drillList(cid){
   if(items.length) document.getElementById('st').onclick=()=>session(null, items, false, ()=>drillList(cid), 'Drill');
 }
 function calendarPage(){
-  const K=YOK.calendar||{items:[],weekly:[],notes:[]}, today=new Date().toISOString().slice(0,10);
-  const fmt=d=>{ const x=new Date(d+'T12:00:00'); return x.toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'}); };
-  const rows=K.items.filter(i=>(i.end||i.date)>=today).map(i=>`<div class="card"><span class="badge">${esc(i.kind)}</span> <b>${esc(i.title)}</b><br><span>${esc(fmt(i.date))}${i.end?' to '+esc(fmt(i.end)):''}</span><br><span class="mut">${esc(i.what)}</span></div>`).join('')||'<div class="card mut">Nothing is coming up.</div>';
-  const wk=K.weekly.map(w=>`<tr><td>${esc(w[0])}</td><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`).join('');
-  shell('Calendar', `<div class="card"><h3>Coming up</h3><p class="mut" style="font-size:.88rem;margin-top:0">Last checked ${esc(K.checked)}. The portal always comes first.</p></div>${rows}
-  <div class="card"><h3>Weekly class times</h3><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th scope="col">Course</th><th scope="col">Day</th><th scope="col">Time (CT)</th></tr></thead><tbody>${wk}</tbody></table></div>
-  <div class="card"><h3>Good to know</h3><ul>${K.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`, home, 'cal');
+  const K=YOK.calendar||{}, today=new Date().toISOString().slice(0,10);
+  const live=a=>(a||[]).filter(i=>!i.date||i.date>=today);
+  const qz=(K.quizzes||[]).map(q=>`<div class="card"><span class="badge">${esc(q.course||'')}</span> <b>${esc(q.title)}</b><br><span>${esc(q.when)}</span></div>`).join('')||'<div class="card"><span class="mut">No quiz or assignment due dates are posted on the portal yet. New ones appear under Assignments and Quizzes on each course page, and they will be added here.</span></div>';
+  const join=K.meet?`<a class="btn p" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="${esc(K.meet)}" target="_blank" rel="noopener">Join on Google Meet</a>`:'<div class="mut" style="font-size:.88rem;margin-top:8px">The Google Meet link is in the study group chat.</div>';
+  const ss=live(K.sessions).map(x=>`<div class="card"><span class="badge">Tentative</span> <b>${esc(x.title)}</b><br><span>${esc(x.when)}</span><ul>${x.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${x.note?`<div class="mut" style="font-size:.88rem">${esc(x.note)}</div>`:''}${join}</div>`).join('')||'<div class="card mut">No study sessions are planned right now.</div>';
+  const ex=live(K.exams).map(i=>`<div class="card"><span class="badge">${esc(i.kind)}</span> <b>${esc(i.title)}</b><br><span>${esc(i.when)}</span><br><span class="mut">${esc(i.what)}</span></div>`).join('');
+  shell('Calendar', `<div class="card"><p class="mut" style="font-size:.88rem;margin:0">Last checked ${esc(K.checked)}. The portal always comes first.</p></div>
+  <h2>Assignments and quizzes</h2>${qz}<h2>Study sessions</h2>${ss}<h2>Exams and deadlines</h2>${ex}
+  <div class="card"><h3>Good to know</h3><ul>${(K.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`, home, 'cal');
 }
 function about(){
   shell('About & sources', `<div class="card" style="border-color:var(--acc)"><b>Not an official resource</b><br><span class="mut">This is a private study aid made by a student for personal use. It is <b>not affiliated with, endorsed by, or an official resource of Jannah Institute</b>. It is shared only with students registered in the Year of Knowledge program. Please share it only with registered YOK sisters, for example in the YOK Telegram group. Always check the official class materials and your teachers.</span></div><div class="card"><h3>How it works</h3><p class="mut" style="font-size:.88rem;margin-top:0">${esc(C.appName)}. Content updated ${esc(C.contentUpdated)}.</p><ul>
