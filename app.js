@@ -116,10 +116,10 @@ try{ history.pushState({yok:1},''); window.addEventListener('popstate',()=>{ if(
   window.addEventListener('scroll',upd,{passive:true}); document.addEventListener('scroll',upd,true); setInterval(upd,700); })();
 function shell(title, body, back, tab){
   $app.innerHTML = `<div class="top">${back?`<button class="back" id="bk" aria-label="Back">‹</button>`:''}<div class="title">${esc(title)}</div></div>${body}`
-    + `<div class="mut" style="text-align:center;font-size:.82rem;margin-top:18px">Private student study aid · not affiliated with Jannah Institute<br>Found a mistake or something not working? Message Ināyah Inābah on Telegram: <a href="https://t.me/inayahinabah786" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@inayahinabah786</a></div><div class="nav"><button data-n="home" class="${tab==='home'?'on':''}">🏠<br>Home</button><button data-n="drillall" class="${tab==='drillall'?'on':''}">🪔<br>Review${totalDrill()?` (${totalDrill()})`:''}</button><button data-n="about" class="${tab==='about'?'on':''}">ℹ️<br>About</button></div>`;
+    + `<div class="mut" style="text-align:center;font-size:.82rem;margin-top:18px">Private student study aid · not affiliated with Jannah Institute<br>Found a mistake or something not working? Message Ināyah Inābah on Telegram: <a href="https://t.me/inayahinabah786" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@inayahinabah786</a></div><div class="nav"><button data-n="home" class="${tab==='home'?'on':''}">🏠<br>Home</button><button data-n="drillall" class="${tab==='drillall'?'on':''}">🪔<br>Review${totalDrill()?` (${totalDrill()})`:''}</button><button data-n="cal" class="${tab==='cal'?'on':''}">📅<br>Calendar</button><button data-n="about" class="${tab==='about'?'on':''}">ℹ️<br>About</button></div>`;
   if(back) document.getElementById('bk').onclick = back;
   navAfterShell(title,back,tab);
-  $app.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>({home,drillall:()=>drillList(null),about})[b.dataset.n]());
+  $app.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>({home,drillall:()=>drillList(null),cal:calendarPage,about})[b.dataset.n]());
   rtlPass();
   window.scrollTo(0,navGoingBack?(scrollMem[title]||0):0); navGoingBack=false;
 }
@@ -583,6 +583,15 @@ function drillList(cid){
   } else b+=celebrate('Alhamdulillah, all clear');
   shell(cid? COURSES.find(c=>c.id===cid).name+' · Worth another look':'Worth another look', b, cid? ()=>course(cid):home, 'drillall');
   if(items.length) document.getElementById('st').onclick=()=>session(null, items, false, ()=>drillList(cid), 'Drill');
+}
+function calendarPage(){
+  const K=YOK.calendar||{items:[],weekly:[],notes:[]}, today=new Date().toISOString().slice(0,10);
+  const fmt=d=>{ const x=new Date(d+'T12:00:00'); return x.toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'}); };
+  const rows=K.items.filter(i=>(i.end||i.date)>=today).map(i=>`<div class="card"><b>${esc(i.kind)}: ${esc(i.title)}</b><br><span>${esc(fmt(i.date))}${i.end?' to '+esc(fmt(i.end)):''}</span><br><span class="mut">${esc(i.what)}</span></div>`).join('')||'<div class="card mut">Nothing is coming up.</div>';
+  const wk=K.weekly.map(w=>`<tr><td>${esc(w[0])}</td><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`).join('');
+  shell('Calendar', `<div class="card"><h3>Coming up</h3><p class="mut" style="font-size:.88rem;margin-top:0">Last checked ${esc(K.checked)}. The portal always comes first.</p></div>${rows}
+  <div class="card"><h3>Weekly class times</h3><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th scope="col">Course</th><th scope="col">Day</th><th scope="col">Time (CT)</th></tr></thead><tbody>${wk}</tbody></table></div>
+  <div class="card"><h3>Good to know</h3><ul>${K.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`, home, 'cal');
 }
 function about(){
   shell('About & sources', `<div class="card" style="border-color:var(--acc)"><b>Not an official resource</b><br><span class="mut">This is a private study aid made by a student for personal use. It is <b>not affiliated with, endorsed by, or an official resource of Jannah Institute</b>. It is shared only with students registered in the Year of Knowledge program. Please share it only with registered YOK sisters, for example in the YOK Telegram group. Always check the official class materials and your teachers.</span></div><div class="card"><h3>How it works</h3><p class="mut" style="font-size:.88rem;margin-top:0">${esc(C.appName)}. Content updated ${esc(C.contentUpdated)}.</p><ul>
